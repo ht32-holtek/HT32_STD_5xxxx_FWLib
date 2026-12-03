@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    I2C/TouchKey/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -480,6 +480,19 @@
 
   #define TOUCHKEY_I2C_SDA_GPIO_ID      (GPIO_PA)
   #define TOUCHKEY_I2C_SDA_AFIO_PIN     (AFIO_PIN_7)
+  #define TOUCHKEY_I2C_SDA_AFIO_MODE    (AFIO_FUN_I2C)
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define TOUCHKEY_I2C_CLK(CK)          (CK.Bit.I2C0)
+  #define TOUCHKEY_I2C                  (HT_I2C0)
+
+  #define TOUCHKEY_I2C_SCL_GPIO_ID      (GPIO_PA)
+  #define TOUCHKEY_I2C_SCL_AFIO_PIN     (AFIO_PIN_3)
+  #define TOUCHKEY_I2C_SCL_AFIO_MODE    (AFIO_FUN_I2C)
+
+  #define TOUCHKEY_I2C_SDA_GPIO_ID      (GPIO_PA)
+  #define TOUCHKEY_I2C_SDA_AFIO_PIN     (AFIO_PIN_4)
   #define TOUCHKEY_I2C_SDA_AFIO_MODE    (AFIO_FUN_I2C)
 #endif
 

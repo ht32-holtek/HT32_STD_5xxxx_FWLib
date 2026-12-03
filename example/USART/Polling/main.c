@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    USART/Polling/main.c
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -91,7 +91,7 @@ int main(void)
   }
   #endif
 
-  HT32F_DVB_LEDInit(HT_LED1);
+  HT32_DVB_LEDInit(HT_LED1);
 
   UxART_Configuration();
 
@@ -136,8 +136,8 @@ void UxART_Configuration(void)
   GPIO_PullResistorConfig(HTCFG_UART_RX_GPIO_PORT, HTCFG_UART_RX_GPIO_PIN, GPIO_PR_UP);
 
   /* Config AFIO mode as UxART function.                                                                    */
-  AFIO_GPxConfig(HTCFG_UART_TX_GPIO_ID, HTCFG_UART_TX_AFIO_PIN, AFIO_FUN_USART_UART);
-  AFIO_GPxConfig(HTCFG_UART_RX_GPIO_ID, HTCFG_UART_RX_AFIO_PIN, AFIO_FUN_USART_UART);
+  AFIO_GPxConfig(HTCFG_UART_TX_GPIO_ID, HTCFG_UART_TX_AFIO_PIN, HTCFG_USART_UART_AFIO);
+  AFIO_GPxConfig(HTCFG_UART_RX_GPIO_ID, HTCFG_UART_RX_AFIO_PIN, HTCFG_USART_UART_AFIO);
 
   {
     /* UxART configured as follow:
@@ -241,7 +241,7 @@ void LED_Demo(void)
 
   if (uDelay == 200000)
   {
-    HT32F_DVB_LEDToggle(HT_LED1);
+    HT32_DVB_LEDToggle(HT_LED1);
     uDelay = 0;
   }
 }

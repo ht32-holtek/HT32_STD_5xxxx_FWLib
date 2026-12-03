@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_gpio.c
- * @version $Rev:: 9795         $
- * @date    $Date:: 2026-05-06 #$
+ * @version $Rev:: 10264        $
+ * @date    $Date:: 2026-11-27 #$
  * @brief   This file provides all the GPIO and AFIO firmware functions.
  *************************************************************************************************************
  * @attention
@@ -452,6 +452,7 @@ void GPIO_WriteOutBits(HT_GPIO_TypeDef* HT_GPIOx, u16 GPIO_PIN_nBITMAP, FlagStat
 
   /* Check the parameters                                                                                   */
   Assert_Param(IS_GPIO(HT_GPIOx));
+  Assert_Param(IS_FLAG_STATUS(Status));
 
   GPIO_CK_ON();
   if (Status != RESET)
@@ -590,6 +591,32 @@ u32 GPIO_GetID(HT_GPIO_TypeDef* HT_GPIOx)
   return GPIO_Px;
 }
 
+#if (LIBCFG_GPIO_SLEWRATE)
+/*********************************************************************************************************//**
+ * @brief Enable or Disable the slew rate function of specified GPIO pins.
+ * @param HT_GPIOx: where HT_GPIOx is the selected GPIO from the GPIO peripherals.
+ * @param GPIO_PIN_nBITMAP: The port pins.
+ *   This parameter can be any combination of GPIO_PIN_x.
+ * @param Cmd: This parameter can be ENABLE or DISABLE.
+ * @retval None
+ ************************************************************************************************************/
+void GPIO_SlewRateCmd(HT_GPIO_TypeDef* HT_GPIOx, u16 GPIO_PIN_nBITMAP, ControlStatus Cmd)
+{
+  GPIO_CK_ST;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_GPIO(HT_GPIOx));
+  Assert_Param(IS_CONTROL_STATUS(Cmd));
+
+  GPIO_CK_ON();
+  if (Cmd != DISABLE)
+    HT_GPIOx->OSRCR |= GPIO_PIN_nBITMAP;
+  else
+    HT_GPIOx->OSRCR &= ~GPIO_PIN_nBITMAP;
+  GPIO_CK_OFF();
+}
+#endif
+
 /*********************************************************************************************************//**
  * @brief Deinitialize the AFIO peripheral registers to their default reset values.
  * @retval None
@@ -668,10 +695,10 @@ void AFIO_GPxConfig(u32 GPIO_Px, u32 AFIO_PIN_n, AFIO_MODE_Enum AFIO_MODE_n)
   {
     pin_idx++;
   }
-  
+
   reg_idx = (GPIO_Px << 1) + (pin_idx >> 3);
-  shift = (pin_idx & 0x07) << 2;  
-  
+  shift = (pin_idx & 0x07) << 2;
+
   HT_AFIO->GPACFGR[reg_idx] = (HT_AFIO->GPACFGR[reg_idx] & ~(0xF << shift)) | (AFIO_MODE_n << shift);
   #endif
 }

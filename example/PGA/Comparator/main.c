@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    PGA/Comparator/main.c
- * @version $Rev:: 8167         $
- * @date    $Date:: 2024-09-23 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -54,7 +54,7 @@ ErrStatus PGA_InputCalibration(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT
   ***********************************************************************************************************/
 int main(void)
 {
-  HT32F_DVB_LEDInit(HT_LED1);
+  HT32_DVB_LEDInit(HT_LED1);
 
   Time_Init();
 
@@ -91,17 +91,24 @@ void PGA_Configuration(void)
   AFIO_GPxConfig(HTCFG_PGA_NEG_GPIO_ID, HTCFG_PGA_NEG_AFIO_PIN, AFIO_FUN_PGA);
   AFIO_GPxConfig(HTCFG_PGA_OUT_GPIO_ID, HTCFG_PGA_OUT_AFIO_PIN, AFIO_FUN_PGA);
 
-  HT32F_DVB_LEDOn(HT_LED1); // Before calibration, turn on LED1
+  HT32_DVB_LEDOn(HT_LED1); // Before calibration, turn on LED1
+
+  /* Set Comparator Amplifier Mode                                                                        */
+  PGA_ComparatorModeConfig(HTCFG_PGA_PORT, PGA_POSITIVE_IO);
+
+  #if (LIBCFG_PGA_REF_V2)
+  /* Configuration the Negative Reference Ground source                                                     */
+  PGA_REFConfig(HTCFG_PGA_PORT, HTCFG_PGA_NEG_REF);
+  #endif
 
   if(!PGA_InputCalibration(HTCFG_PGA_PORT, PGA_CALIBRATION_INPUT_NEGATIVE))
   {
     while(1){};
   }
 
-  HT32F_DVB_LEDOff(HT_LED1); //Calibration complete, turn off LED1
+  HT32_DVB_LEDOff(HT_LED1); //Calibration complete, turn off LED1
 
-  /* Set the Comparator Mode                                                                                */
-  PGA_SetModeComparator(HTCFG_PGA_PORT);
+
   /* Enable PGA                                                                                             */
   PGA_Cmd(HTCFG_PGA_PORT, ENABLE);
 }
@@ -109,20 +116,20 @@ void PGA_Configuration(void)
 /*********************************************************************************************************//**
  * @brief Execute the input offset calibration of the specified HT_PGAn.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_INPUT_x: where PGA_INPUT_x is the calibration reference.
+ * @param PGA_CALIBRATION_INPUT_x: where PGA_CALIBRATION_INPUT_x is the calibration reference.
  *   This parameter can be one of the following values:
- *     @arg PGA_INPUT_NEGATIVE
- *     @arg PGA_INPUT_POSITIVE
+ *     @arg PGA_CALIBRATION_INPUT_NEGATIVE
+ *     @arg PGA_CALIBRATION_INPUT_POSITIVE
  * @retval SUCCESS or ERROR
  ************************************************************************************************************/
-ErrStatus PGA_InputCalibration(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT_Enum PGA_INPUT_x)
+ErrStatus PGA_InputCalibration(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT_Enum PGA_CALIBRATION_INPUT_x)
 {
   u8  PGAnO_Buffer;
   u32 PGA_VOS1;
   u32 PGA_VOS2;
 
   PGA_CalibrationCmd(HT_PGAn,ENABLE);
-  PGA_SetCalibrationInput(HT_PGAn,PGA_INPUT_x);
+  PGA_SetCalibrationInput(HT_PGAn, PGA_CALIBRATION_INPUT_x);
   PGA_Cmd(HT_PGAn,ENABLE);
 
   PGA_SetCalibrationValue(HT_PGAn,0);
@@ -140,12 +147,14 @@ ErrStatus PGA_InputCalibration(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT
     }
 
     PGA_SetCalibrationValue(HT_PGAn,PGA_VOS1);
-    Time_Delay(TIME_US2TICK(100));
+    Time_Delay(TIME_US2TICK(500));
   }
 
   PGA_SetCalibrationValue(HT_PGAn,0x1F);
+
   Time_Delay(TIME_US2TICK(500));
-  PGAnO_Buffer = PGA_ReadOutputBit(HT_PGAn);;
+
+  PGAnO_Buffer = PGA_ReadOutputBit(HT_PGAn);
 
   PGA_VOS2 = 0x1F;
   while(PGA_ReadOutputBit(HT_PGAn) == PGAnO_Buffer)
@@ -157,7 +166,7 @@ ErrStatus PGA_InputCalibration(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT
     PGA_VOS2 -= 1;
 
     PGA_SetCalibrationValue(HT_PGAn,PGA_VOS2);
-    Time_Delay(TIME_US2TICK(100));
+    Time_Delay(TIME_US2TICK(500));
   }
 
   PGA_SetCalibrationValue(HT_PGAn,(PGA_VOS1 + PGA_VOS2) >> 1);

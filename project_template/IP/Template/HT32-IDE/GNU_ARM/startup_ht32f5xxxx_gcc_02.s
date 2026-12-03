@@ -6,8 +6,8 @@
 /*                                                                                                         */
 /*-----------------------------------------------------------------------------------------------------------
 ;  File Name        : startup_ht32f5xxxx_gcc_02.s
-;  Version          : $Rev:: 7704         $
-;  Date             : $Date:: 2024-05-10 #$
+;  Version          : $Rev:: 10164        $
+;  Date             : $Date:: 2026-11-10 #$
 ;  Description      : Startup code.
 ;-----------------------------------------------------------------------------------------------------------*/
 
@@ -22,6 +22,8 @@
 ;   HT32F61641
 ;   HT32F61041
 ;   HT32F61741
+;   HT32F59043
+;   HT50F32034
 */
 
 ;/* <<< Use Configuration Wizard in Context Menu >>>                                                        */
@@ -36,6 +38,8 @@
 ;//      <8=> HT32F61641
 ;//      <8=> HT32F61041
 ;//      <8=> HT32F61741
+;//      <8=> HT32F59043
+;//      <8=> HT50F32034
 */
     .equ    USE_HT32_CHIP_SET, 0
 
@@ -51,6 +55,8 @@
     .equ _HT32FWID, 0x00061641
     .equ _HT32FWID, 0x00061041
     .equ _HT32FWID, 0x00061741
+    .equ _HT32FWID, 0x00059043
+    .equ _HT32FWID, 0x00032034
 */
 
     .equ HT32F50220_30, 7
@@ -61,6 +67,8 @@
     .equ HT32F61641, 8
     .equ HT32F61041, 8
     .equ HT32F61741, 8
+    .equ HT32F59043, 8
+    .equ HT50F32034, 8
 
   .if USE_HT32_CHIP_SET == 0
   .else
@@ -94,7 +102,7 @@
 ;//   <o> Stack Size (in Bytes, must 8 byte aligned) <:8>
 */
     .equ    Stack_Size, 512
-    .section ".stack", "w"
+    .section ".stack", "aw", %nobits
     .align  3
     .globl  __StackTop
     .globl  __StackLimit
@@ -112,7 +120,7 @@ __StackTop:
 ;//   <o>  Heap Size (in Bytes) <:8>
 */
     .equ    Heap_Size, 0
-    .section ".heap", "w"
+    .section ".heap", "aw", %nobits
     .align  3
     .globl  __HeapBase
     .globl  _end

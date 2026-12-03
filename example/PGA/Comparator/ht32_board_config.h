@@ -34,7 +34,7 @@
 
 /* Settings ------------------------------------------------------------------------------------------------*/
 #if defined(USE_HT32F65233_DVB)
-  #define HTCFG_PGA_PORT                          HT_PGA1
+  #define _HTCFG_PGA_PORT                         PGA1
   #define _HTCFG_PGA_POS_GPIOX                    C
   #define _HTCFG_PGA_POS_GPION                    11
   #define _HTCFG_PGA_NEG_GPIOX                    C
@@ -44,7 +44,7 @@
 #endif
 
 #if defined(USE_HT32F66242_DVB)
-  #define HTCFG_PGA_PORT                          HT_PGA2
+  #define _HTCFG_PGA_PORT                         PGA2
   #define _HTCFG_PGA_POS_GPIOX                    A
   #define _HTCFG_PGA_POS_GPION                    5
   #define _HTCFG_PGA_NEG_GPIOX                    A
@@ -54,7 +54,7 @@
 #endif
 
 #if defined(USE_HT32F66246_DVB)
-  #define HTCFG_PGA_PORT                          HT_PGA2
+  #define _HTCFG_PGA_PORT                         PGA2
   #define _HTCFG_PGA_POS_GPIOX                    A
   #define _HTCFG_PGA_POS_GPION                    5
   #define _HTCFG_PGA_NEG_GPIOX                    A
@@ -64,7 +64,7 @@
 #endif
 
 #if defined(USE_HT32F66256_DVB)
-  #define HTCFG_PGA_PORT                          HT_PGA2
+  #define _HTCFG_PGA_PORT                         PGA2
   #define _HTCFG_PGA_POS_GPIOX                    A
   #define _HTCFG_PGA_POS_GPION                    5
   #define _HTCFG_PGA_NEG_GPIOX                    A
@@ -72,6 +72,18 @@
   #define _HTCFG_PGA_OUT_GPIOX                    A
   #define _HTCFG_PGA_OUT_GPION                    3
 #endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_PGA_PORT                         PGA0
+  #define _HTCFG_PGA_POS_GPIOX                    A
+  #define _HTCFG_PGA_POS_GPION                    2
+  #define _HTCFG_PGA_NEG_GPIOX                    A
+  #define _HTCFG_PGA_NEG_GPION                    1
+  #define _HTCFG_PGA_OUT_GPIOX                    A
+  #define _HTCFG_PGA_OUT_GPION                    0
+#endif
+
+#define HTCFG_PGA_PORT                            STRCAT2(HT_,                 _HTCFG_PGA_PORT)
 
 #define HTCFG_PGA_POS_GPIO_ID                     STRCAT2(GPIO_P,         _HTCFG_PGA_POS_GPIOX)
 #define HTCFG_PGA_POS_AFIO_PIN                    STRCAT2(AFIO_PIN_,      _HTCFG_PGA_POS_GPION)
@@ -81,6 +93,10 @@
 
 #define HTCFG_PGA_OUT_GPIO_ID                     STRCAT2(GPIO_P,         _HTCFG_PGA_OUT_GPIOX)
 #define HTCFG_PGA_OUT_AFIO_PIN                    STRCAT2(AFIO_PIN_,      _HTCFG_PGA_OUT_GPION)
+
+#if (LIBCFG_PGA_REF_V2)
+#define HTCFG_PGA_NEG_REF                         STRCAT3(PGA_REF_, _HTCFG_PGA_PORT,         N)
+#endif
 
 #ifdef __cplusplus
 }

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_mctm.c
- * @version $Rev:: 6421         $
- * @date    $Date:: 2022-11-03 #$
+ * @version $Rev:: 10264        $
+ * @date    $Date:: 2026-11-27 #$
  * @brief   This file provides all the MCTM firmware functions.
  *************************************************************************************************************
  * @attention
@@ -265,7 +265,7 @@ void MCTM_UpdateEventDisable(HT_TM_TypeDef* MCTMx, MCTM_UEV1DIS_Enum MCTM_UEV1x,
 {
   /* Check the parameters                                                                                   */
   Assert_Param(IS_MCTM(MCTMx));
-  Assert_Param(IS_CONTROL_STATUS(NewState));
+  Assert_Param(IS_FLAG_STATUS(NewState));
 
   if (NewState != RESET)
   {

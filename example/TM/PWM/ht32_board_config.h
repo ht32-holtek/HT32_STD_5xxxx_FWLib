@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    TM/PWM/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -774,6 +774,26 @@
   #define  HTCFG_PWM3_CHN                         3
   #define  HTCFG_PWM3_GPIOX                       C
   #define  HTCFG_PWM3_GPION                       8
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define  HTCFG_PWM_TM_IPN                       GPTM0
+
+  #define  HTCFG_PWM0_CHN                         0
+  #define  HTCFG_PWM0_GPIOX                       D
+  #define  HTCFG_PWM0_GPION                       8
+
+  #define  HTCFG_PWM1_CHN                         1
+  #define  HTCFG_PWM1_GPIOX                       A
+  #define  HTCFG_PWM1_GPION                       2
+
+  #define  HTCFG_PWM2_CHN                         2
+  #define  HTCFG_PWM2_GPIOX                       D
+  #define  HTCFG_PWM2_GPION                       10
+
+  #define  HTCFG_PWM3_CHN                         3
+  #define  HTCFG_PWM3_GPIOX                       D
+  #define  HTCFG_PWM3_GPION                       11
 #endif
 
 #ifdef __cplusplus

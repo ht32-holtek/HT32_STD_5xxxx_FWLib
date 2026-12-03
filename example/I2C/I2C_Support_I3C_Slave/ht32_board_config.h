@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    I2C/I2C_Support_I3C_Slave/ht32_board_config.h
- * @version $Rev:: 9705         $
- * @date    $Date:: 2026-03-18 #$
+ * @version $Rev:: 10256        $
+ * @date    $Date:: 2026-11-27 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -44,6 +44,19 @@
   #define HTCFG_I2C_SEQ_FILTER             (SEQ_FILTER_4_PCLK)
   #define HTCFG_I2C_Slave_IRQn             I2C1_IRQn
   #define HTCFG_I2C_Slave_IRQHandler       I2C1_IRQHandler
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_I2C_SLAVE_CLK(ck)          (ck.Bit.I2C0)
+  #define HTCFG_I2C_SLAVE_PORT             (HT_I2C0)
+  #define HTCFG_I2C_SLAVE_SCL_GPIO_ID      (GPIO_PA)
+  #define HTCFG_I2C_SLAVE_SCL_AFIO_PIN     (AFIO_PIN_3)
+  #define HTCFG_I2C_SLAVE_SDA_GPIO_ID      (GPIO_PC)
+  #define HTCFG_I2C_SLAVE_SDA_AFIO_PIN     (AFIO_PIN_4)
+
+  #define HTCFG_I2C_SEQ_FILTER             (SEQ_FILTER_4_PCLK)
+  #define HTCFG_I2C_Slave_IRQn             I2C0_IRQn
+  #define HTCFG_I2C_Slave_IRQHandler       I2C0_IRQHandler
 #endif
 
 #ifdef __cplusplus

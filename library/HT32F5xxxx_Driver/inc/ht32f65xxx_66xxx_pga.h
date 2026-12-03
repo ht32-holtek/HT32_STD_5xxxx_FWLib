@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f65xxx_66xxx_pga.h
- * @version $Rev:: 8632         $
- * @date    $Date:: 2025-04-25 #$
+ * @version $Rev:: 10273        $
+ * @date    $Date:: 2026-11-30 #$
  * @brief   The header file of the PGA library.
  *************************************************************************************************************
  * @attention
@@ -56,39 +56,15 @@
 #define PGA_GAIN_LEVEL_5                          (0x5)
 
 #if (LIBCFG_PGA_REF_V2)
-#define PGA_REF_AGND                              (0x0)
+#define PGA_REF_GND                               (0x0)
 #define PGA_REF_PGA0N                             (0x1)
 #define PGA_REF_PGA1N                             (0x2)
 
-#define IS_PGA_REF(x)                             ((x == PGA_REF_AGND) || (x == PGA_REF_PGA0N) || \
+#define IS_PGA_REF(x)                             ((x == PGA_REF_GND)   || \
+                                                   (x == PGA_REF_PGA0N) || \
                                                    (x == PGA_REF_PGA1N))
 #endif
-/**
- * @brief Enumeration of PGA Gain Type 1.
- */
-typedef enum
-{
-  /* PGAnPGA = 1, PGAnHVDDAEN[1:0] = b0x, PGAnNUG = 0                                                       */
-  PGA_GAIN_6  = PGA_GAIN_LEVEL_0,
-  PGA_GAIN_8  = PGA_GAIN_LEVEL_1,
-  PGA_GAIN_12 = PGA_GAIN_LEVEL_2,
-  PGA_GAIN_16 = PGA_GAIN_LEVEL_3,
-  PGA_GAIN_24 = PGA_GAIN_LEVEL_4,
-  PGA_GAIN_32 = PGA_GAIN_LEVEL_5,
-} PGA_GAIN_TYPE1_Enum;
-/**
- * @brief Enumeration of PGA Gain Type 2.
- */
-typedef enum
-{
-  /* PGAnPGA = 1, PGAnHVDDAEN[1:0] = b10, PGAnNUG = 0                                                       */
-  PGA_GAIN_5  = PGA_GAIN_LEVEL_0,
-  PGA_GAIN_7  = PGA_GAIN_LEVEL_1,
-  PGA_GAIN_11 = PGA_GAIN_LEVEL_2,
-  PGA_GAIN_15 = PGA_GAIN_LEVEL_3,
-  PGA_GAIN_23 = PGA_GAIN_LEVEL_4,
-  PGA_GAIN_31 = PGA_GAIN_LEVEL_5,
-} PGA_GAIN_TYPE2_Enum;
+
 /**
  * @brief Enumeration of Calibration Reference Input.
  */
@@ -97,6 +73,7 @@ typedef enum
   PGA_CALIBRATION_INPUT_NEGATIVE = 0,
   PGA_CALIBRATION_INPUT_POSITIVE = 1,
 } PGA_CALIBRATION_INPUT_Enum;
+
 /**
  * @brief Definition of PGA init structure.
  */
@@ -107,7 +84,36 @@ typedef struct
   u8 PGA_NE;
   u8 PGA_PGA;
   u8 PGA_HVDDA;
+#if (LIBCFG_PGA_PIREF_PREF)
+  u8 PGA_PIREF;
+  u8 PGA_PREF;
+#endif
 } PGA_InitTypeDef;
+
+/**
+  * @brief Enumeration of PGA positive input voltage source.
+  */
+typedef enum{
+  PGA_POSITIVE_IO        = 0,
+  PGA_POSITIVE_HVDDA     = 1,
+#if (LIBCFG_PGA_PIREF_PREF)
+  PGA_POSITIVE_GND_PIREF = 2,
+  PGA_POSITIVE_GND_PREF  = 3
+#endif
+} PGA_POSITIVE_VOL_Enum;
+
+#define IS_PGA_POSITIVE_VOL(x)                   ((x == PGA_POSITIVE_IO) || \
+                                                  (x == PGA_POSITIVE_HVDDA))
+
+#if (LIBCFG_PGA_PIREF_PREF)
+#define IS_PGA_POSITIVE_VOL_PIREF(x)             (IS_PGA_POSITIVE_VOL(x) || \
+                                                  (x == PGA_POSITIVE_GND_PIREF))
+#define IS_PGA_POSITIVE_VOL_PREF(x)              (IS_PGA_POSITIVE_VOL(x) || \
+                                                  (x == PGA_POSITIVE_GND_PREF))
+#else
+#define IS_PGA_POSITIVE_VOL_PIREF(x)             IS_PGA_POSITIVE_VOL(x)
+#define IS_PGA_POSITIVE_VOL_PREF(x)              IS_PGA_POSITIVE_VOL(x)
+#endif
 
 /**
   * @}
@@ -140,20 +146,17 @@ void PGA_StructInit(PGA_InitTypeDef* PGA_InitStruct);
 void PGA_GainConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x);
 void PGA_HVDDACmd(ControlStatus NewState);
 void PGA_CalibrationCmd(HT_PGA0_X_TypeDef* HT_PGAn, ControlStatus NewState);
-void PGA_SetCalibrationInput(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT_Enum PGA_INPUT_x);
+void PGA_SetCalibrationInput(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT_Enum PGA_CALIBRATION_INPUT_x);
 void PGA_SetCalibrationValue(HT_PGA0_X_TypeDef* HT_PGAn, u32 Value);
 FlagStatus PGA_ReadOutputBit(HT_PGA0_X_TypeDef* HT_PGAn);
-void PGA_SetModeInverting(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GAIN_x);
-void PGA_SetModeDifferentiator(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x);
-void PGA_SetModeNonInverting(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GAIN_x);
-void PGA_SetModeInvertingAdder(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x);
-void PGA_SetModeExponent(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x);
-void PGA_SetModeManual(HT_PGA0_X_TypeDef* HT_PGAn);
-void PGA_SetModeNonInvertingAdder(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GAIN_x);
-void PGA_SetModeComparator(HT_PGA0_X_TypeDef* HT_PGAn);
+void PGA_InvertingModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X);
+void PGA_NonInvertingModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X);
+void PGA_FollowerModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X);
+void PGA_ComparatorModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X);
+void PGA_DiffAmpModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X);
 
 #if (LIBCFG_PGA_REF_V2)
-void PGA_VREFConfig(HT_PGA0_X_TypeDef* HT_PGAn, u8 PGA_REF_x);
+void PGA_REFConfig(HT_PGA0_X_TypeDef* HT_PGAn, u8 PGA_REF_x);
 #endif
 
 /**

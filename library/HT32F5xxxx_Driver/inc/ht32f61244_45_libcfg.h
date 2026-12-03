@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f61244_45_libcfg.h
- * @version $Rev:: 6719         $
- * @date    $Date:: 2023-02-08 #$
+ * @version $Rev:: 10303        $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   The library configuration file.
  *************************************************************************************************************
 * @attention
@@ -64,6 +64,7 @@
 #define LIBCFG_ADC_CH8_11                 (1)
 #define LIBCFG_ADC_CH12_15                (1)
 #define LIBCFG_CKCU_NO_AUTO_TRIM          (1)
+#define LIBCFG_CKCU_NO_HSICR              (1)
 #define LIBCFG_FMC_PREFETCH               (1)
 #define LIBCFG_FMC_WAIT_STATE_2           (1)
 #define LIBCFG_PWRCU_VDD_2V0_3V6          (1)

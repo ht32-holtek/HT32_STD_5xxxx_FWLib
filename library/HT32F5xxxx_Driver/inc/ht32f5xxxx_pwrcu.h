@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_pwrcu.h
- * @version $Rev:: 9355         $
- * @date    $Date:: 2025-08-06 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of the Power Control Unit library.
  *************************************************************************************************************
  * @attention
@@ -255,6 +255,9 @@ typedef enum
 #endif
 #if (LIBCFG_PWRCU_PORF)
 #define PWRCU_FLAG_POR          0x0010  /*!< Power-on reset flag                                            */
+#endif
+#if (LIBCFG_PWRCU_PWRSTF)
+#define PWRCU_FLAG_PWRSTF       0x0010  /*!< VDD Power Domain reset flag                                    */
 #endif
 #define PWRCU_FLAG_WUP          0x0100  /*!< External WAKEUP pin flag                                       */
 #define PWRCU_FLAG_WUP0         0x0100  /*!< External WAKEUP0 pin flag                                      */

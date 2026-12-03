@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_pdma.h
- * @version $Rev:: 9842         $
- * @date    $Date:: 2026-06-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of the PDMA library.
  *************************************************************************************************************
  * @attention
@@ -106,7 +106,10 @@ typedef struct
 #define WIDTH_16BIT               (1UL << 2)                    /*!< 16-bit transfer width                  */
 #define WIDTH_32BIT               (2UL << 2)                    /*!< 32-bit transfer width                  */
 
-#define IS_PDMA_WIDTH(WIDTH)      ((WIDTH >> 2) < 3)            /*!< check transfer width parameter         */
+/* check transfer width parameter                                                                           */
+#define IS_PDMA_WIDTH(WIDTH)      ((WIDTH == WIDTH_8BIT)  || \
+                                   (WIDTH == WIDTH_16BIT) || \
+                                   (WIDTH == WIDTH_32BIT))
 
 /* channel number                                                                                           */
 #define PDMA_CH0                  (0)                           /*!< channel 0 number                       */
@@ -137,7 +140,7 @@ typedef struct
 #if defined(USE_HT32F65230_40) || defined(USE_HT32F65232) || defined(USE_HT32F0006) || defined(USE_HT32F61244_45) || defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256) || defined(USE_HT32F61049)
 #define PDMA_SPI0_RX              PDMA_CH4                      /*!< SPI0_RX PDMA channel number            */
 #define PDMA_SPI0_TX              PDMA_CH5                      /*!< SPI0_TX PDMA channel number            */
-#elif defined(USE_HT32F57342_52) || defined(USE_HT32F52357_67) || defined(USE_HT32F67041_51) || defined(USE_HT32F52234_44)
+#elif defined(USE_HT32F57342_52) || defined(USE_HT32F52357_67) || defined(USE_HT32F67041_51) || defined(USE_HT32F52234_44) || defined(USE_HT32F68040)
 #define PDMA_SPI0_RX              PDMA_CH2                      /*!< SPI0_RX PDMA channel number            */
 #define PDMA_SPI0_TX              PDMA_CH3                      /*!< SPI0_TX PDMA channel number            */
 #elif defined(USE_HT32F65233)
@@ -259,7 +262,7 @@ typedef struct
 
 #if (LIBCFG_NO_GPTM0)
 #else
-#if defined(USE_HT32F65230_40) || defined(USE_HT32F65232) || defined (USE_HT32F65233) || defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256) || defined(USE_HT32F61049)
+#if defined(USE_HT32F65230_40) || defined(USE_HT32F65232) || defined (USE_HT32F65233) || defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256) || defined(USE_HT32F61049) || defined(USE_HT32F68040)
 #define PDMA_GPTM0_CH1            PDMA_CH0                      /*!< GPTM0_CH1 PDMA channel number          */
 #define PDMA_GPTM0_CH2            PDMA_CH1                      /*!< GPTM0_CH2 PDMA channel number          */
 #define PDMA_GPTM0_CH0            PDMA_CH2                      /*!< GPTM0_CH0 PDMA channel number          */
@@ -299,6 +302,12 @@ typedef struct
 #define PDMA_SCTM0_CH1            PDMA_CH1                      /*!< SCTM0_CH1 PDMA channel number          */
 #define PDMA_SCTM1_CH0            PDMA_CH2                      /*!< SCTM1_CH0 PDMA channel number          */
 #define PDMA_SCTM1_CH1            PDMA_CH3                      /*!< SCTM1_CH1 PDMA channel number          */
+#elif defined(USE_HT32F68040)
+#define PDMA_SCTM0_CH0            PDMA_CH2                      /*!< SCTM0_CH0 PDMA channel number          */
+#define PDMA_SCTM0_CH1            PDMA_CH3                      /*!< SCTM0_CH1 PDMA channel number          */
+#define PDMA_SCTM1_CH0            PDMA_CH4                      /*!< SCTM1_CH0 PDMA channel number          */
+#define PDMA_SCTM1_CH1            PDMA_CH5                      /*!< SCTM1_CH1 PDMA channel number          */
+#endif
 #if (LIBCFG_SCTM2)
 #define PDMA_SCTM2_CH0            PDMA_CH4                      /*!< SCTM2_CH0 PDMA channel number          */
 #define PDMA_SCTM2_CH1            PDMA_CH5                      /*!< SCTM2_CH1 PDMA channel number          */
@@ -307,7 +316,7 @@ typedef struct
 #define PDMA_SCTM3_CH0            PDMA_CH4                      /*!< SCTM3_CH0 PDMA channel number          */
 #define PDMA_SCTM3_CH1            PDMA_CH5                      /*!< SCTM3_CH1 PDMA channel number          */
 #endif
-#endif
+
 
 #if (LIBCFG_PWM0)
 #if defined(USE_HT32F52234_44)
@@ -365,6 +374,15 @@ typedef struct
 #if (LIBCFG_CORDIC)
 #define PDMA_CORDIC_WR            PDMA_CH4                      /*!< CORDIC_WR PDMA channel number          */
 #define PDMA_CORDIC_RD            PDMA_CH5                      /*!< CORDIC_RD PDMA channel number          */
+#endif
+
+#if defined(USE_HT32F68040)
+#define PDMA_IHTM_A_TMX           PDMA_CH0                      /*!< PDMA_IHTM_A_TMX PDMA channel number    */
+#define PDMA_IHTM_A_MCH0          PDMA_CH1                      /*!< PDMA_IHTM_A_MCH0 PDMA channel number   */
+#define PDMA_IHTM_A_M1N0          PDMA_CH2                      /*!< PDMA_IHTM_A_M1N0 PDMA channel number   */
+#define PDMA_IHTM_B_TMX           PDMA_CH3                      /*!< PDMA_IHTM_B_TMX PDMA channel number    */
+#define PDMA_IHTM_B_MCH0          PDMA_CH4                      /*!< PDMA_IHTM_B_MCH0 PDMA channel number   */
+#define PDMA_IHTM_B_M1N0          PDMA_CH5                      /*!< PDMA_IHTM_B_M1N0 PDMA channel number   */
 #endif
 
 /* flag                                                                                                     */

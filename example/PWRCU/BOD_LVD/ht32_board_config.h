@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    PWRCU/BOD_LVD/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -149,15 +149,15 @@
   #define HTCFG_PWRCU_LVDS    (PWRCU_LVDS_3V)
 #endif
 
-#if defined(USE_HT32F66242)
-  #define HTCFG_PWRCU_LVDS    (PWRCU_LVDS_3V05)
-#endif
-
 #if defined(USE_HT32F66246)
   #define HTCFG_PWRCU_LVDS    (PWRCU_LVDS_3V05)
 #endif
 
 #if defined(USE_HT32F66256)
+  #define HTCFG_PWRCU_LVDS    (PWRCU_LVDS_3V05)
+#endif
+
+#if defined(USE_HT32F68040)
   #define HTCFG_PWRCU_LVDS    (PWRCU_LVDS_3V05)
 #endif
 

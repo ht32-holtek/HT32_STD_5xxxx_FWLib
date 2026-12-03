@@ -45,6 +45,18 @@
   #define HTCFG_I2C_Slave_IRQHandler       I2C0_IRQHandler
 #endif
 
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_I2C_SLAVE_CLK(ck)          (ck.Bit.I2C0)
+  #define HTCFG_I2C_SLAVE_PORT             (HT_I2C0)
+  #define HTCFG_I2C_SLAVE_SCL_GPIO_ID      (GPIO_PA)
+  #define HTCFG_I2C_SLAVE_SCL_AFIO_PIN     (AFIO_PIN_3)
+  #define HTCFG_I2C_SLAVE_SDA_GPIO_ID      (GPIO_PA)
+  #define HTCFG_I2C_SLAVE_SDA_AFIO_PIN     (AFIO_PIN_4)
+
+  #define HTCFG_I2C_Slave_IRQn             I2C0_IRQn
+  #define HTCFG_I2C_Slave_IRQHandler       I2C0_IRQHandler
+#endif
+
 #ifdef __cplusplus
 }
 #endif

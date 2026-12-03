@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_cmp.c
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10310        $
+ * @date    $Date:: 2026-12-03 #$
  * @brief   This file provides all the CMP firmware functions.
  *************************************************************************************************************
  * @attention
@@ -37,6 +37,72 @@
   * @{
   */
 
+/* Private function prototypes -----------------------------------------------------------------------------*/
+#if (LIBCFG_CMP_INPUT_SIGNAL_MAP)
+static ErrStatus _CMP_InputConfig(HT_CMP_TypeDef* HT_CMPn, CMP_InitTypeDef* CMP_InitStruct);
+#endif
+/* Private constants ---------------------------------------------------------------------------------------*/
+/** @defgroup CMP_Private_Define CMP private definitions
+  * @{
+  */
+#if defined(USE_HT32F68040)
+
+#define CMP_POS_INPUT_ROW 12
+#define CMP_POS_INPUT_COL 8
+#define CMP_NEG_INPUT_ROW 12
+#define CMP_NEG_INPUT_COL 4
+
+static const u8 CMP_InvInputSelectionSource[CMP_POS_INPUT_ROW][CMP_POS_INPUT_COL] =
+{
+  { CMP_SOURCE_CP0P, CMP_SOURCE_CP1P, CMP_SOURCE_UNUSED, CMP_SOURCE_UNUSED, CMP_SOURCE_UNUSED,  CMP_SOURCE_UNUSED,  CMP_SOURCE_UNUSED,  CMP_SOURCE_CVREF0}, // CMP0
+  { CMP_SOURCE_CP0P, CMP_SOURCE_CP1P,   CMP_SOURCE_CP2P,   CMP_SOURCE_CP3P,   CMP_SOURCE_CP0N, CMP_SOURCE_PGA0INP, CMP_SOURCE_PGA0OUT,  CMP_SOURCE_CVREF1}, // CMP1
+  { CMP_SOURCE_CP0P, CMP_SOURCE_CP1P,   CMP_SOURCE_CP2P,   CMP_SOURCE_CP3P,  CMP_SOURCE_CP10N, CMP_SOURCE_PGA0INP, CMP_SOURCE_PGA0OUT,  CMP_SOURCE_CVREF2}, // CMP2
+  { CMP_SOURCE_CP0P, CMP_SOURCE_CP1P,   CMP_SOURCE_CP2P,   CMP_SOURCE_CP3P,   CMP_SOURCE_CP0N, CMP_SOURCE_PGA0INP, CMP_SOURCE_PGA0OUT,  CMP_SOURCE_CVREF3}, // CMP3
+  { CMP_SOURCE_CP4P, CMP_SOURCE_CP5P, CMP_SOURCE_UNUSED, CMP_SOURCE_UNUSED, CMP_SOURCE_UNUSED,  CMP_SOURCE_UNUSED,  CMP_SOURCE_UNUSED,  CMP_SOURCE_CVREF4}, // CMP4
+  { CMP_SOURCE_CP4P, CMP_SOURCE_CP5P,   CMP_SOURCE_CP6P,   CMP_SOURCE_CP7P,   CMP_SOURCE_CP4N, CMP_SOURCE_PGA1INP, CMP_SOURCE_PGA1OUT,  CMP_SOURCE_CVREF5}, // CMP5
+  { CMP_SOURCE_CP4P, CMP_SOURCE_CP5P,   CMP_SOURCE_CP6P,   CMP_SOURCE_CP7P,  CMP_SOURCE_CP11N, CMP_SOURCE_PGA1INP, CMP_SOURCE_PGA1OUT,  CMP_SOURCE_CVREF6}, // CMP6
+  { CMP_SOURCE_CP4P, CMP_SOURCE_CP5P,   CMP_SOURCE_CP6P,   CMP_SOURCE_CP7P,   CMP_SOURCE_CP4N, CMP_SOURCE_PGA1INP, CMP_SOURCE_PGA1OUT,  CMP_SOURCE_CVREF7}, // CMP7
+  { CMP_SOURCE_CP8P, CMP_SOURCE_CP5P,   CMP_SOURCE_CP6P,   CMP_SOURCE_CP9P,   CMP_SOURCE_CP7P,  CMP_SOURCE_UNUSED,  CMP_SOURCE_UNUSED,  CMP_SOURCE_CVREF8}, // CMP8
+  { CMP_SOURCE_CP8P, CMP_SOURCE_CP5P,   CMP_SOURCE_CP6P,   CMP_SOURCE_CP9P,   CMP_SOURCE_CP8N,  CMP_SOURCE_UNUSED,  CMP_SOURCE_UNUSED,  CMP_SOURCE_CVREF9}, // CMP9
+  { CMP_SOURCE_CP0P, CMP_SOURCE_CP1P,   CMP_SOURCE_CP2P,   CMP_SOURCE_CP3P,   CMP_SOURCE_CP0N,   CMP_SOURCE_CP10P, CMP_SOURCE_PGA0OUT, CMP_SOURCE_CVREF10}, // CMP10
+  { CMP_SOURCE_CP4P, CMP_SOURCE_CP5P,   CMP_SOURCE_CP6P,   CMP_SOURCE_CP7P,   CMP_SOURCE_CP4N,   CMP_SOURCE_CP11P, CMP_SOURCE_PGA1OUT, CMP_SOURCE_CVREF11}, // CMP11
+};
+
+static const u8 CMP_InputSelectionSource[CMP_NEG_INPUT_ROW][CMP_NEG_INPUT_COL] =
+{
+  {  CMP_SOURCE_CVREF0,  CMP_SOURCE_CP0N, CMP_SOURCE_UNUSED, CMP_SOURCE_UNUSED}, // CMP0
+  {  CMP_SOURCE_CVREF1,  CMP_SOURCE_CP1P,   CMP_SOURCE_CP0P,  CMP_SOURCE_CP10N}, // CMP1
+  {  CMP_SOURCE_CVREF2,  CMP_SOURCE_CP8P,   CMP_SOURCE_CP2P,  CMP_SOURCE_CP10P}, // CMP2
+  {  CMP_SOURCE_CVREF3,  CMP_SOURCE_CP8P,   CMP_SOURCE_CP8N,   CMP_SOURCE_CP3P}, // CMP3
+  {  CMP_SOURCE_CVREF4,  CMP_SOURCE_CP4N, CMP_SOURCE_UNUSED, CMP_SOURCE_UNUSED}, // CMP4
+  {  CMP_SOURCE_CVREF5,  CMP_SOURCE_CP5P,   CMP_SOURCE_CP4P,  CMP_SOURCE_CP11N}, // CMP5
+  {  CMP_SOURCE_CVREF6,  CMP_SOURCE_CP8P,   CMP_SOURCE_CP6P,  CMP_SOURCE_CP11P}, // CMP6
+  {  CMP_SOURCE_CVREF7,  CMP_SOURCE_CP8P,   CMP_SOURCE_CP8N,   CMP_SOURCE_CP7P}, // CMP7
+  {  CMP_SOURCE_CVREF8,  CMP_SOURCE_CP8N,   CMP_SOURCE_CP9P,   CMP_SOURCE_CP7P}, // CMP8
+  {  CMP_SOURCE_CVREF9,  CMP_SOURCE_CP8N,   CMP_SOURCE_CP8P,   CMP_SOURCE_CP7P}, // CMP9
+  { CMP_SOURCE_CVREF10, CMP_SOURCE_CP10N, CMP_SOURCE_CVREF0, CMP_SOURCE_UNUSED}, // CMP10
+  { CMP_SOURCE_CVREF11, CMP_SOURCE_CP11N, CMP_SOURCE_CVREF4, CMP_SOURCE_UNUSED}, // CMP11
+};
+#endif
+
+#if (LIBCFG_CMP_CALIBRATION)
+#define OC_COFM_CALIBRATION_MODE                 (1)
+#define OC_COFM_POS                              31
+
+#define OC_RS_POS                                24
+
+#define OC_COF_DEFAULT_VALUE                     (0x20)
+#define OC_COF_POS                               0
+#define OC_COF_MASK                              (0x3Ful << OC_COF_POS)
+
+#define CR_STS_HIGH                              (1)
+#define CR_STS_POS                               15
+
+#define IS_CMP_CALIBRATION_VALUE(x)              ((x) <= 0x3Ful)
+#endif
+/**
+  * @}
+  */
 
 /* Global functions ----------------------------------------------------------------------------------------*/
 /** @defgroup CMP_Exported_Functions CMP exported functions
@@ -90,7 +156,7 @@ void CMP_Init(HT_CMP_TypeDef* HT_CMPn, CMP_InitTypeDef* CMP_InitStruct)
   Assert_Param(IS_CMP_ScalerEnable(CMP_InitStruct->CMP_ScalerEnable));
   Assert_Param(IS_CMP_CoutSynchronized(CMP_InitStruct->CMP_CoutSync));
   Assert_Param(IS_CMP_OutputPol_Set(CMP_InitStruct->CMP_OutputPol));
-  #if (LIBCFG_CMP_65x_66x_VER)
+  #if (LIBCFG_CMP_65x_66x_VER)|| (LIBCFG_CMP_NEGINPUT)
   Assert_Param(IS_CMP_InputSelection(CMP_InitStruct->CMP_InputSelection));
   #endif
   Assert_Param(IS_CMP_InvInputSelection(CMP_InitStruct->CMP_InvInputSelection));
@@ -107,12 +173,19 @@ void CMP_Init(HT_CMP_TypeDef* HT_CMPn, CMP_InitTypeDef* CMP_InitStruct)
   #endif
   #endif
 
+  #if (LIBCFG_CMP_INPUT_SIGNAL_MAP)
+  if (_CMP_InputConfig(HT_CMPn, CMP_InitStruct) != SUCCESS)
+  {
+    while(1){}; 
+  }
+  #endif
+
   HT_CMPn->CR |= CMP_InitStruct->CMP_Wakeup | CMP_InitStruct->CMP_OutputSelection | CMP_InitStruct->CMP_ScalerSource | \
                  CMP_InitStruct->CMP_ScalerOutputBuf | CMP_InitStruct->CMP_ScalerEnable | CMP_InitStruct->CMP_CoutSync | \
                  CMP_InitStruct->CMP_OutputPol | CMP_InitStruct->CMP_InvInputSelection | CMP_InitStruct->CMP_Hysteresis | \
                  CMP_InitStruct->CMP_Speed;
 
-  #if (LIBCFG_CMP_65x_66x_VER)
+  #if (LIBCFG_CMP_65x_66x_VER) || (LIBCFG_CMP_NEGINPUT)
   #if (LIBCFG_CMP_POS_INPUT_SEL_V4)
   if (CMP_InitStruct->CMP_InputSelection == CMP_INPUT_PGA0O)
   {
@@ -314,7 +387,7 @@ FlagStatus CMP_GetOutputStatus(HT_CMP_TypeDef* HT_CMPn)
  * @param Scaler_Value: value to be loaded in the selected data register
  * @retval None
  ************************************************************************************************************/
-void CMP_SetScalerValue(HT_CMP_TypeDef* HT_CMPn, u8 Scaler_Value)
+void CMP_SetScalerValue(HT_CMP_TypeDef* HT_CMPn, CMP_ScalerTypeDef Scaler_Value)
 {
   /* Check the parameters                                                                                   */
   Assert_Param(IS_CMP(HT_CMPn));
@@ -359,6 +432,147 @@ void CMP_Output_SyncSource_Select(HT_CMP_TypeDef* HT_CMPn, CMP_SYNCOUT_Enum CMP_
   Assert_Param(IS_CMP_SYNC_SOURCE(CMP_SYNCOUT_x));
 
   HT_CMPn->CO = (HT_CMPn->CO & 0xFFFFFFF0) | CMP_SYNCOUT_x;
+}
+#endif
+
+#if (LIBCFG_CMP_INPUT_SIGNAL_MAP)
+/*********************************************************************************************************//**
+ * @brief Configure both comparator input sources using signal identities.
+ * @param HT_CMPn: where HT_CMPn is the selected CMP from the CMP peripherals.
+ * @param CMP_InitStruct: pointer to an CMP_InitTypeDef structure.
+ * @retval SUCCESS: both input selections have been applied.
+ * @retval ERROR: invalid comparator or unsupported source; no registers are written.
+ ************************************************************************************************************/
+static ErrStatus _CMP_InputConfig(HT_CMP_TypeDef* HT_CMPn, CMP_InitTypeDef* CMP_InitStruct)
+{
+  u32 uIndex;
+  u32 uPositive;
+  u32 uNegative;
+
+  if (HT_CMPn == HT_CMP0) { uIndex = 0; }
+  else if (HT_CMPn == HT_CMP1) { uIndex = 1; }
+  else if (HT_CMPn == HT_CMP2) { uIndex = 2; }
+  else if (HT_CMPn == HT_CMP3) { uIndex = 3; }
+  else if (HT_CMPn == HT_CMP4) { uIndex = 4; }
+  else if (HT_CMPn == HT_CMP5) { uIndex = 5; }
+  else if (HT_CMPn == HT_CMP6) { uIndex = 6; }
+  else if (HT_CMPn == HT_CMP7) { uIndex = 7; }
+  else if (HT_CMPn == HT_CMP8) { uIndex = 8; }
+  else if (HT_CMPn == HT_CMP9) { uIndex = 9; }
+  else if (HT_CMPn == HT_CMP10) { uIndex = 10; }
+  else if (HT_CMPn == HT_CMP11) { uIndex = 11; }
+  else { return ERROR; }
+
+  if ((CMP_InitStruct->CMP_InputSelection >= CMP_SOURCE_COUNT) ||
+      (CMP_InitStruct->CMP_InvInputSelection >= CMP_SOURCE_COUNT))
+  {
+    return ERROR;
+  }
+
+  for (uPositive = 0; uPositive < CMP_POS_INPUT_COL; uPositive++)
+  {
+    if (CMP_InvInputSelectionSource[uIndex][uPositive] == CMP_InitStruct->CMP_InputSelection) { break; }
+  }
+  for (uNegative = 0; uNegative < CMP_NEG_INPUT_COL; uNegative++)
+  {
+    if (CMP_InputSelectionSource[uIndex][uNegative] == CMP_InitStruct->CMP_InvInputSelection) { break; }
+  }
+  if ((uPositive == CMP_POS_INPUT_COL) || (uNegative == CMP_NEG_INPUT_COL))
+  {
+    return ERROR;
+  }
+
+  CMP_InitStruct->CMP_InputSelection = (u32)uPositive << 0;
+  CMP_InitStruct->CMP_InvInputSelection = (u32)uNegative << 4;
+  return SUCCESS;
+}
+#endif
+
+#if (LIBCFG_CMP_CALIBRATION)
+/*********************************************************************************************************//**
+ * @brief Enable or Disable the Calibration mode.
+ * @param HT_CMPn: where HT_CMPn is the selected CMP from the CMP peripherals.
+ * @param NewState: This parameter can be ENABLE or DISABLE.
+ * @retval None
+*************************************************************************************************************/
+void CMP_CalibrationCmd(HT_CMP_TypeDef* HT_CMPn, ControlStatus NewState)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_CMP(HT_CMPn));
+  Assert_Param(IS_CONTROL_STATUS(NewState));
+
+  if(NewState != DISABLE)
+  {
+    HT_CMPn->OC |= (u32)OC_COFM_CALIBRATION_MODE << OC_COFM_POS;
+  }
+  else
+  {
+    HT_CMPn->OC &= ~((u32)OC_COFM_CALIBRATION_MODE << OC_COFM_POS);
+  }
+}
+
+/*********************************************************************************************************//**
+ * @brief Configure the direction of Calibration reference pins.
+ * @param HT_CMPn: where HT_CMPn is the selected CMP from the CMP peripherals.
+ * @param CMP_CALIBRATION_INPUT_x: where CMP_INPUT_x is the calibration reference.
+ *   This parameter can be one of the following values:
+ *     @arg CMP_CALIBRATION_INPUT_NEGATIVE
+ *     @arg CMP_CALIBRATION_INPUT_POSITIVE
+ * @retval None
+*************************************************************************************************************/
+void CMP_SetCalibrationInput(HT_CMP_TypeDef* HT_CMPn, CMP_CALIBRATION_INPUT_Enum CMP_CALIBRATION_INPUT_x)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_CMP(HT_CMPn));
+  Assert_Param(IS_CALIBRATION_CMP_INPUT(CMP_CALIBRATION_INPUT_x));
+
+  if(CMP_CALIBRATION_INPUT_x == CMP_CALIBRATION_INPUT_NEGATIVE)
+  {
+    HT_CMPn->OC &= ~((u32)ENABLE << OC_RS_POS);
+  }
+  else
+  {
+    HT_CMPn->OC |= (u32)ENABLE << OC_RS_POS;
+  }
+}
+
+/*********************************************************************************************************//**
+ * @brief Configure the calibration value.
+ * @param HT_CMPn: where HT_CMPn is the selected CMP from the CMP peripherals.
+ * @param Value: the calibration value.
+ * @retval None
+*************************************************************************************************************/
+void CMP_SetCalibrationValue(HT_CMP_TypeDef* HT_CMPn, u32 Value)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_CMP(HT_CMPn));
+  Assert_Param(IS_CMP_CALIBRATION_VALUE(Value));
+
+  HT_CMPn->OC = (HT_CMPn->OC & ~(u32)(OC_COF_MASK)) | Value;
+}
+
+/*********************************************************************************************************//**
+ * @brief Check whether the specified CMP flag has been set.
+ * @param HT_CMPn: where HT_CMPn is the selected CMP from the CMP peripherals.
+ * @retval None
+*************************************************************************************************************/
+FlagStatus CMP_ReadOutputBit(HT_CMP_TypeDef* HT_CMPn)
+{
+  FlagStatus Status;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_CMP(HT_CMPn));
+
+  if ((HT_CMPn->CR & ((u32)CR_STS_HIGH << CR_STS_POS)) != RESET)
+  {
+    Status = SET;
+  }
+  else
+  {
+    Status = RESET;
+  }
+
+  return Status;
 }
 #endif
 /**

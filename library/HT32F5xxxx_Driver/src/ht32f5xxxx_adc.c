@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_adc.c
- * @version $Rev:: 9814         $
- * @date    $Date:: 2026-05-26 #$
+ * @version $Rev:: 10310        $
+ * @date    $Date:: 2026-12-03 #$
  * @brief   This file provides all the ADC firmware functions.
  *************************************************************************************************************
  * @attention
@@ -42,15 +42,30 @@
 /** @defgroup ADC_Private_Define ADC private definitions
   * @{
   */
-#define ADC_ENABLE_BIT       (0x00000080)
-#define ADC_SOFTWARE_RESET   (0x00000040)
-#define LST_SEQ_SET          (0x0000001F)
-#define TCR_SC_SET           (0x00000001)
+#define ADC_ENABLE_BIT                         (0x00000080)
+#define ADC_SOFTWARE_RESET                     (0x00000040)
+#define LST_SEQ_SET                            (0x0000001F)
+#define TCR_SC_SET                             (0x00000001)
 
-#define HLST_SEQ_SET         (0x0000001F)
-#define HTCR_SC_SET          (0x00000001)
+#define AWD_UPPER_Pos        (24)
+#define AWD_LOWER_Pos        (16)
+#define AWD_UPPER_LOWER_Mask (0x0F)
 
-#define ADC_VREF_MVDDAEN     (0x00000100)
+#define HLST_SEQ_SET                           (0x0000001F)
+#define HTCR_SC_SET                            (0x00000001)
+
+#define ADC_VREF_MVDDAEN                       (0x00000100)
+
+#if (LIBCFG_ADC_FLEXIBLE_VREFVALR)
+#define ADC_VREFVALR_KEY                       (0x9C3A0000)
+#endif
+
+#if (LIBCFG_ADC_CONFLICT)
+#define ADC_TRIGGER_CONFLICTEN                 (0x10000000)
+#define ADC_DATA_SUM_MAX_MIN_CNT_ENABLE        (0x04000000)
+#define ADC_FLAG_BUSY                          (0x02000000)
+#define ADC_FLAG_SUMOVERFLOW                   (0x02000000)
+#endif
 /**
   * @}
   */
@@ -458,6 +473,35 @@ void ADC_AWDThresholdsConfig(HT_ADC_TypeDef* HT_ADCn, u16 UPPER, u16 LOWER)
 
   HT_ADCn->WTR = (UPPER << 16) | LOWER;
 }
+
+/*********************************************************************************************************//**
+ * @brief Get the ADC channel number associated with the selected analog watchdog threshold violation.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param Sel: Specifies the analog watchdog threshold status to read.
+ *   This parameter can be one of the following values:
+ *      @arg ADC_AWD_UPPER: Get the channel whose conversion result exceeded the upper threshold.
+ *      @arg ADC_AWD_LOWER: Get the channel whose conversion result fell below the lower threshold.
+ * @retval ADC channel number (0 to 11)
+ ************************************************************************************************************/
+u8 ADC_GetAWDThresholdsStatus(HT_ADC_TypeDef* HT_ADCn, u8 Sel)
+{
+  u32 Status;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_AWD_THRESHOLD(Sel));
+
+  Status = HT_ADCn->WCR;
+  if (Sel != ADC_AWD_UPPER)
+  {
+    Status = (Status >> AWD_LOWER_Pos) & AWD_UPPER_LOWER_Mask;
+  }
+  else
+  {
+    Status = (Status >> AWD_UPPER_Pos) & AWD_UPPER_LOWER_Mask;
+  }
+  return (u8)Status;
+}
 #endif
 
 #if (LIBCFG_PDMA)
@@ -591,6 +635,298 @@ void ADC_MVDDACmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState)
   }
 }
 #endif
+
+#if (LIBCFG_ADC_TRIG_DELAY)
+/*********************************************************************************************************//**
+ * @brief Configure the ADC Trigger Delay.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals. (ADC1 only)
+  * @param HDelayTime: High priority ADC trigger delay.
+ *   This parameter must be between 0x00 to 0xFF.
+ * @param DelayTime: Regular ADC trigger delay.
+ *   This parameter must be between 0x00 to 0xFF.
+ * @retval None
+ ************************************************************************************************************/
+void ADC_TrigDelayConfig(HT_ADC_TypeDef* HT_ADCn, u8 HDelayTime, u8 DelayTime)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+
+  HT_ADCn->CFGR = (HDelayTime << 16 | DelayTime << 8);
+}
+#endif
+
+#if (LIBCFG_ADC_FLEXIBLE_VREFVALR)
+/*********************************************************************************************************//**
+ * @brief Set the internal voltage reference calibration value.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param VREFVALR : specify the internal voltage reference calibration value.
+ *   This parameter must be a number between 0 and 0x7F
+ * @retval None
+ ************************************************************************************************************/
+void ADC_SetVoltageReferenceValue(HT_ADC_TypeDef* HT_ADCn, u8 VREFVALR)
+{
+  u32 uVREFVALRTemp;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_VREFVALR(VREFVALR));
+
+  /* Set the internal voltage reference calibration value                                                   */
+  uVREFVALRTemp = HT_ADCn->VREFVALR & ADC_VREFVALR_MASK;
+
+  /* Disable write protection                                                                               */
+  HT_ADCn->VREFVALR = ADC_VREFVALR_KEY | uVREFVALRTemp;
+
+  /* Set the internal voltage reference calibration value and write protection                              */
+  HT_ADCn->VREFVALR = VREFVALR & ADC_VREFVALR_MASK;
+}
+
+/*********************************************************************************************************//**
+ * @brief Get the internal voltage reference calibration value.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @retval The internal voltage reference calibration value between 0 and 0x7F
+ ************************************************************************************************************/
+u8 ADC_GetVoltageReferenceValue(HT_ADC_TypeDef* HT_ADCn)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+
+  return (u8)(HT_ADCn->VREFVALR & ADC_VREFVALR_MASK);
+}
+#endif
+
+#if (LIBCFG_ADC_CONFLICT)
+/*********************************************************************************************************//**
+ * @brief Enable or disable the ADC conversion trigger conflict detection.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param NewState: This parameter can be ENABLE or DISABLE.
+ * @retval None
+ ************************************************************************************************************/
+void ADC_ConflictOffConvTrigCmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_CONTROL_STATUS(NewState));
+
+  if (NewState != DISABLE)
+  {
+    HT_ADCn->CR |= ADC_TRIGGER_CONFLICTEN;
+  }
+  else
+  {
+    HT_ADCn->CR &= ~(ADC_TRIGGER_CONFLICTEN);
+  }
+}
+#endif
+
+#if (LIBCFG_ADC_SUM_MIN_MAX_CNT)
+/*********************************************************************************************************//**
+ * @brief Enable or disable the ADC sum, maximum, minimum, and count functions.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param NewState: This parameter can be ENABLE or DISABLE.
+ * @retval None
+ ************************************************************************************************************/
+void ADC_SumMaxMinCntCmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_CONTROL_STATUS(NewState));
+
+  if (NewState != DISABLE)
+  {
+    HT_ADCn->CR |= ADC_DATA_SUM_MAX_MIN_CNT_ENABLE;
+  }
+  else
+  {
+    HT_ADCn->CR &= ~(ADC_DATA_SUM_MAX_MIN_CNT_ENABLE);
+  }
+}
+
+/*********************************************************************************************************//**
+ * @brief Get the ADC conversion busy flag status.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @retval SET or RESET
+ ************************************************************************************************************/
+FlagStatus ADC_GetConvBusyFlagStatus(HT_ADC_TypeDef* HT_ADCn)
+{
+  FlagStatus Status;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+
+  if ((HT_ADCn->CR & ADC_FLAG_BUSY) != RESET)
+  {
+    Status = SET;
+  }
+  else
+  {
+    Status = RESET;
+  }
+  return Status;
+}
+
+/*********************************************************************************************************//**
+ * @brief Get the overflow flag status of the ADC conversion data sum.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param ADC_REGULAR_DATAn: where n can be 0 ~ 7
+ * @retval SET or RESET
+ ************************************************************************************************************/
+FlagStatus ADC_GetSUMConvDataOverflowFlag(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn)
+{
+  FlagStatus Status;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_REGULAR_DATA(ADC_REGULAR_DATAn));
+
+  if ((HT_ADCn->DSR[ADC_REGULAR_DATAn] & ADC_FLAG_SUMOVERFLOW) != RESET)
+  {
+    Status = SET;
+  }
+  else
+  {
+    Status = RESET;
+  }
+  return Status;
+}
+
+/*********************************************************************************************************//**
+ * @brief Return the result of ADC regular channel conversion.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param ADC_REGULAR_DATAn: where n can be 0 ~ 7
+ * @retval The Summation ADC conversion result.
+ ************************************************************************************************************/
+u32 ADC_GetSUMConvData(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_REGULAR_DATA(ADC_REGULAR_DATAn));
+
+  return (HT_ADCn->DSR[ADC_REGULAR_DATAn] & 0x01FFFFFF);
+}
+
+/*********************************************************************************************************//**
+ * @brief Return the result of ADC regular channel conversion.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param ADC_REGULAR_DATAn: where n can be 0 ~ 7
+ * @retval The minimum ADC conversion result.
+ ************************************************************************************************************/
+u32 ADC_GetMINConvData(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_REGULAR_DATA(ADC_REGULAR_DATAn));
+
+  return (HT_ADCn->DMR[ADC_REGULAR_DATAn] & 0x0000FFFF);
+}
+
+/*********************************************************************************************************//**
+ * @brief Return the result of ADC regular channel conversion.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param ADC_REGULAR_DATAn: where n can be 0 ~ 7
+ * @retval The maximum ADC conversion result.
+ ************************************************************************************************************/
+u32 ADC_GetMAXConvData(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_REGULAR_DATA(ADC_REGULAR_DATAn));
+
+  return ((HT_ADCn->DMR[ADC_REGULAR_DATAn] & 0xFFFF0000) >> 16);
+}
+
+/*********************************************************************************************************//**
+ * @brief Clear the ADC conversion data.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @retval None
+ ************************************************************************************************************/
+void ADC_ClearConvData(HT_ADC_TypeDef* HT_ADCn)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+
+  HT_ADCn->TSSR |= (1u << 28);
+}
+
+/*********************************************************************************************************//**
+ * @brief Return the ADC automatic conversion time counter value.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @retval The ADC automatic conversion time counter value.
+ ************************************************************************************************************/
+u32 ADC_GetAutoConvTimeCounter(HT_ADC_TypeDef* HT_ADCn)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+
+  return (HT_ADCn->ATCNTR & 0x0000FFFF);
+}
+#endif
+
+#if (LIBCFG_ADC_TRIGGER_CMP_IHTM)
+/*********************************************************************************************************//**
+ * @brief Configure the ADC trigger source for regular channels conversion.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param ADC_TRIG_x:
+ *   This parameter can be one of the following values:
+ *     @arg ADC_TRIG_CMPn_START/STOP                 : where n can be 0 ~ 11
+ *     @arg ADC_TRIG_IHTM_x_MCHnO_START/STOP         : where x is A or B, and n = 0 ~ 1
+ *     @arg ADC_TRIG_IHTM_x_MCHnNO_START/STOP        : where x is A or B, and n = 0 ~ 1
+ *     @arg ADC_TRIG_IHTM_x_NCNTOV_START/STOP        : where x is A or B
+ *     @arg ADC_TRIG_IHTM_x_DCNTOV_START/STOP        : where x is A or B
+ * @param ADC_EVENT_EDGE_x:
+ *   This parameter can be one of the following values:
+ *     @arg ADC_EVENT_EDGE_RISING
+ *     @arg ADC_EVENT_EDGE_FALLING
+ * @retval None
+ ************************************************************************************************************/
+void ADC_RegularEdgeTrigConfig(HT_ADC_TypeDef* HT_ADCn, u16 ADC_TRIG_x, ADC_EVENT_EDGE_Enum ADC_EVENT_EDGE_x)
+{
+  u32 uSource;
+  u32 uEdge;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_TRIG_START_STOP(ADC_TRIG_x));
+
+  uSource = (u32)(ADC_TRIG_x >> 8);
+  uEdge = (u32)ADC_EVENT_EDGE_x;
+
+  switch (ADC_TRIG_x & 0xFF)
+  {
+    case 0:  /* CMP_START */
+      HT_ADCn->TCR &= ~(1 << 4);
+      HT_ADCn->TSR1 = (HT_ADCn->TSR1 & ~(0xF << 4)) | (uSource << 4);
+      HT_ADCn->TSSR = (HT_ADCn->TSSR & ~(1 << 2)) | (uEdge << 2);
+      HT_ADCn->TCR |= (1 << 4);
+      break;
+
+    case 1:  /* CMP_STOP */
+      HT_ADCn->TCR &= ~(1 << 20);
+      HT_ADCn->TSR1 = (HT_ADCn->TSR1 & ~(0xF << 20)) | (uSource << 20);
+      HT_ADCn->TSSR = (HT_ADCn->TSSR & ~(1 << 3)) | (uEdge << 3);
+      HT_ADCn->TCR |= (1 << 20);
+      break;
+
+    case 2:  /* IHTM_START */
+      HT_ADCn->TCR &= ~(1 << 5);
+      HT_ADCn->TSR1 = (HT_ADCn->TSR1 & ~(0xF << 0)) | (uSource << 0);
+      HT_ADCn->TSSR = (HT_ADCn->TSSR & ~(1 << 0)) | (uEdge << 0);
+      HT_ADCn->TCR |= (1 << 5);
+      break;
+
+    case 3:  /* IHTM_STOP */
+      HT_ADCn->TCR &= ~(1 << 18);
+      HT_ADCn->TSR1 = (HT_ADCn->TSR1 & ~(0xF << 16)) | (uSource << 16);
+      HT_ADCn->TSSR = (HT_ADCn->TSSR & ~(1 << 1)) | (uEdge << 1);
+      HT_ADCn->TCR |= (1UL << 18);
+      break;
+
+    default:
+      return;
+  }
+}
+#endif
+
 /**
   * @}
   */

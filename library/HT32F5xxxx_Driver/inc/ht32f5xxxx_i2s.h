@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_i2s.h
- * @version $Rev:: 2960         $
- * @date    $Date:: 2018-08-02 #$
+ * @version $Rev:: 10287        $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   The header file of the I2S library.
  *************************************************************************************************************
  * @attention
@@ -200,6 +200,16 @@ typedef struct
 #define I2S_PDMAREQ_RX                            (1UL << 14)
 
 #define IS_I2S_PDMA_REQ(REQ)                      (((REQ & 0xFFFF9FFF) == 0) && (REQ != 0))
+
+/* Rate Control                                                                                             */
+typedef enum
+{
+  I2S_RATE_SLOWER                               = (u32)0x00000000,
+  I2S_RATE_FASTER                               = (u32)0x00020000
+} I2S_RATE_Enum;
+
+#define IS_RATE(x)                                ((x == I2S_RATE_SLOWER) || (x == I2S_RATE_FASTER))
+#define IS_RATE_VALUE(x)                          (x < 0x000FFFFF)
 /**
   * @}
   */
@@ -220,6 +230,9 @@ u8 I2S_GetFIFOStatus(u32 I2S_FIFO);
 void I2S_IntConfig(u32 I2S_Int, ControlStatus NewState);
 FlagStatus I2S_GetFlagStatus(u32 I2S_Flag);
 void I2S_ClearFlag(u32 I2S_Flag);
+void I2S_RateCmd(ControlStatus NewState);
+void I2S_RateConfig(I2S_RATE_Enum Sel);
+void I2S_SetRateValue(u32 I2S_RateValue);
 /**
   * @}
   */

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    TM/PWMOut_PDMA/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -286,6 +286,16 @@
   #define _HTCFG_PWM0_CHN                         0
 
   #define HTCFG_PDMA_CH                           (PDMA_MCTM0_UEV1)
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define  HTCFG_PWM_IPN                          GPTM0
+
+  #define _HTCFG_PWM0_GPIOX                       D
+  #define _HTCFG_PWM0_GPION                       8
+  #define _HTCFG_PWM0_CHN                         0
+
+  #define HTCFG_PDMA_CH                           (PDMA_GPTM0_UEV)
 #endif
 
 #define HTCFG_PWM_PORT                            STRCAT2(HT_,             HTCFG_PWM_IPN)

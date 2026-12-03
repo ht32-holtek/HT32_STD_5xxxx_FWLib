@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    EXTI/EXTI_Key_LED/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -401,6 +401,16 @@
   #define _HTCFG_KEY1_GPIOX                       C
   #define  HTCFG_KEY1_GPION                       1
   #define  HTCFG_KEY1_EXTI_IRQn                   EXTI1_IRQn
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_WAKE_GPIOX                       B
+  #define  HTCFG_WAKE_GPION                       12
+  #define  HTCFG_WAKE_EXTI_IRQn                   EXTI12_IRQn
+
+  #define _HTCFG_KEY1_GPIOX                       D
+  #define  HTCFG_KEY1_GPION                       8
+  #define  HTCFG_KEY1_EXTI_IRQn                   EXTI8_IRQn
 #endif
 
 #define HTCFG_WAKE_GPIO_CK                        STRCAT2(P,              _HTCFG_WAKE_GPIOX)

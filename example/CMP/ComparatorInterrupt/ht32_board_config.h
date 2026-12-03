@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    CMP/ComparatorInterrupt/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -39,6 +39,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          COMP_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F52354_SK)
@@ -47,6 +48,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          COMP_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F57352_SK)
@@ -55,6 +57,7 @@
   #define _HTCFG_CP_GPION                         7
   #define HTCFG_CMP_IRQn                          COMP_DAC_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_DAC_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F52367_SK)
@@ -63,6 +66,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          COMP_DAC_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_DAC_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_BM53A367A_DVB)
@@ -71,6 +75,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          COMP_DAC_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_DAC_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F54253_SK)
@@ -79,6 +84,7 @@
   #define _HTCFG_CP_GPION                         7
   #define HTCFG_CMP_IRQn                          COMP_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F65240_DVB)
@@ -87,6 +93,7 @@
   #define _HTCFG_CP_GPION                         6
   #define HTCFG_CMP_IRQn                          CMP0_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F65240_SK)
@@ -95,6 +102,7 @@
   #define _HTCFG_CP_GPION                         6
   #define HTCFG_CMP_IRQn                          CMP0_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F65232_DVB)
@@ -103,6 +111,7 @@
   #define _HTCFG_CP_GPION                         7
   #define HTCFG_CMP_IRQn                          CMP1_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP1_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F65233_DVB)
@@ -111,6 +120,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          CMP0_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F50452_SK)
@@ -119,6 +129,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          COMP_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F53252_SK)
@@ -127,6 +138,7 @@
   #define _HTCFG_CP_GPION                         2
   #define HTCFG_CMP_IRQn                          COMP_IRQn
   #define HTCFG_CMP_IRQHandler                    COMP_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F66242_DVB)
@@ -135,6 +147,7 @@
   #define _HTCFG_CP_GPION                         11
   #define HTCFG_CMP_IRQn                          CMP0_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F66246_DVB)
@@ -143,6 +156,7 @@
   #define _HTCFG_CP_GPION                         11
   #define HTCFG_CMP_IRQn                          CMP0_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
 #endif
 
 #if defined(USE_HT32F66256_DVB)
@@ -151,6 +165,16 @@
   #define _HTCFG_CP_GPION                         4
   #define HTCFG_CMP_IRQn                          CMP0_IRQn
   #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_FUN_CMP
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_CP_PORT                           HT_CMP0
+  #define _HTCFG_CP_GPIOX                         A
+  #define _HTCFG_CP_GPION                         6
+  #define HTCFG_CMP_IRQn                          CMP0_IRQn
+  #define HTCFG_CMP_IRQHandler                    CMP0_IRQHandler
+  #define HTCFG_CMP_AFIO                          AFIO_MODE_3
 #endif
 
 #define HTCFG_CP_GPIO_ID                          STRCAT2(GPIO_P,         _HTCFG_CP_GPIOX)

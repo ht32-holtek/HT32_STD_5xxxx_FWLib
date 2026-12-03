@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_ckcu.h
- * @version $Rev:: 9835         $
- * @date    $Date:: 2026-05-28 #$
+ * @version $Rev:: 10288        $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   The header file of the Clock Control Unit library.
  *************************************************************************************************************
  * @attention
@@ -512,7 +512,7 @@ typedef union
     unsigned long LCDC       :1;    // Bit 20
     unsigned long DAC0       :1;    // Bit 21
     unsigned long CMP        :1;    // Bit 22
-#if defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256)
+#if defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256) || defined(USE_HT32F68040)
     unsigned long PGA        :1;    // Bit 23
 #elif defined(USE_HT32F65233)
     unsigned long OPA_PGA    :1;    // Bit 23
@@ -745,6 +745,10 @@ typedef enum
 #define CKCU_DBG_MCTM0_HALT     (1UL << 4)
 #endif
 
+#if (LIBCFG_IHTM0)
+#define CKCU_DBG_IHTM0_HALT     (1UL << 4)
+#endif
+
 #if (LIBCFG_MCTM1)
 #define CKCU_DBG_MCTM1_HALT     (1UL << 5)
 #endif
@@ -890,9 +894,9 @@ typedef enum
 #define IS_CKCU_HSE_MEDIUM_HIGH_GAIN_MODE(x)    (0)
 #endif
 
-#define IS_GAINMODE(GanMode)    ((GanMode == CKCU_HSE_LOW_GAIN_MODE)         || \
-                                 (IS_CKCU_HSE_MEDIUM_LOW_GAIN_MODE(GanMode)  || \
-                                 (IS_CKCU_HSE_MEDIUM_HIGH_GAIN_MODE(GanMode) || \
+#define IS_GAINMODE(GanMode)    ((GanMode == CKCU_HSE_LOW_GAIN_MODE)          || \
+                                 (IS_CKCU_HSE_MEDIUM_LOW_GAIN_MODE(GanMode))  || \
+                                 (IS_CKCU_HSE_MEDIUM_HIGH_GAIN_MODE(GanMode)) || \
                                  (GanMode == CKCU_HSE_HIGH_GAIN_MODE))
 #endif
 
@@ -1000,6 +1004,16 @@ void CKCU_SetHSIReadyCounter(u8 value);
 
 #if (!LIBCFG_CKCU_NO_HSE)
 void CKCU_SetHSEGainMode(u32 GanMode);
+#endif
+
+#if (LIBCFG_CKCU_LSI_TRIM)
+void CKCU_LSIManualTrimInit(void);
+void CKCU_LSIManualTrimCmd(ControlStatus Cmd);
+bool CKCU_LSIManualTrimIsReady(u32 ErrorCount);
+#endif
+#if (!LIBCFG_CKCU_NO_HSICR)
+u16 CKCU_GetHSIAutoTrimValue(void);
+void CKCU_HSIAutoTrimValueConfig(u16 TrimValue);
 #endif
 
 /**

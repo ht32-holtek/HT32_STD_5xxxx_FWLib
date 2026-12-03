@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    I2C/Slave_Repeat_Start_Solution/ht32f5xxxx_01_it.c
- * @version $Rev:: 9542         $
- * @date    $Date:: 2025-11-11 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   This file provides all interrupt service routine.
  *************************************************************************************************************
  * @attention
@@ -118,8 +118,8 @@ void HTCFG_I2C_SLAVE_IRQHandler(void)
   {
     u32 reg0 = rw(HTCFG_I2C_SLAVE_SDA_AFIO_REG);
     u32 reg1 = rw(HTCFG_AFIO_TOGGLE_IO_AFIO_REG)                                   |
-               (AFIO_FUN_I2C << HTCFG_AFIO_PIN_SHIFT(HTCFG_AFIO_TOGGLE_SCL_GPION)) |
-               (AFIO_FUN_I2C << HTCFG_AFIO_PIN_SHIFT(HTCFG_AFIO_TOGGLE_SDA_GPION));
+               ((u32)AFIO_FUN_I2C << HTCFG_AFIO_PIN_SHIFT(HTCFG_AFIO_TOGGLE_SCL_GPION)) |
+               ((u32)AFIO_FUN_I2C << HTCFG_AFIO_PIN_SHIFT(HTCFG_AFIO_TOGGLE_SDA_GPION));
 
     HTCFG_I2C_SLAVE_PORT->SR = I2C_FLAG_BUSERR | I2C_FLAG_RXNACK;
     /* Toggle AFIO Mode to generate internal START                                                          */

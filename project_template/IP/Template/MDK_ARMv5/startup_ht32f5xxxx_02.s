@@ -6,8 +6,8 @@
 ;/*                                                                                                         */
 ;/*-----------------------------------------------------------------------------------------------------------
 ;  File Name        : startup_ht32f5xxxx_02.s
-;  Version          : $Rev:: 7704         $
-;  Date             : $Date:: 2024-05-10 #$
+;  Version          : $Rev:: 10161        $
+;  Date             : $Date:: 2026-11-10 #$
 ;  Description      : Startup code.
 ;-----------------------------------------------------------------------------------------------------------*/
 
@@ -21,6 +21,8 @@
 ;   HT32F61641
 ;   HT32F61041
 ;   HT32F61741
+;   HT32F59043
+;   HT50F32034
 
 ;/* <<< Use Configuration Wizard in Context Menu >>>                                                        */
 
@@ -36,6 +38,8 @@
 ;//      <8=> HT32F61641
 ;//      <8=> HT32F61041
 ;//      <8=> HT32F61741
+;//      <8=> HT32F59043
+;//      <8=> HT50F32034
 USE_HT32_CHIP_SET   EQU     0 ; Notice that the project's Asm Define has the higher priority.
 
 _HT32FWID           EQU     0xFFFFFFFF
@@ -49,6 +53,8 @@ _HT32FWID           EQU     0xFFFFFFFF
 ;_HT32FWID           EQU     0x00061641
 ;_HT32FWID           EQU     0x00061041
 ;_HT32FWID           EQU     0x00061741
+;_HT32FWID           EQU     0x00059043
+;_HT32FWID           EQU     0x00032034
 
 HT32F50220_30       EQU     7
 HT32F50231_41       EQU     8
@@ -58,6 +64,8 @@ HF5032              EQU     7
 HT32F61641          EQU     8
 HT32F61041          EQU     8
 HT32F61741          EQU     8
+HT32F59043          EQU     8
+HT50F32034          EQU     8
 
   IF USE_HT32_CHIP_SET=0
   ; Use project's Asm Define setting (default)

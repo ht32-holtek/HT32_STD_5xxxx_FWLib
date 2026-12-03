@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f50020_30_libcfg.h
- * @version $Rev:: 9436         $
- * @date    $Date:: 2025-09-12 #$
+ * @version $Rev:: 10288        $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   The library configuration file.
  *************************************************************************************************************
 * @attention
@@ -78,6 +78,7 @@
 #define LIBCFG_BFTM_16BIT_COUNTER         (1)
 #define LIBCFG_CKCU_NO_APB_PRESCALER      (1)
 #define LIBCFG_CKCU_NO_AUTO_TRIM          (1)
+#define LIBCFG_CKCU_NO_HSICR              (1)
 #define LIBCFG_CKCU_NO_LPCR               (1)
 #define LIBCFG_EXTI_8BIT_DEBOUNCE_COUNTER (1)
 #define LIBCFG_EXTI_8CH                   (1)

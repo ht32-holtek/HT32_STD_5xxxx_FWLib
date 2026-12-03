@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/VREFP_Powered_by_Internal_VREF/ht32f5xxxx_01_it.c
- * @version $Rev:: 9599         $
- * @date    $Date:: 2025-12-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   This file provides all interrupt service routine.
  *************************************************************************************************************
  * @attention
@@ -116,24 +116,24 @@ void SysTick_Handler(void)
  * @brief   This function handles ADC interrupt.
  * @retval  None
  ************************************************************************************************************/
-void ADC0_IRQHandler(void)
+void HTCFG_ADC_IRQHandler(void)
 {
   extern u32 gADC_Result[];
   extern volatile bool gADC_CycleEndOfConversion;
 
-  if (ADC_GetIntStatus(HT_ADC0, ADC_INT_SINGLE_EOC) == SET)
+  if (ADC_GetIntStatus(HTCFG_ADC_PORT, ADC_INT_SINGLE_EOC) == SET)
   {
-    ADC_ClearIntPendingBit(HT_ADC0, ADC_FLAG_SINGLE_EOC);
-    HT32F_DVB_LEDOn(HT_LED2);
+    ADC_ClearIntPendingBit(HTCFG_ADC_PORT, ADC_FLAG_SINGLE_EOC);
+    HT32_DVB_LEDOn(HT_LED2);
   }
 
-  if (ADC_GetIntStatus(HT_ADC0, ADC_INT_CYCLE_EOC) == SET)
+  if (ADC_GetIntStatus(HTCFG_ADC_PORT, ADC_INT_CYCLE_EOC) == SET)
   {
-    HT32F_DVB_LEDOn(HT_LED3);
-    ADC_ClearIntPendingBit(HT_ADC0, ADC_FLAG_CYCLE_EOC);
+    HT32_DVB_LEDOn(HT_LED3);
+    ADC_ClearIntPendingBit(HTCFG_ADC_PORT, ADC_FLAG_CYCLE_EOC);
     gADC_CycleEndOfConversion = TRUE;
-    gADC_Result[0] = HT_ADC0->DR[0] & 0x0FFF;    /* MVDDA Conversion Result                                 */
-    gADC_Result[1] = HT_ADC0->DR[1] & 0x0FFF;    /* Potentiometer Conversion Result                         */
+    gADC_Result[0] = HTCFG_ADC_PORT->DR[0] & 0x0FFF;    /* MVDDA Conversion Result                                 */
+    gADC_Result[1] = HTCFG_ADC_PORT->DR[1] & 0x0FFF;    /* Potentiometer Conversion Result                         */
   }
 }
 

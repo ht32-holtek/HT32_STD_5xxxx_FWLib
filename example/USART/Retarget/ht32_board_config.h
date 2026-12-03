@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    USART/Retarget/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -217,6 +217,11 @@
 #if defined(USE_HT32F61152_DVB)
   #define _HTCFG_UART_RX_GPIOX                    B
   #define _HTCFG_UART_RX_GPION                    3
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_UART_RX_GPIOX                    A
+  #define _HTCFG_UART_RX_GPION                    4
 #endif
 
 #define HTCFG_UART_RX_GPIO_CLK                    STRCAT2(P,              _HTCFG_UART_RX_GPIOX)

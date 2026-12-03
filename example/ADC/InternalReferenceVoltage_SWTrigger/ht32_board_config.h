@@ -247,6 +247,17 @@
   #define HTCFG_INTERNAL_CH                       ADC_CH_BANDGAP
 #endif
 
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_VR_GPIOX                         B
+  #define _HTCFG_VR_GPION                         0
+  #define  HTCFG_VR_ADC_CH                        (ADC_CH_0)
+
+  #define _HTCFG_VREF_GPIOX                       A
+  #define _HTCFG_VREF_GPION                       0
+
+  #define HTCFG_INTERNAL_CH                       ADC_CH_BANDGAP
+#endif
+
 #define HTCFG_VR_GPIO_ID                          STRCAT2(GPIO_P,         _HTCFG_VR_GPIOX)
 #define HTCFG_VR_AFIO_PIN                         STRCAT2(AFIO_PIN_,      _HTCFG_VR_GPION)
 #define HTCFG_VREF_GPIO_ID                        STRCAT2(GPIO_P,         _HTCFG_VREF_GPIOX)

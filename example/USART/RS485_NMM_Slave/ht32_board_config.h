@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    USART/RS485_NMM_Slave/ht32_board_config.h
- * @version $Rev:: 9705         $
- * @date    $Date:: 2026-03-18 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -41,6 +41,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52241_SK)
@@ -51,6 +52,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52253_SK)
@@ -61,6 +63,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52341_SK)
@@ -71,6 +74,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52352_SK)
@@ -81,6 +85,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F0008_SK)
@@ -91,6 +96,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F50241_SK)
@@ -101,6 +107,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F0006_DVB)
@@ -111,6 +118,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F57341_SK)
@@ -121,6 +129,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F57352_SK)
@@ -131,6 +140,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52367_SK)
@@ -141,6 +151,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_BM53A367A_DVB)
@@ -151,6 +162,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A               // D26
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_BM18B367A_DVB)
@@ -162,6 +174,7 @@
   #define _HTCFG_UART_RTS_GPION                   14
   #define HTCFG_UART_IPN                          USART0
   #define HTCFG_HSI_AUTO_TRIM_BY_LSE                              // ENABLE
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65240_DVB)
@@ -172,6 +185,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   C
   #define _HTCFG_UART_RTS_GPION                   4
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65240_SK)
@@ -182,6 +196,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   C
   #define _HTCFG_UART_RTS_GPION                   4
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65232_DVB)
@@ -192,6 +207,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F61355_SK) || defined(USE_HT32F61356_SK) || defined(USE_HT32F61357_SK)
@@ -202,6 +218,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F54241_SK)
@@ -212,6 +229,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F54253_SK)
@@ -222,6 +240,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F67233_SK)
@@ -232,6 +251,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F50452_SK)
@@ -242,6 +262,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F53252_SK)
@@ -252,6 +273,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART1
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F50441_SK)
@@ -262,6 +284,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F53241_SK)
@@ -272,6 +295,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52244_SK)
@@ -282,6 +306,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   6
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F66242_DVB)
@@ -292,6 +317,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   C
   #define _HTCFG_UART_RTS_GPION                   9
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F66246_DVB)
@@ -302,6 +328,7 @@
   #define _HTCFG_UART_RTS_GPIOX                   C
   #define _HTCFG_UART_RTS_GPION                   9
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F66256_DVB)
@@ -312,6 +339,18 @@
   #define _HTCFG_UART_RTS_GPIOX                   A
   #define _HTCFG_UART_RTS_GPION                   0
   #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_UART_TX_GPIOX                    A
+  #define _HTCFG_UART_TX_GPION                    3
+  #define _HTCFG_UART_RX_GPIOX                    A
+  #define _HTCFG_UART_RX_GPION                    4
+  #define _HTCFG_UART_RTS_GPIOX                   A
+  #define _HTCFG_UART_RTS_GPION                   5
+  #define HTCFG_UART_IPN                          USART0
+  #define _HTCFG_USART_UART_AFIO                  AFIO_MODE_9
 #endif
 
 #define HTCFG_UART_TX_GPIO_ID                     STRCAT2(GPIO_P,         _HTCFG_UART_TX_GPIOX)
@@ -327,6 +366,8 @@
 #define HTCFG_UART_RX_GPIO_CLK                    STRCAT2(P,              _HTCFG_UART_RX_GPIOX)
 #define HTCFG_UART_RX_GPIO_PORT                   STRCAT2(HT_GPIO,        _HTCFG_UART_RX_GPIOX)
 #define HTCFG_UART_RX_GPIO_PIN                    STRCAT2(GPIO_PIN_,      _HTCFG_UART_RX_GPION)
+
+#define HTCFG_USART_UART_AFIO                     _HTCFG_USART_UART_AFIO
 
 #ifdef __cplusplus
 }

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    EXTI/EXTI_Key_LED/ht32f5xxxx_01_it.c
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   This file provides all interrupt service routine.
  *************************************************************************************************************
  * @attention
@@ -341,6 +341,10 @@ void EXTI4_15_IRQHandler(void)
   #endif
 
   #if defined(USE_HT32F61152_DVB)
+  KEY1_Button_Process();
+  #endif
+
+  #if defined(USE_HT32F68040_DVB)
   KEY1_Button_Process();
   #endif
 }

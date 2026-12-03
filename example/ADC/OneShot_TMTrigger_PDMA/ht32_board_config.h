@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/OneShot_TMTrigger_PDMA/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -320,6 +320,17 @@
   #define  HTCFG_LED_TM_IPN                       MCTM1
   #define  HTCFG_LED_TM_CHN                       0
   #define _HTCFG_LED_TM_AFIO_FUM                  MCTM_MOD1
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_VR_GPIOX                         B
+  #define _HTCFG_VR_GPION                         0
+  #define _HTCFG_VR_ADC_CHN                       0
+
+  #define _HTCFG_LED_GPIOX                        A
+  #define _HTCFG_LED_GPION                        0
+  #define  HTCFG_LED_TM_IPN                       GPTM0
+  #define  HTCFG_LED_TM_CHN                       3
 #endif
 
 #define HTCFG_VR_GPIO_ID                          STRCAT2(GPIO_P,         _HTCFG_VR_GPIOX)

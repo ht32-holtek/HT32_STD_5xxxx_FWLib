@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_midi.h
- * @version $Rev:: 6684         $
- * @date    $Date:: 2023-01-18 #$
+ * @version $Rev:: 10310        $
+ * @date    $Date:: 2026-12-03 #$
  * @brief   The header file of the MIDI library.
  *************************************************************************************************************
  * @attention
@@ -280,14 +280,14 @@ typedef struct
 #define IS_MIDI_FLAG(x)       (x == MIDI_FLAG_INTF)
 #define IS_MIDI_FLAG_CLEAR(x) (((x & 0xFFFFFFFE) == 0) && (x != 0))
 
-#define IS_MIDI_CTRL_MCUCHEN3(x)    ((x == MCUCHEN3_OFF) || (x == MCUCHEN3_ON))
-#define IS_MIDI_CTRL_MCUCHEN2(x)    ((x == MCUCHEN2_OFF) || (x == MCUCHEN2_ON))
-#define IS_MIDI_CTRL_MCUCHEN1(x)    ((x == MCUCHEN1_OFF) || (x == MCUCHEN1_ON))
-#define IS_MIDI_CTRL_MCUCHEN0(x)    ((x == MCUCHEN0_OFF) || (x == MCUCHEN0_ON))
+#define IS_MIDI_CTRL_MCUCHEN3(x)    (((MIDI_CTRL_MCUCHEN3_Enum)x == MCUCHEN3_OFF) || ((MIDI_CTRL_MCUCHEN3_Enum)x == MCUCHEN3_ON))
+#define IS_MIDI_CTRL_MCUCHEN2(x)    (((MIDI_CTRL_MCUCHEN2_Enum)x == MCUCHEN2_OFF) || ((MIDI_CTRL_MCUCHEN2_Enum)x == MCUCHEN2_ON))
+#define IS_MIDI_CTRL_MCUCHEN1(x)    (((MIDI_CTRL_MCUCHEN1_Enum)x == MCUCHEN1_OFF) || ((MIDI_CTRL_MCUCHEN1_Enum)x == MCUCHEN1_ON))
+#define IS_MIDI_CTRL_MCUCHEN0(x)    (((MIDI_CTRL_MCUCHEN0_Enum)x == MCUCHEN0_OFF) || ((MIDI_CTRL_MCUCHEN0_Enum)x == MCUCHEN0_ON))
 #define IS_MIDI_CTRL_DACDS(x)       (x < 8)
-#define IS_MIDI_CTRL_MUSICEN(x)     ((x == MUSICEN_OFF) || (x == MUSICEN_ON))
-#define IS_MIDI_CTRL_SPIRDEN(x)     ((x == SPIRDEN_OFF) || (x == SPIRDEN_ON))
-#define IS_MIDI_CTRL_SPIDISLOOP(x)  ((x == SPIDISLOOP_OFF) || (x == SPIDISLOOP_ON))
+#define IS_MIDI_CTRL_MUSICEN(x)     (((MIDI_CTRL_MUSICEN_Enum)x == MUSICEN_OFF) || ((MIDI_CTRL_MUSICEN_Enum)x == MUSICEN_ON))
+#define IS_MIDI_CTRL_SPIRDEN(x)     (((MIDI_CTRL_SPIRDEN_Enum)x == SPIRDEN_OFF) || ((MIDI_CTRL_SPIRDEN_Enum)x == SPIRDEN_ON))
+#define IS_MIDI_CTRL_SPIDISLOOP(x)  (((MIDI_CTRL_SPIDISLOOP_Enum)x == SPIDISLOOP_OFF) || ((MIDI_CTRL_SPIDISLOOP_Enum)x == SPIDISLOOP_ON))
 #define IS_MIDI_CTRL_CHS(x)         (x < 8)
 
 #define IS_MIDI_FREQ_BL(x)    (x < 12)
@@ -305,9 +305,9 @@ typedef struct
 
 #define IS_MIDI_ENDADDR(x)    (x < 0xFFFFFF)
 
-#define IS_MIDI_CHAN_ST(x)    ((x == ST_OFF) || (x == ST_ON))
-#define IS_MIDI_CHAN_VM(x)    ((x == VM_OFF) || (x == VM_ON))
-#define IS_MIDI_CHAN_FR(x)    ((x == FR_OFF) || (x == FR_ON))
+#define IS_MIDI_CHAN_ST(x)    (((MIDI_CHAN_ST_Enum)x == ST_OFF) || ((MIDI_CHAN_ST_Enum)x == ST_ON))
+#define IS_MIDI_CHAN_VM(x)    (((MIDI_CHAN_VM_Enum)x == VM_OFF) || ((MIDI_CHAN_VM_Enum)x == VM_ON))
+#define IS_MIDI_CHAN_FR(x)    (((MIDI_CHAN_FR_Enum)x == FR_OFF) || ((MIDI_CHAN_FR_Enum)x == FR_ON))
 #define IS_MIDI_CHAN_CHx(x)   (x < 32)
 
 #define IS_MIDI_MCUCHx11_BH(x)    (x < 0xFFFF)

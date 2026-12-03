@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    CMP/ComparatorInterrupt/main.c
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10274        $
+ * @date    $Date:: 2026-11-30 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -45,6 +45,9 @@
 
 /* Private function prototypes -----------------------------------------------------------------------------*/
 void CMP_Configuration(void);
+#if (LIBCFG_CMP_CALIBRATION)
+ErrStatus CMP_InputCalibration(HT_CMP_TypeDef* HT_CMPn, CMP_CALIBRATION_INPUT_Enum CMP_CALIBRATION_INPUT_x);
+#endif
 
 /* Global functions ----------------------------------------------------------------------------------------*/
 /*********************************************************************************************************//**
@@ -53,7 +56,9 @@ void CMP_Configuration(void);
   ***********************************************************************************************************/
 int main(void)
 {
-  HT32F_DVB_LEDInit(HT_LED1);
+  HT32_DVB_LEDInit(HT_LED1);
+
+  Time_Init();
 
   CMP_Configuration();
 
@@ -81,7 +86,7 @@ void CMP_Configuration(void)
   }
 
   /* Configure AFIO mode as CMP function                                                                    */
-  AFIO_GPxConfig(HTCFG_CP_GPIO_ID, HTCFG_CP_AFIO_PIN , AFIO_FUN_CMP);
+  AFIO_GPxConfig(HTCFG_CP_GPIO_ID, HTCFG_CP_AFIO_PIN , HTCFG_CMP_AFIO);
 
   {
     /*------------------------------------------------------------------------------------------------------*/
@@ -114,10 +119,14 @@ void CMP_Configuration(void)
     CMP_IniStruct.CMP_InputSelection    = CMP_INPUT_CMPnP;
     #elif defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F65233) || defined(USE_HT32F66256)
     CMP_IniStruct.CMP_InputSelection    = CMP_INPUT_CMP0P;
+    #elif defined(USE_HT32F68040)
+    CMP_IniStruct.CMP_InputSelection    = CMP_SOURCE_CP0P;
     #endif
 
     #if defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F65233) || defined(USE_HT32F66256)
     CMP_IniStruct.CMP_InvInputSelection = CMP0_CVREF0_CN_IN;
+    #elif defined(USE_HT32F68040)
+    CMP_IniStruct.CMP_InvInputSelection = CMP_SOURCE_CVREF0;
     #else
     CMP_IniStruct.CMP_InvInputSelection = CMP_SCALER_CN_IN;
     #endif
@@ -127,6 +136,13 @@ void CMP_Configuration(void)
     CMP_UnprotectConfig(HTCFG_CP_PORT);
     CMP_Init(HTCFG_CP_PORT, &CMP_IniStruct);
   }
+
+  #if (LIBCFG_CMP_CALIBRATION)
+  if(!CMP_InputCalibration(HTCFG_CP_PORT, CMP_CALIBRATION_INPUT_NEGATIVE))
+  {
+    while(1){};
+  }
+  #endif
 
   /* CVREF = 31 * (VDDA - VSSA) / ((2 ^ n) - 1), n represent the bits of the scaler                         */
   CMP_SetScalerValue(HTCFG_CP_PORT, 31);
@@ -138,6 +154,67 @@ void CMP_Configuration(void)
   CMP_IntConfig(HTCFG_CP_PORT, CMP_INT_RE | CMP_INT_FE, ENABLE);
   NVIC_EnableIRQ(HTCFG_CMP_IRQn);
 }
+
+#if (LIBCFG_CMP_CALIBRATION)
+/*********************************************************************************************************//**
+ * @brief Execute the input offset calibration of the specified HT_CMPn.
+ * @param HT_CMPn: where HT_CMPn is the selected CMP from the CMP peripherals.
+ * @param CMP_CALIBRATION_INPUT_x: where CMP_CALIBRATION_INPUT_x is the calibration reference.
+ *   This parameter can be one of the following values:
+ *     @arg CMP_CALIBRATION_INPUT_NEGATIVE
+ *     @arg CMP_CALIBRATION_INPUT_POSITIVE
+ * @retval SUCCESS or ERROR
+ ************************************************************************************************************/
+ErrStatus CMP_InputCalibration(HT_CMP_TypeDef* HT_CMPn, CMP_CALIBRATION_INPUT_Enum CMP_CALIBRATION_INPUT_x)
+{
+  u8  CMPnO_Buffer;
+  u32 CMP_OC1;
+  u32 CMP_OC2;
+
+  CMP_CalibrationCmd(HT_CMPn, ENABLE);
+  CMP_SetCalibrationInput(HT_CMPn, CMP_CALIBRATION_INPUT_x);
+  CMP_UnprotectConfig(HT_CMPn);
+  CMP_Cmd(HT_CMPn,ENABLE);
+
+  CMP_SetCalibrationValue(HT_CMPn,0);
+  Time_Delay(TIME_US2TICK(1000));
+  CMPnO_Buffer = CMP_ReadOutputBit(HT_CMPn);
+
+  CMP_OC1 = 0;
+  while(CMP_ReadOutputBit(HT_CMPn) == CMPnO_Buffer)
+  {
+    CMP_OC1 += 1;
+    if(CMP_OC1 == 0x40)
+    {
+      return ERROR;
+    }
+
+    CMP_SetCalibrationValue(HT_CMPn,CMP_OC1);
+    Time_Delay(TIME_US2TICK(1000));
+  }
+
+  CMP_SetCalibrationValue(HT_CMPn,0x3F);
+  Time_Delay(TIME_US2TICK(1000));
+  CMPnO_Buffer = CMP_ReadOutputBit(HT_CMPn);
+
+  CMP_OC2 = 0x3F;
+  while(CMP_ReadOutputBit(HT_CMPn) == CMPnO_Buffer)
+  {
+    if(CMP_OC2 == 0)
+    {
+      return ERROR;
+    }
+    CMP_OC2 -= 1;
+
+    CMP_SetCalibrationValue(HT_CMPn,CMP_OC2);
+    Time_Delay(TIME_US2TICK(1000));
+  }
+
+  CMP_SetCalibrationValue(HT_CMPn,(CMP_OC1 + CMP_OC2) >> 1);
+  CMP_CalibrationCmd(HT_CMPn,DISABLE);
+  return SUCCESS;
+}
+#endif
 
 #if (HT32_LIB_DEBUG == 1)
 /*********************************************************************************************************//**

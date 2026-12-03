@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    SPI/Slave/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -882,6 +882,29 @@
   #define HTCFG_SLAVE_CLK(CK)                  (CK.Bit.PA)
 
   #define HTCFG_EXTI_KEY1_IRQHandler           (EXTI0_7_IRQHandler)
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_INT_GPIO_ID                    (GPIO_PB)
+  #define HTCFG_INT_GPIO_PIN                   (GPIO_PIN_0)
+  #define HTCFG_INT_CLK(CK)                    (CK.Bit.PB)
+
+  #define HTCFG_SPI_IPN                        SPI0
+
+  #define HTCFG_SLAVE_SPI_SCK_GPIO_ID          (GPIO_PA)
+  #define HTCFG_SLAVE_SPI_SCK_AFIO_PIN         (AFIO_PIN_2)
+
+  #define HTCFG_SLAVE_SPI_MOSI_GPIO_ID         (GPIO_PA)
+  #define HTCFG_SLAVE_SPI_MOSI_AFIO_PIN        (AFIO_PIN_0)
+
+  #define HTCFG_SLAVE_SPI_MISO_GPIO_ID         (GPIO_PA)
+  #define HTCFG_SLAVE_SPI_MISO_AFIO_PIN        (AFIO_PIN_1)
+
+  #define HTCFG_SLAVE_SPI_SEL_GPIO_ID          (GPIO_PA)
+  #define HTCFG_SLAVE_SPI_SEL_AFIO_PIN         (GPIO_PIN_3)
+  #define HTCFG_SLAVE_CLK(CK)                  (CK.Bit.PA)
+
+  #define HTCFG_EXTI_KEY1_IRQHandler           (EXTI4_15_IRQHandler)
 #endif
 
 #define HTCFG_SLAVE_SPI                     STRCAT2(HT_,              HTCFG_SPI_IPN)

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    TM/MatchOutputToggle/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -515,6 +515,19 @@
   #define _HTCFG_COMP_CH1_GPION                   6
   #define _HTCFG_COMP_CH2_GPION                   7
   #define _HTCFG_COMP_CH3_GPION                   8
+
+  #define HTCFG_COMP_IPN                          GPTM0
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_COMP_CH0_GPIOX                   D
+  #define _HTCFG_COMP_CH1_GPIOX                   A
+  #define _HTCFG_COMP_CH2_GPIOX                   D
+  #define _HTCFG_COMP_CH3_GPIOX                   D
+  #define _HTCFG_COMP_CH0_GPION                   8
+  #define _HTCFG_COMP_CH1_GPION                   2
+  #define _HTCFG_COMP_CH2_GPION                   10
+  #define _HTCFG_COMP_CH3_GPION                   11
 
   #define HTCFG_COMP_IPN                          GPTM0
 #endif

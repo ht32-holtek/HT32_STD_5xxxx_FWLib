@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_rstcu.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of the Reset Control Unit library.
  *************************************************************************************************************
  * @attention
@@ -145,7 +145,7 @@ typedef union
     /* Definitions of APB peripheral 1 reset                                                                */
     unsigned long MCTM0      :1;    // Bit 0
     unsigned long MCTM1      :1;    // Bit 1
-    unsigned long            :1;    // Bit 2
+    unsigned long IHTM0      :1;    // Bit 2
     unsigned long            :1;    // Bit 3
     unsigned long WDT        :1;    // Bit 4
     unsigned long            :1;    // Bit 5
@@ -176,7 +176,7 @@ typedef union
     unsigned long DAC0       :1;    // Bit 21
     #endif
     unsigned long CMP        :1;    // Bit 22
-    #if defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256)
+    #if defined(USE_HT32F66242) || defined(USE_HT32F66246) || defined(USE_HT32F66256) || defined(USE_HT32F68040)
     unsigned long PGA        :1;    // Bit 23
     #else
     unsigned long OPA        :1;    // Bit 23

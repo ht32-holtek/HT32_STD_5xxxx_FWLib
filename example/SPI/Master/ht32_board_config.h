@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    SPI/Master/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -740,6 +740,25 @@
 
   #undef  HTCFG_EXTI_INT_IRQHandler
   #define HTCFG_EXTI_INT_IRQHandler            EXTI0_7_IRQHandler
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_INT_GPIOX                     B
+  #define HTCFG_INT_GPION                      0
+
+  #define HTCFG_SPI_IPN                        SPI0
+
+  #define HTCFG_MASTER_SPI_SCK_GPIO_ID         (GPIO_PA)
+  #define HTCFG_MASTER_SPI_SCK_AFIO_PIN        (AFIO_PIN_2)
+
+  #define HTCFG_MASTER_SPI_MOSI_GPIO_ID        (GPIO_PA)
+  #define HTCFG_MASTER_SPI_MOSI_AFIO_PIN       (AFIO_PIN_0)
+
+  #define HTCFG_MASTER_SPI_MISO_GPIO_ID        (GPIO_PA)
+  #define HTCFG_MASTER_SPI_MISO_AFIO_PIN       (AFIO_PIN_1)
+
+  #define HTCFG_MASTER_SPI_SEL_GPIO_ID         (GPIO_PA)
+  #define HTCFG_MASTER_SPI_SEL_AFIO_PIN        (GPIO_PIN_3)
 #endif
 
 #define HTCFG_INT_GPIO_ID                    STRCAT2(GPIO_P,        _HTCFG_INT_GPIOX)

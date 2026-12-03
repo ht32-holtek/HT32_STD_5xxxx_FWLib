@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/OneShot_PWMTrigger/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -512,6 +512,20 @@
 
   #define _HTCFG_AD3_GPIOX                        B
   #define _HTCFG_AD3_GPION                        3
+  #define _HTCFG_AD3_ADC_CHN                      3
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_VR_GPIOX                         B
+  #define _HTCFG_VR_GPION                         0
+  #define _HTCFG_VR_ADC_CHN                       0
+
+  #define _HTCFG_AD2_GPIOX                        B
+  #define _HTCFG_AD2_GPION                        4
+  #define _HTCFG_AD2_ADC_CHN                      2
+
+  #define _HTCFG_AD3_GPIOX                        B
+  #define _HTCFG_AD3_GPION                        5
   #define _HTCFG_AD3_ADC_CHN                      3
 #endif
 

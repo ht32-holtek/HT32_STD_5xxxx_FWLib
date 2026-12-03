@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/Two_Group_MaxCH/ht32_board_config.h
- * @version $Rev:: 7318         $
- * @date    $Date:: 2023-10-27 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -72,6 +72,10 @@
 
 #if defined(USE_HT32F50431_41) || defined(USE_HT32F53231_41) || defined(USE_HT32F52234_44)
   #define LIBCFG_ADC_CH_TYPE              (7)
+#endif
+
+#if defined(USE_HT32F68040)
+  #define LIBCFG_ADC_CH_TYPE              (8)
 #endif
 
 #if (LIBCFG_ADC_CH_TYPE==0)
@@ -296,6 +300,34 @@
   #define HTCFG_ADCCH9_AFION                      5
   #define HTCFG_ADCCH10_AFION                     6
   #define HTCFG_ADCCH11_AFION                     7
+#endif
+
+#if (LIBCFG_ADC_CH_TYPE==8)
+  #define HTCFG_ADCCH0_GPIOX                      B
+  #define HTCFG_ADCCH1_GPIOX                      B
+  #define HTCFG_ADCCH2_GPIOX                      B
+  #define HTCFG_ADCCH3_GPIOX                      B
+  #define HTCFG_ADCCH4_GPIOX                      B
+  #define HTCFG_ADCCH5_GPIOX                      B
+  #define HTCFG_ADCCH6_GPIOX                      B
+  #define HTCFG_ADCCH7_GPIOX                      C
+  #define HTCFG_ADCCH8_GPIOX                      A
+  #define HTCFG_ADCCH9_GPIOX                      A
+  #define HTCFG_ADCCH10_GPIOX                     A
+  #define HTCFG_ADCCH11_GPIOX                     A
+
+  #define HTCFG_ADCCH0_AFION                      0
+  #define HTCFG_ADCCH1_AFION                      1
+  #define HTCFG_ADCCH2_AFION                      4
+  #define HTCFG_ADCCH3_AFION                      5
+  #define HTCFG_ADCCH4_AFION                      6
+  #define HTCFG_ADCCH5_AFION                      7
+  #define HTCFG_ADCCH6_AFION                      8
+  #define HTCFG_ADCCH7_AFION                      4
+  #define HTCFG_ADCCH8_AFION                      0
+  #define HTCFG_ADCCH9_AFION                      3
+  #define HTCFG_ADCCH10_AFION                     4
+  #define HTCFG_ADCCH11_AFION                     5
 #endif
 
 #define HTCFG_ADCCH0_GPIO_ID                      STRCAT2(GPIO_P,   HTCFG_ADCCH0_GPIOX)

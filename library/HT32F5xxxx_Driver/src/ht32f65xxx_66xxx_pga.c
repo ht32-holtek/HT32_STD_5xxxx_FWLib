@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f65xxx_66xxx_pga.c
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10273        $
+ * @date    $Date:: 2026-11-30 #$
  * @brief   This file provides all the PGA firmware functions.
  *************************************************************************************************************
  * @attention
@@ -43,6 +43,12 @@
   */
 #define PGA_ENABLE                               (0x00000001ul)
 
+
+#if (LIBCFG_PGA_PIREF_PREF)
+#define CR_PREF_POS                              12
+#define CR_PIREF_POS                             11
+#endif
+
 #define CR_REF_POS                               10
 #if (LIBCFG_PGA_REF_V2)
 #define CR_REF_MASK                              (0x3ul << CR_REF_POS)
@@ -74,12 +80,12 @@
 #define VR_VFEN_SET                              ((u32)0x00000001)
 #define VR_VFEN_RESET                            ((u32)0xFFFFFFFE)
 
-#define PGA0_OF_WITH_CALIBRATION                 0x1
-#define PGA1_OF_WITH_CALIBRATION                 0x2
-#define PGA2_OF_WITH_CALIBRATION                 0x4
-#define PGA3_OF_WITH_CALIBRATION                 0x8
-#define PGA4_OF_WITH_CALIBRATION                 0x10
-#define PGA5_OF_WITH_CALIBRATION                 0x11
+#define PGA0_OF_WITH_CALIBRATION                 (1UL << 0)
+#define PGA1_OF_WITH_CALIBRATION                 (1UL << 1)
+#define PGA2_OF_WITH_CALIBRATION                 (1UL << 2)
+#define PGA3_OF_WITH_CALIBRATION                 (1UL << 3)
+#define PGA4_OF_WITH_CALIBRATION                 (1UL << 4)
+#define PGA5_OF_WITH_CALIBRATION                 (1UL << 5)
 /**
   * @}
   */
@@ -133,6 +139,8 @@
 
 #define IS_PGA_INPUT(x)                          ((x == PGA_CALIBRATION_INPUT_NEGATIVE) || \
                                                   (x == PGA_CALIBRATION_INPUT_POSITIVE))
+
+#define IS_PGA_CALIBRATION_VALUE(x)              ((x) <= 0x1Ful)
 
 /**
   * @}
@@ -283,11 +291,21 @@ void PGA_Init(HT_PGA0_X_TypeDef* HT_PGAn, PGA_InitTypeDef* PGA_InitStruct)
 
   HT_PGAn->CR = gPGAUnProtectKey;
 
-  HT_PGAn->CR = (u32)PGA_InitStruct->PGA_REF   << CR_REF_POS | \
-                (u32)PGA_InitStruct->PGA_NUG   << CR_NUG_POS | \
-                (u32)PGA_InitStruct->PGA_NE    << CR_NE_POS  | \
-                (u32)PGA_InitStruct->PGA_PGA   << CR_PGA_POS | \
+  #if (LIBCFG_PGA_PIREF_PREF)
+  HT_PGAn->CR = (u32)PGA_InitStruct->PGA_REF   << CR_REF_POS   | \
+                (u32)PGA_InitStruct->PGA_NUG   << CR_NUG_POS   | \
+                (u32)PGA_InitStruct->PGA_NE    << CR_NE_POS    | \
+                (u32)PGA_InitStruct->PGA_PGA   << CR_PGA_POS   | \
+                (u32)PGA_InitStruct->PGA_HVDDA << CR_HVDDA_POS | \
+                (u32)PGA_InitStruct->PGA_PIREF << CR_PIREF_POS | \
+                (u32)PGA_InitStruct->PGA_PREF  << CR_PREF_POS;
+  #else
+  HT_PGAn->CR = (u32)PGA_InitStruct->PGA_REF   << CR_REF_POS   | \
+                (u32)PGA_InitStruct->PGA_NUG   << CR_NUG_POS   | \
+                (u32)PGA_InitStruct->PGA_NE    << CR_NE_POS    | \
+                (u32)PGA_InitStruct->PGA_PGA   << CR_PGA_POS   | \
                 (u32)PGA_InitStruct->PGA_HVDDA << CR_HVDDA_POS;
+  #endif
 }
 
 /*********************************************************************************************************//**
@@ -298,15 +316,14 @@ void PGA_Init(HT_PGA0_X_TypeDef* HT_PGAn, PGA_InitTypeDef* PGA_InitStruct)
 void PGA_StructInit(PGA_InitTypeDef* PGA_InitStruct)
 {
   /* PGA_InitStruct members default value                                                                   */
-  #if (LIBCFG_PGA_REF_V2)
-  PGA_InitStruct->PGA_REF   = PGA_REF_AGND;
-  #else
-  PGA_InitStruct->PGA_REF   = DISABLE;
-  #endif
   PGA_InitStruct->PGA_NUG   = DISABLE;
   PGA_InitStruct->PGA_NE    = DISABLE;
   PGA_InitStruct->PGA_PGA   = DISABLE;
   PGA_InitStruct->PGA_HVDDA = PGA_HVDDA_DISABLE;
+  #if (LIBCFG_PGA_PIREF_PREF)
+  PGA_InitStruct->PGA_PIREF = DISABLE;
+  PGA_InitStruct->PGA_PREF  = DISABLE;
+  #endif
 }
 
 /*********************************************************************************************************//**
@@ -422,19 +439,19 @@ void PGA_CalibrationCmd(HT_PGA0_X_TypeDef* HT_PGAn, ControlStatus NewState)
 /*********************************************************************************************************//**
  * @brief Configure the direction of Calibration reference pins.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_INPUT_x: where PGA_INPUT_x is the calibration reference.
+ * @param PGA_CALIBRATION_INPUT_x: where PGA_INPUT_x is the calibration reference.
  *   This parameter can be one of the following values:
  *     @arg PGA_CALIBRATION_INPUT_NEGATIVE
  *     @arg PGA_CALIBRATION_INPUT_POSITIVE
  * @retval None
 *************************************************************************************************************/
-void PGA_SetCalibrationInput(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT_Enum PGA_INPUT_x)
+void PGA_SetCalibrationInput(HT_PGA0_X_TypeDef* HT_PGAn, PGA_CALIBRATION_INPUT_Enum PGA_CALIBRATION_INPUT_x)
 {
   /* Check the parameters                                                                                   */
   Assert_Param(IS_PGA(HT_PGAn));
-  Assert_Param(IS_PGA_INPUT(PGA_INPUT_x));
+  Assert_Param(IS_PGA_INPUT(PGA_CALIBRATION_INPUT_x));
 
-  if(PGA_INPUT_x == PGA_CALIBRATION_INPUT_NEGATIVE)
+  if(PGA_CALIBRATION_INPUT_x == PGA_CALIBRATION_INPUT_NEGATIVE)
   {
     PGA_UnprotectConfig(HT_PGAn);
     HT_PGAn->CR  |= (u32)ENABLE << CR_NE_POS;
@@ -456,12 +473,13 @@ void PGA_SetCalibrationValue(HT_PGA0_X_TypeDef* HT_PGAn, u32 Value)
 {
   /* Check the parameters                                                                                   */
   Assert_Param(IS_PGA(HT_PGAn));
+  Assert_Param(IS_PGA_CALIBRATION_VALUE(Value));
 
   HT_PGAn->VOS = (HT_PGAn->VOS & ~(u32)(VOS_OF_MASK)) | Value;
 }
 
 /*********************************************************************************************************//**
- * @brief Check whether the specified PID flag has been set.
+ * @brief Check whether the specified PGA flag has been set.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
  * @retval None
 *************************************************************************************************************/
@@ -485,51 +503,7 @@ FlagStatus PGA_ReadOutputBit(HT_PGA0_X_TypeDef* HT_PGAn)
 }
 
 /*********************************************************************************************************//**
- * @brief Set Inverting Amplifier Mode of the specified HT_PGAn.
- * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_GAIN_x: Where PGA_GAIN_x is the Gain for PGA resistor.
- *   This parameter can be one of the following values:
- *     @arg PGA_GAIN_6
- *     @arg PGA_GAIN_8
- *     @arg PGA_GAIN_12
- *     @arg PGA_GAIN_16
- *     @arg PGA_GAIN_24
- *     @arg PGA_GAIN_32
- * @retval None
- * @note Model configuration must follow the rules below:
- *       Inverting Amplifier Mode : The positive input must be grounded.
- ************************************************************************************************************/
-void PGA_SetModeInverting(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GAIN_x)
-{
-  PGA_InitTypeDef PGA_InitStruct;
-
-  /* Check the parameters                                                                                   */
-  Assert_Param(IS_PGA(HT_PGAn));
-  Assert_Param(IS_PGA_GAIN(PGA_GAIN_x));
-
-  #if (LIBCFG_PGA_REF_V2)
-  if (HT_PGAn == HT_PGA0)
-  {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA0N;
-  }
-  else
-  {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA1N;
-  }
-  #else
-  PGA_InitStruct.PGA_REF   = ENABLE;
-  #endif
-  PGA_InitStruct.PGA_NUG   = DISABLE;
-  PGA_InitStruct.PGA_NE    = DISABLE;
-  PGA_InitStruct.PGA_PGA   = ENABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
-
-  PGA_Init(HT_PGAn, &PGA_InitStruct);
-  PGA_GainConfig(HT_PGAn, PGA_GAIN_x);
-}
-
-/*********************************************************************************************************//**
- * @brief Set the Differentiator Mode of the specified HT_PGAn.
+ * @brief Configuration the Inverting Amplifier Mode of the specified HT_PGAn.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
  * @param PGA_GAIN_LEVEL_x: Where PGA_GAIN_LEVEL_x is the Gain for PGA resistor.
  *   This parameter can be one of the following values:
@@ -539,17 +513,21 @@ void PGA_SetModeInverting(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GA
  *     @arg PGA_GAIN_LEVEL_3
  *     @arg PGA_GAIN_LEVEL_4
  *     @arg PGA_GAIN_LEVEL_5
+ * @param PGA_POSITIVE_X: Selects the positive input bias voltage source.
+ *     @arg PGA_POSITIVE_IO
+ *     @arg PGA_POSITIVE_HVDDA
+ *   For (LIBCFG_PGA_PIREF_PREF)
+ *     @arg PGA_POSITIVE_GND_PIREF
  * @retval None
- * @note Model configuration must follow the rules below:
- *       Differentiator           : The positive input must have an external capacitor and be grounded.
  ************************************************************************************************************/
-void PGA_SetModeDifferentiator(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x)
+void PGA_InvertingModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X)
 {
   PGA_InitTypeDef PGA_InitStruct;
 
   /* Check the parameters                                                                                   */
   Assert_Param(IS_PGA(HT_PGAn));
   Assert_Param(IS_PGA_GAIN(PGA_GAIN_LEVEL_x));
+  Assert_Param(IS_PGA_POSITIVE_VOL_PIREF(PGA_POSITIVE_X));
 
   #if (LIBCFG_PGA_REF_V2)
   if (HT_PGAn == HT_PGA0)
@@ -563,252 +541,249 @@ void PGA_SetModeDifferentiator(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x)
   #else
   PGA_InitStruct.PGA_REF   = ENABLE;
   #endif
+
   PGA_InitStruct.PGA_NUG   = DISABLE;
   PGA_InitStruct.PGA_NE    = DISABLE;
   PGA_InitStruct.PGA_PGA   = ENABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+
+  if(PGA_POSITIVE_X == PGA_POSITIVE_IO)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PIREF  = DISABLE;
+    #endif
+  }
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_HVDDA)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_RESISTOR;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PREF  = DISABLE;
+    #endif
+  }
+  #if (LIBCFG_PGA_PIREF_PREF)
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_GND_PIREF)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    PGA_InitStruct.PGA_PIREF  = ENABLE;
+  }
+  #endif
 
   PGA_Init(HT_PGAn, &PGA_InitStruct);
   PGA_GainConfig(HT_PGAn, PGA_GAIN_LEVEL_x);
 }
 
 /*********************************************************************************************************//**
- * @brief Set the Non-Inverting Amplifier Mode of the specified HT_PGAn.
+ * @brief Configuration the Non-Inverting Amplifier Mode of the specified HT_PGAn.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_GAIN_x: Where PGA_GAIN_x is the Gain for PGA resistor.
+ * @param PGA_GAIN_LEVEL_x: Where PGA_GAIN_LEVEL_x is the Gain for PGA resistor.
  *   This parameter can be one of the following values:
- *     @arg PGA_GAIN_6
- *     @arg PGA_GAIN_8
- *     @arg PGA_GAIN_12
- *     @arg PGA_GAIN_16
- *     @arg PGA_GAIN_24
- *     @arg PGA_GAIN_32
+ *     @arg PGA_GAIN_LEVEL_0
+ *     @arg PGA_GAIN_LEVEL_1
+ *     @arg PGA_GAIN_LEVEL_2
+ *     @arg PGA_GAIN_LEVEL_3
+ *     @arg PGA_GAIN_LEVEL_4
+ *     @arg PGA_GAIN_LEVEL_5
+ * @param PGA_POSITIVE_X: Selects the positive input bias voltage source.
+ *     @arg PGA_POSITIVE_IO
+ *     @arg PGA_POSITIVE_HVDDA
  * @retval None
  ************************************************************************************************************/
-void PGA_SetModeNonInverting(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GAIN_x)
+void PGA_NonInvertingModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X)
 {
   PGA_InitTypeDef PGA_InitStruct;
 
   /* Check the parameters                                                                                   */
   Assert_Param(IS_PGA(HT_PGAn));
-  Assert_Param(IS_PGA_GAIN(PGA_GAIN_x));
+  Assert_Param(IS_PGA_GAIN(PGA_GAIN_LEVEL_x));
+  Assert_Param(IS_PGA_POSITIVE_VOL_PIREF(PGA_POSITIVE_X));
 
-  #if (LIBCFG_PGA_REF_V2)
-  PGA_InitStruct.PGA_REF   = PGA_REF_AGND;
-  #else
   PGA_InitStruct.PGA_REF   = DISABLE;
-  #endif
+
   PGA_InitStruct.PGA_NUG   = DISABLE;
   PGA_InitStruct.PGA_NE    = DISABLE;
   PGA_InitStruct.PGA_PGA   = ENABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
 
-  PGA_Init(HT_PGAn, &PGA_InitStruct);
-  PGA_GainConfig(HT_PGAn, PGA_GAIN_x);
-}
-
-/*********************************************************************************************************//**
- * @brief Set the Inverting Adder Mode of the specified HT_PGAn.
- * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_GAIN_LEVEL_x: Where PGA_GAIN_LEVEL_x is the Gain for PGA resistor.
- *   This parameter can be one of the following values:
- *     @arg PGA_GAIN_LEVEL_0
- *     @arg PGA_GAIN_LEVEL_1
- *     @arg PGA_GAIN_LEVEL_2
- *     @arg PGA_GAIN_LEVEL_3
- *     @arg PGA_GAIN_LEVEL_4
- *     @arg PGA_GAIN_LEVEL_5
- * @retval None
- * @note Model configuration must follow the rules below:
- *       Inverting Adder Mode    : The positive input must be grounded.
- *                                 The negative input must be voltage divider.
- ************************************************************************************************************/
-void PGA_SetModeInvertingAdder(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x)
-{
-  PGA_InitTypeDef PGA_InitStruct;
-
-  /* Check the parameters                                                                                   */
-  Assert_Param(IS_PGA(HT_PGAn));
-  Assert_Param(IS_PGA_GAIN(PGA_GAIN_LEVEL_x));
-
-  #if (LIBCFG_PGA_REF_V2)
-  if (HT_PGAn == HT_PGA0)
+  if(PGA_POSITIVE_X == PGA_POSITIVE_IO)
   {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA0N;
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PIREF  = DISABLE;
+    #endif
   }
-  else
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_HVDDA)
   {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA1N;
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_RESISTOR;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PREF  = DISABLE;
+    #endif
   }
-  #else
-  PGA_InitStruct.PGA_REF   = ENABLE;
-  #endif
-  PGA_InitStruct.PGA_NUG   = DISABLE;
-  PGA_InitStruct.PGA_NE    = ENABLE;
-  PGA_InitStruct.PGA_PGA   = ENABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
 
   PGA_Init(HT_PGAn, &PGA_InitStruct);
   PGA_GainConfig(HT_PGAn, PGA_GAIN_LEVEL_x);
 }
 
 /*********************************************************************************************************//**
- * @brief Set the Exponent Amplifier Mode of the specified HT_PGAn.
+ * @brief Configuration the Follower Mode of the specified HT_PGAn.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_GAIN_LEVEL_x: Where PGA_GAIN_LEVEL_x is the Gain for PGA resistor.
- *   This parameter can be one of the following values:
- *     @arg PGA_GAIN_LEVEL_0
- *     @arg PGA_GAIN_LEVEL_1
- *     @arg PGA_GAIN_LEVEL_2
- *     @arg PGA_GAIN_LEVEL_3
- *     @arg PGA_GAIN_LEVEL_4
- *     @arg PGA_GAIN_LEVEL_5
+ * @param PGA_POSITIVE_X: Selects the positive input bias voltage source.
+ *     @arg PGA_POSITIVE_IO
+ *     @arg PGA_POSITIVE_HVDDA
  * @retval None
- * @note Model configuration must follow the rules below:
- *       Exponent Amplifier Mode : The positive input must be grounded.
- *                                 The negative input must have an external diode.
  ************************************************************************************************************/
-void PGA_SetModeExponent(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x)
+void PGA_FollowerModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X)
 {
   PGA_InitTypeDef PGA_InitStruct;
 
   /* Check the parameters                                                                                   */
   Assert_Param(IS_PGA(HT_PGAn));
-  Assert_Param(IS_PGA_GAIN(PGA_GAIN_LEVEL_x));
+  Assert_Param(IS_PGA_POSITIVE_VOL_PIREF(PGA_POSITIVE_X));
 
-  #if (LIBCFG_PGA_REF_V2)
-  if (HT_PGAn == HT_PGA0)
-  {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA0N;
-  }
-  else
-  {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA1N;
-  }
-  #else
-  PGA_InitStruct.PGA_REF   = ENABLE;
-  #endif
-  PGA_InitStruct.PGA_NUG   = DISABLE;
-  PGA_InitStruct.PGA_NE    = ENABLE;
-  PGA_InitStruct.PGA_PGA   = ENABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+  PGA_InitStruct.PGA_REF   = DISABLE;
 
-  PGA_Init(HT_PGAn, &PGA_InitStruct);
-  PGA_GainConfig(HT_PGAn, PGA_GAIN_LEVEL_x);
-}
-
-/*********************************************************************************************************//**
- * @brief Set the Manual Mode of the specified HT_PGAn.
- * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @retval None
- * @note This mode prototype is a voltage follower, and the following modes can be used
- *       with external components:
- *       Peak Detector
- *       Active Filter
- *       R-2R D/A conversion circuit (+)
- ************************************************************************************************************/
-void PGA_SetModeManual(HT_PGA0_X_TypeDef* HT_PGAn)
-{
-  PGA_InitTypeDef PGA_InitStruct;
-
-  /* Check the parameters                                                                                   */
-  Assert_Param(IS_PGA(HT_PGAn));
-
-  #if (LIBCFG_PGA_REF_V2)
-  if (HT_PGAn == HT_PGA0)
-  {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA0N;
-  }
-  else
-  {
-    PGA_InitStruct.PGA_REF   = PGA_REF_PGA1N;
-  }
-  #else
-  PGA_InitStruct.PGA_REF   = ENABLE;
-  #endif
   PGA_InitStruct.PGA_NUG   = ENABLE;
   PGA_InitStruct.PGA_NE    = DISABLE;
   PGA_InitStruct.PGA_PGA   = DISABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+
+  if(PGA_POSITIVE_X == PGA_POSITIVE_IO)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PIREF  = DISABLE;
+    #endif
+  }
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_HVDDA)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_POS_INPUT;
+  }
 
   PGA_Init(HT_PGAn, &PGA_InitStruct);
 }
 
 /*********************************************************************************************************//**
- * @brief Set the Non-Inverting Adder Mode of the specified HT_PGAn.
+ * @brief Configuration the Comparator Mode of the specified HT_PGAn.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @param PGA_GAIN_x: Where PGA_GAIN_x is the Gain for PGA resistor.
- *   This parameter can be one of the following values:
- *     @arg PGA_GAIN_6
- *     @arg PGA_GAIN_8
- *     @arg PGA_GAIN_12
- *     @arg PGA_GAIN_16
- *     @arg PGA_GAIN_24
- *     @arg PGA_GAIN_32
+ * @param PGA_POSITIVE_X: Selects the positive input bias voltage source.
+ *     @arg PGA_POSITIVE_IO
+ *     @arg PGA_POSITIVE_HVDDA
+ *   For (LIBCFG_PGA_PIREF_PREF)
+ *     @arg PGA_POSITIVE_GND_PIREF
  * @retval None
- * @note Model configuration must follow the rules below:
- *       Non-Inverting Adder : The positive input must be voltage divider.
- *                             The negative input must be grounded.
  ************************************************************************************************************/
-void PGA_SetModeNonInvertingAdder(HT_PGA0_X_TypeDef* HT_PGAn, PGA_GAIN_TYPE1_Enum PGA_GAIN_x)
+void PGA_ComparatorModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X)
 {
   PGA_InitTypeDef PGA_InitStruct;
 
   /* Check the parameters                                                                                   */
   Assert_Param(IS_PGA(HT_PGAn));
-  Assert_Param(IS_PGA_GAIN(PGA_GAIN_x));
+  Assert_Param(IS_PGA_POSITIVE_VOL_PIREF(PGA_POSITIVE_X));
 
-  #if (LIBCFG_PGA_REF_V2)
-  PGA_InitStruct.PGA_REF   = PGA_REF_AGND;
-  #else
   PGA_InitStruct.PGA_REF   = DISABLE;
-  #endif
-  PGA_InitStruct.PGA_NUG   = DISABLE;
-  PGA_InitStruct.PGA_NE    = DISABLE;
-  PGA_InitStruct.PGA_PGA   = ENABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
 
-  PGA_Init(HT_PGAn, &PGA_InitStruct);
-  PGA_GainConfig(HT_PGAn, PGA_GAIN_x);
-}
-
-/*********************************************************************************************************//**
- * @brief Set the Comparator Mode of the specified HT_PGAn.
- * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
- * @retval None
- ************************************************************************************************************/
-void PGA_SetModeComparator(HT_PGA0_X_TypeDef* HT_PGAn)
-{
-  PGA_InitTypeDef PGA_InitStruct;
-
-  /* Check the parameters                                                                                   */
-  Assert_Param(IS_PGA(HT_PGAn));
-
-  #if (LIBCFG_PGA_REF_V2)
-  PGA_InitStruct.PGA_REF   = PGA_REF_AGND;
-  #else
-  PGA_InitStruct.PGA_REF   = DISABLE;
-  #endif
   PGA_InitStruct.PGA_NUG   = DISABLE;
   PGA_InitStruct.PGA_NE    = ENABLE;
   PGA_InitStruct.PGA_PGA   = DISABLE;
-  PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+
+  if(PGA_POSITIVE_X == PGA_POSITIVE_IO)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PIREF  = DISABLE;
+    #endif
+  }
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_HVDDA)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_POS_INPUT;
+  }
+  #if (LIBCFG_PGA_PIREF_PREF)
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_GND_PIREF)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    PGA_InitStruct.PGA_PIREF  = ENABLE;
+  }
+  #endif
 
   PGA_Init(HT_PGAn, &PGA_InitStruct);
+}
+
+/*********************************************************************************************************//**
+ * @brief Configuration the Differential Amplifier Mode of the specified HT_PGAn.
+ * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
+ * @param PGA_GAIN_LEVEL_x: Where PGA_GAIN_LEVEL_x is the Gain for PGA resistor.
+ *   This parameter can be one of the following values:
+ *     @arg PGA_GAIN_LEVEL_0
+ *     @arg PGA_GAIN_LEVEL_1
+ *     @arg PGA_GAIN_LEVEL_2
+ *     @arg PGA_GAIN_LEVEL_3
+ *     @arg PGA_GAIN_LEVEL_4
+ *     @arg PGA_GAIN_LEVEL_5
+ * @param PGA_POSITIVE_X: Selects the positive input bias voltage source.
+ *     @arg PGA_POSITIVE_IO
+ *     @arg PGA_POSITIVE_HVDDA
+ *   For (LIBCFG_PGA_PIREF_PREF)
+ *     @arg PGA_POSITIVE_GND_PREF
+ * @retval None
+ ************************************************************************************************************/
+void PGA_DiffAmpModeConfig(HT_PGA0_X_TypeDef* HT_PGAn, u32 PGA_GAIN_LEVEL_x, PGA_POSITIVE_VOL_Enum PGA_POSITIVE_X)
+{
+  PGA_InitTypeDef PGA_InitStruct;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_PGA(HT_PGAn));
+  Assert_Param(IS_PGA_GAIN(PGA_GAIN_LEVEL_x));
+  Assert_Param(IS_PGA_POSITIVE_VOL_PIREF(PGA_POSITIVE_X));
+
+  #if (LIBCFG_PGA_REF_V2)
+  if (HT_PGAn == HT_PGA0)
+  {
+    PGA_InitStruct.PGA_REF   = PGA_REF_PGA0N;
+  }
+  else
+  {
+    PGA_InitStruct.PGA_REF   = PGA_REF_PGA1N;
+  }
+  #else
+  PGA_InitStruct.PGA_REF   = ENABLE;
+  #endif
+
+  PGA_InitStruct.PGA_NUG   = DISABLE;
+  PGA_InitStruct.PGA_NE    = DISABLE;
+  PGA_InitStruct.PGA_PGA   = ENABLE;
+
+  if(PGA_POSITIVE_X == PGA_POSITIVE_IO)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+  }
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_HVDDA)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_RESISTOR;
+    #if (LIBCFG_PGA_PIREF_PREF)
+    PGA_InitStruct.PGA_PREF  = DISABLE;
+    #endif
+  }
+  #if (LIBCFG_PGA_PIREF_PREF)
+  else if(PGA_POSITIVE_X == PGA_POSITIVE_GND_PREF)
+  {
+    PGA_InitStruct.PGA_HVDDA = PGA_HVDDA_DISABLE;
+    PGA_InitStruct.PGA_PREF  = ENABLE;
+  }
+  #endif
+
+  PGA_Init(HT_PGAn, &PGA_InitStruct);
+  PGA_GainConfig(HT_PGAn, PGA_GAIN_LEVEL_x);
 }
 
 #if (LIBCFG_PGA_REF_V2)
 /*********************************************************************************************************//**
- * @brief Configure the Reference Ground for the selected PGA Control Register.
+ * @brief Configure the Negative Reference Ground source for the specified HT_PGAn.
  * @param HT_PGAn: where HT_PGAn is the selected PGA from the PGA peripherals.
  * @param PGA_REF_x: Where PGA_REF_x is the Reference Ground for PGA registor.
  *   This parameter can be one of the following values:
- *     @arg PGA_REF_AGND
+ *     @arg PGA_REF_GND
  *     @arg PGA_REF_PGA0N
  *     @arg PGA_REF_PGA1N
  * @retval None
  ************************************************************************************************************/
-void PGA_VREFConfig(HT_PGA0_X_TypeDef* HT_PGAn, u8 PGA_REF_x)
+void PGA_REFConfig(HT_PGA0_X_TypeDef* HT_PGAn, u8 PGA_REF_x)
 {
   u32 CRValue;
 

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_gpio.h
- * @version $Rev:: 9794         $
- * @date    $Date:: 2026-05-04 #$
+ * @version $Rev:: 10273        $
+ * @date    $Date:: 2026-11-30 #$
  * @brief   The header file of the GPIO and AFIO library.
  *************************************************************************************************************
  * @attention
@@ -165,31 +165,48 @@ typedef enum
 #else
 #define AFIO_FUN_ADC1       AFIO_MODE_3        /*!< AFIO mode ADC1                                          */
 #endif
+#if (LIBCFG_AFIO_CMP_ADC_CONCURRENCE_MODE13)
+#define AFIO_FUN_CMP_ADC    AFIO_MODE_13       /*!< AFIO mode ADC0                                          */
+#endif
 #if (LIBCFG_AFIO_LEDC_MODE3)
 #define AFIO_FUN_LEDC       AFIO_MODE_3        /*!< AFIO mode LEDC                                          */
 #else
 #define AFIO_FUN_LEDC       AFIO_MODE_14       /*!< AFIO mode LEDC                                          */
 #endif
 #if ((LIBCFG_CMP) && (LIBCFG_OPA) && (LIBCFG_PGA))
-#define AFIO_FUN_CMP        AFIO_MODE_3        /*!< AFIO mode CMP                                           */
-#define AFIO_FUN_OPA        AFIO_FUN_OPA_PGA   /*!< AFIO mode OPA                                           */
-#define AFIO_FUN_PGA        AFIO_FUN_OPA_PGA   /*!< AFIO mode PGA                                           */
+#define AFIO_FUN_OPA_PGA   AFIO_MODE_8        /*!< AFIO mode OPA/PGA                                        */
+#define AFIO_FUN_CMP       AFIO_MODE_3        /*!< AFIO mode CMP                                            */
+#define AFIO_FUN_OPA       AFIO_FUN_OPA_PGA   /*!< AFIO mode OPA                                            */
+#define AFIO_FUN_PGA       AFIO_FUN_OPA_PGA   /*!< AFIO mode PGA                                            */
 #elif ((LIBCFG_CMP) && (LIBCFG_OPA))
-#define AFIO_FUN_CMP        AFIO_FUN_CMP_OPA   /*!< AFIO mode CMP                                           */
-#define AFIO_FUN_OPA        AFIO_FUN_CMP_OPA   /*!< AFIO mode OPA                                           */
+#define AFIO_FUN_CMP_OPA   AFIO_MODE_8        /*!< AFIO mode CMP/OPA                                        */
+#define AFIO_FUN_CMP       AFIO_FUN_CMP_OPA   /*!< AFIO mode CMP                                            */
+#define AFIO_FUN_OPA       AFIO_FUN_CMP_OPA   /*!< AFIO mode OPA                                            */
 #elif ((LIBCFG_CMP) && (LIBCFG_PGA))
-#if (!LIBCFG_AFIO_CMP_PGA_NO_SHARE)
-#define AFIO_FUN_CMP        AFIO_FUN_CMP_PGA   /*!< AFIO mode CMP                                           */
-#define AFIO_FUN_PGA        AFIO_FUN_CMP_PGA   /*!< AFIO mode PGA                                           */
+#if (LIBCFG_AFIO_CMP_PGA_SHARE_MODE3_MODE4)
+#define AFIO_FUN_PGA       AFIO_MODE_3        /*!< AFIO mode PGA                                            */
+#elif (!LIBCFG_AFIO_CMP_PGA_NO_SHARE)
+#define AFIO_FUN_CMP_PGA   AFIO_MODE_8        /*!< AFIO mode CMP/PGA                                        */
+#define AFIO_FUN_CMP       AFIO_FUN_CMP_PGA   /*!< AFIO mode CMP                                            */
+#define AFIO_FUN_PGA       AFIO_FUN_CMP_PGA   /*!< AFIO mode PGA                                            */
+#else
+#define AFIO_FUN_CMP       AFIO_MODE_8        /*!< AFIO mode CMP                                            */
+#define AFIO_FUN_PGA       AFIO_MODE_11       /*!< AFIO mode PGA                                            */
 #endif
 #elif (LIBCFG_CMP)
-#define AFIO_FUN_CMP        AFIO_MODE_3        /*!< AFIO mode CMP                                           */
+#define AFIO_FUN_CMP       AFIO_MODE_3        /*!< AFIO mode CMP                                            */
 #endif
+#if (LIBCFG_AFIO_MCTM_GPTM_MODE8)
+#define AFIO_FUN_MCTM_GPTM  AFIO_MODE_8        /*!< AFIO mode MCTM/GPTM                                     */
+#else
 #define AFIO_FUN_MCTM_GPTM  AFIO_MODE_4        /*!< AFIO mode MCTM/GPTM                                     */
+#endif
 #if (LIBCFG_AFIO_SCTM_MODE4)
 #define AFIO_FUN_SCTM       AFIO_MODE_4        /*!< AFIO mode SCTM                                          */
 #elif (LIBCFG_AFIO_SCTM_MODE9)
 #define AFIO_FUN_SCTM       AFIO_MODE_9        /*!< AFIO mode SCTM                                          */
+#elif (LIBCFG_AFIO_SCTM_MODE12)
+#define AFIO_FUN_SCTM       AFIO_MODE_12       /*!< AFIO mode SCTM                                          */
 #else
 #define AFIO_FUN_SCTM       AFIO_MODE_13       /*!< AFIO mode SCTM                                          */
 #endif
@@ -198,22 +215,27 @@ typedef enum
 #else
 #define AFIO_FUN_PWM        AFIO_MODE_13       /*!< AFIO mode PWM                                           */
 #endif
-#define AFIO_FUN_SPI        AFIO_MODE_5        /*!< AFIO mode SPI                                           */
-#define AFIO_FUN_USART_UART AFIO_MODE_6        /*!< AFIO mode USART/UART                                    */
-#define AFIO_FUN_I2C        AFIO_MODE_7        /*!< AFIO mode I2C                                           */
-#define AFIO_FUN_SCI        AFIO_MODE_8        /*!< AFIO mode SCI                                           */
-#if ((LIBCFG_CMP) && (LIBCFG_OPA) && (LIBCFG_PGA))
-#define AFIO_FUN_OPA_PGA    AFIO_MODE_8        /*!< AFIO mode OPA/PGA                                       */
-#elif ((LIBCFG_CMP) && (LIBCFG_OPA))
-#define AFIO_FUN_CMP_OPA    AFIO_MODE_8        /*!< AFIO mode CMP/OPA                                       */
-#elif ((LIBCFG_CMP) && (LIBCFG_PGA))
-#if (!LIBCFG_AFIO_CMP_PGA_NO_SHARE)
-#define AFIO_FUN_CMP_PGA    AFIO_MODE_8        /*!< AFIO mode CMP/PGA                                       */
+#if (LIBCFG_AFIO_SPI_MODE14)
+#define AFIO_FUN_SPI        AFIO_MODE_14       /*!< AFIO mode SPI                                           */
 #else
-#define AFIO_FUN_CMP        AFIO_MODE_8        /*!< AFIO mode CMP                                           */
-#define AFIO_FUN_PGA        AFIO_MODE_11       /*!< AFIO mode PGA                                           */
+#define AFIO_FUN_SPI        AFIO_MODE_5        /*!< AFIO mode SPI                                           */
 #endif
+#if (LIBCFG_AFIO_UART_MODE10)
+#define AFIO_FUN_UART       AFIO_MODE_10       /*!< AFIO mode UART                                          */
+#else
+#define AFIO_FUN_UART       AFIO_MODE_6        /*!< AFIO mode UART                                          */
 #endif
+#if (LIBCFG_AFIO_USART_MODE9)
+#define AFIO_FUN_USART      AFIO_MODE_9        /*!< AFIO mode USART                                         */
+#else
+#define AFIO_FUN_USART      AFIO_MODE_6        /*!< AFIO mode USART                                         */
+#endif
+#if (LIBCFG_AFIO_I2C_MODE11)
+#define AFIO_FUN_I2C        AFIO_MODE_11       /*!< AFIO mode I2C                                           */
+#else
+#define AFIO_FUN_I2C        AFIO_MODE_7        /*!< AFIO mode I2C                                           */
+#endif
+#define AFIO_FUN_SCI        AFIO_MODE_8        /*!< AFIO mode SCI                                           */
 #define AFIO_FUN_EBI        AFIO_MODE_9        /*!< AFIO mode EBI                                           */
 #define AFIO_FUN_I2S        AFIO_MODE_10       /*!< AFIO mode I2S                                           */
 #define AFIO_FUN_CAN        AFIO_MODE_12       /*!< AFIO mode CAN                                           */
@@ -514,6 +536,9 @@ bool GPIO_IsPinLocked(HT_GPIO_TypeDef* HT_GPIOx, u16 GPIO_PIN_n);
 void GPIO_DisableDebugPort(void);
 #endif
 u32 GPIO_GetID(HT_GPIO_TypeDef* HT_GPIOx);
+#if (LIBCFG_GPIO_SLEWRATE)
+void GPIO_SlewRateCmd(HT_GPIO_TypeDef* HT_GPIOx, u16 GPIO_PIN_nBITMAP, ControlStatus Cmd);
+#endif
 
 /* Prototype of related AFIO function                                                                       */
 void AFIO_DeInit(void);

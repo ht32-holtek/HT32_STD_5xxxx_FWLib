@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    TM/InternalTrigger/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -396,6 +396,19 @@
   #define _HTCFG_TM_MASTER_GPIOX                  C
   #define _HTCFG_TM_MASTER_GPION                  13
   #define  HTCFG_TM_MASTER_IPN                    MCTM0
+  #define _HTCFG_TM_MASTER_CHN                    0
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_TM_SLAVE_GPIOX                   A
+  #define _HTCFG_TM_SLAVE_GPION                   2
+  #define  HTCFG_TM_SLAVE_IPN                     SCTM0
+  #define _HTCFG_TM_SLAVE_CHN                     0
+  #define  HTCFG_TM_SLAVE_TRSEL_ITI               TM_TRSEL_ITI1
+
+  #define _HTCFG_TM_MASTER_GPIOX                  D
+  #define _HTCFG_TM_MASTER_GPION                  8
+  #define  HTCFG_TM_MASTER_IPN                    GPTM0
   #define _HTCFG_TM_MASTER_CHN                    0
 #endif
 

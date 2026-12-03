@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/BandgapVoltage/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -83,6 +83,15 @@
 
   #define _HTCFG_VBG_GPIOX                        A
   #define _HTCFG_VBG_GPION                        4
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_VR_GPIOX                         B
+  #define _HTCFG_VR_GPION                         0
+  #define  HTCFG_VR_ADC_CH                        (ADC_CH_0)
+
+  #define _HTCFG_VBG_GPIOX                        A
+  #define _HTCFG_VBG_GPION                        0
 #endif
 
 #define HTCFG_VR_GPIO_ID                          STRCAT2(GPIO_P,         _HTCFG_VR_GPIOX)

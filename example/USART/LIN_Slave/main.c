@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    USART/LIN_Slave/main.c
- * @version $Rev:: 9183         $
- * @date    $Date:: 2025-06-23 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -242,8 +242,8 @@ void UxART_LIN_Configuration(void)
   GPIO_PullResistorConfig(HTCFG_UART_RX_GPIO_PORT, HTCFG_UART_RX_GPIO_PIN, GPIO_PR_UP);
 
   /* Config AFIO mode as UxART function.                                                                    */
-  AFIO_GPxConfig(HTCFG_UART_TX_GPIO_ID, HTCFG_UART_TX_AFIO_PIN, AFIO_FUN_USART_UART);
-  AFIO_GPxConfig(HTCFG_UART_RX_GPIO_ID, HTCFG_UART_RX_AFIO_PIN, AFIO_FUN_USART_UART);
+  AFIO_GPxConfig(HTCFG_UART_TX_GPIO_ID, HTCFG_UART_TX_AFIO_PIN, HTCFG_USART_UART_AFIO);
+  AFIO_GPxConfig(HTCFG_UART_RX_GPIO_ID, HTCFG_UART_RX_AFIO_PIN, HTCFG_USART_UART_AFIO);
 
   {
     /* UxART configured as follow:

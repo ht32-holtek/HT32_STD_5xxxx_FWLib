@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_ckcu.c
- * @version $Rev:: 9835         $
- * @date    $Date:: 2026-05-28 #$
+ * @version $Rev:: 10288        $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   This file provides all the Clock Control Unit firmware functions.
  *************************************************************************************************************
  * @attention
@@ -157,9 +157,31 @@
 #define CKCU_POS_ATCEN          (1)
 #define CKCU_MASK_ATCEN         ((u32)0x1 << CKCU_POS_ATCEN)
 
+#define CKCU_POS_TMSEL          (4)
+#define CKCU_MASK_TMSEL         ((u32)0x1 << CKCU_POS_TMSEL)
+
 #define CKCU_POS_REFCLKSEL      (5)
 #define CKCU_MASK_REFCLKSEL     ((u32)0x3 << CKCU_POS_REFCLKSEL)
 
+#if (LIBCFG_CKCU_LSI_TRIM)
+
+/* HSICR bit field definition                                                                               */
+#define CKCU_POS_LSCLKSEL       (8)
+#define CKCU_MASK_LSCLKSEL      ((u32)0x1 << CKCU_POS_LSCLKSEL)
+
+/* LSITCR bit field definition                                                                              */
+#define CKCU_POS_PTKEY          (16)
+#define CKCU_MASK_PTKEY         ((u32)0xFFFF << CKCU_POS_PTKEY)
+#define CKCU_POS_LSITRIMEN      (8)
+#define CKCU_MASK_LSITRIMEN     ((u32)0x1 << CKCU_POS_LSITRIMEN)
+#define CKCU_POS_LSITRIM        (0)
+#define CKCU_MASK_LSITRIM       ((u32)0x7F << CKCU_POS_LSITRIM)
+
+#define CKCU_LSITCR_KEY         (0x9B830000)
+
+#define CKCU_HSIATCR_COUNT_PRE_REFCLK_BY_LSI                  (HSI_VALUE / 1000)
+
+#endif
 
 /**
   * @}
@@ -222,6 +244,12 @@ void CKCU_DeInit(void)
   #endif
   #if (LIBCFG_CKCU_HSIRDYCR)
   HT_CKCU->HSIRDYCR = 0;                         /* Reset value of HSIRDYCR                                 */
+  #endif
+  #if (LIBCFG_CKCU_LSI_TRIM)
+  HT_CKCU->LSITCR  = CKCU_LSITCR_KEY;            /* Disable the LSITCR register write protection            */
+  HT_CKCU->LSITCR  = 0;                          /* LSITRIMEN = 0 will reset the LSITRIM as default value,  */
+                                                 /* this line also set the PTKEY = 0 to enable the write    */
+                                                 /* protection function                                     */
   #endif
   #if (!LIBCFG_CKCU_NO_LPCR)
   HT_CKCU->LPCR = 0;                             /* Reset value of LPCR                                     */
@@ -1142,6 +1170,134 @@ void CKCU_SetHSEGainMode(u32 GanMode)
   #else
   HT_CKCU->GCCR = (HT_CKCU->GCCR & ~(0x100)) | GanMode;
   #endif
+}
+#endif
+
+#if (LIBCFG_CKCU_LSI_TRIM)
+/*********************************************************************************************************//**
+ * @brief Configure the LSI Manual Trim By HSI function.
+ * @retval None
+ * @note  In LSI auto-trim mode, the ATC is set to manual, using the LSI as the reference clock and the HSI
+          as the source. The ATC counts HSI pulses to represent the LSI period.
+ ************************************************************************************************************/
+void CKCU_LSIManualTrimInit(void)
+{
+  u32 uHSICRTemp;
+  u32 uLSITCRTemp;
+
+  /* Disable write protection. It write the PTKEY with the original field, prevent the unexpected field     */
+  /* clear if the write protection is disabled before this function.                                        */
+  uLSITCRTemp = HT_CKCU->LSITCR & (~(CKCU_MASK_PTKEY));  /* Read the LSITCR value except PTKEY              */
+  HT_CKCU->LSITCR = CKCU_LSITCR_KEY | uLSITCRTemp;
+
+  /* Enable LSI Trimming and write protection                                                               */
+  HT_CKCU->LSITCR = CKCU_MASK_LSITRIMEN | uLSITCRTemp;
+
+  /* Set the HSICR                                                                                          */
+  /* LSCLKSEL  = 0x1 (Low Speed Clock Selection = LSI)                                                      */
+  /* REFCLKSEL = 0x0 (Reference Clock Selection = low speed clock source)                                   */
+  /* TMSEL     = 0x1 (Manual by user program)                                                               */
+  uHSICRTemp = HT_CKCU->HSICR & (~(CKCU_MASK_REFCLKSEL));
+  #if (LIBCFG_LSE)
+  HT_CKCU->HSICR = uHSICRTemp | CKCU_MASK_LSCLKSEL | CKCU_MASK_TMSEL;
+  #else
+  HT_CKCU->HSICR = uHSICRTemp | CKCU_MASK_TMSEL;
+  #endif
+}
+
+/*********************************************************************************************************//**
+ * @brief Enable or Disable the LSI Manual Trim By HSI function.
+ * @param Cmd: This parameter can be ENABLE or DISABLE.
+ * @retval None
+ * @note  In LSI auto-trim mode, the ATC is set to manual, using the LSI as the reference clock and the HSI
+          as the source. The ATC counts HSI pulses to represent the LSI period.
+ ************************************************************************************************************/
+void CKCU_LSIManualTrimCmd(ControlStatus Cmd)
+{
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_CONTROL_STATUS(Cmd));
+
+  /* Trimming Enable/Disable                                                                                */
+  CKCU_BF_WRITE(HT_CKCU->HSICR, CKCU_MASK_TRIMEN, CKCU_POS_TRIMEN, Cmd);
+}
+
+/*********************************************************************************************************//**
+ * @brief Do the LSI Manual Trim by HSI function and check it is ready or not.
+ * @param ErrorCount: The target error count (accuracy = ErrorCount/8000).
+ *   This parameter can be set manual or be one of the following define:
+ *     @arg   CKCU_LSITRIM_ACCURACY_0P0 : Margin of error +-0.0%
+ *     @arg   CKCU_LSITRIM_ACCURACY_0P5 : Margin of error +-0.5%
+ *     @arg   CKCU_LSITRIM_ACCURACY_1P0 : Margin of error +-1.0%
+ *     @arg   CKCU_LSITRIM_ACCURACY_1P5 : Margin of error +-1.5%
+ *     @arg   CKCU_LSITRIM_ACCURACY_2P0 : Margin of error +-2.0%
+ * @retval TRUE or FALSE
+ * @note  The HSIATCR is updated every 2 ms. It is recommended to use a timer to call the
+ *        "CKCU_LSIManualTrimIsReady()" >= 2 ms.
+ ************************************************************************************************************/
+bool CKCU_LSIManualTrimIsReady(u32 ErrorCount)
+{
+  u32 atCntrMax;
+  u32 atCntrMin;
+  bool isReady = TRUE;
+
+  /* Get HSI Auto trimming counter.                                                                         */
+  u32 cntr = HT_CKCU->HSIATCR;
+
+  /* Get LSI manual trimming counter.                                                                       */
+  u32 LSICurrentTrimValue =  HT_CKCU->LSITCR & CKCU_MASK_LSITRIM;
+
+  if (cntr == 0)
+  {
+    return FALSE;
+  }
+
+  /* Calculate the range of margin of error for LSI trimming counter.                                       */
+  atCntrMax = CKCU_HSIATCR_COUNT_PRE_REFCLK_BY_LSI + ErrorCount;
+  atCntrMin = CKCU_HSIATCR_COUNT_PRE_REFCLK_BY_LSI - ErrorCount;
+
+  /* Modify LSI trim value                                                                                  */
+  if (cntr < atCntrMin)
+  {
+    LSICurrentTrimValue++;   /* trimming counter + 1 = slower freq                                          */
+    isReady = FALSE;
+  }
+  else if (cntr > atCntrMax)
+  {
+    LSICurrentTrimValue--;   /* trimming counter - 1 = faster freq                                          */
+    isReady = FALSE;
+  }
+
+  if ((isReady == FALSE) && (LSICurrentTrimValue <= CKCU_MASK_LSITRIM))
+  {
+    /* Disable write protection                                                                             */
+    HT_CKCU->LSITCR = CKCU_LSITCR_KEY | (HT_CKCU->LSITCR & (~(CKCU_MASK_PTKEY)));
+
+    /* Set the LSI new trimming value                                                                       */
+    HT_CKCU->LSITCR = CKCU_MASK_LSITRIMEN | LSICurrentTrimValue;
+  }
+
+  return isReady;
+}
+#endif
+
+#if (!LIBCFG_CKCU_NO_HSICR)
+/*********************************************************************************************************//**
+ * @brief Get the current HSI clock fine trimming value.
+ * @retval The current 8-bit HSIFINE value.
+ ************************************************************************************************************/
+u16 CKCU_GetHSIAutoTrimValue(void)
+{
+  return (HT_CKCU->HSICR & 0x00FF0000) >> 16;
+}
+
+/*********************************************************************************************************//**
+ * @brief  Configure the HSI clock fine trimming value and select manual trimming mode.
+ * @param  TrimValue: The HSI fine trimming value.
+ * @retval None
+ ************************************************************************************************************/
+void CKCU_HSIAutoTrimValueConfig(u16 TrimValue)
+{
+  HT_CKCU->HSICR = ((TrimValue << 16) | (1ul << 4));
 }
 #endif
 

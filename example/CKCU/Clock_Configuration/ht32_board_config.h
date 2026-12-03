@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    CKCU/Clock_Configuration/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10308        $
+ * @date    $Date:: 2026-12-03 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -287,6 +287,14 @@
 #endif
 
 #if defined(USE_HT32F65233_DVB)
+  //#define HTCFG_SYSCLK_8MHz
+  #define HTCFG_SYSCLK_24MHz
+  //#define HTCFG_SYSCLK_40MHz
+  //#define HTCFG_SYSCLK_48MHz
+  //#define HTCFG_SYSCLK_60MHz
+#endif
+
+#if defined(USE_HT32F68040_DVB)
   //#define HTCFG_SYSCLK_8MHz
   #define HTCFG_SYSCLK_24MHz
   //#define HTCFG_SYSCLK_40MHz

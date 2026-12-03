@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f52220_30_libcfg.h
- * @version $Rev:: 6189         $
- * @date    $Date:: 2022-09-27 #$
+ * @version $Rev:: 10302        $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   The library configuration file.
  *************************************************************************************************************
 * @attention
@@ -53,6 +53,8 @@
 #define LIBCFG_SCTM0                      (1)
 #define LIBCFG_SCTM1                      (1)
 
+#define LIBCFG_CKCU_NO_AUTO_TRIM          (1)
+#define LIBCFG_CKCU_NO_HSICR              (1)
 #define LIBCFG_GPIO_DISABLE_DEBUG_PORT    (1)
 #define LIBCFG_FMC_PREFETCH               (1)
 #define LIBCFG_PWRCU_VDD_2V0_3V6          (1)

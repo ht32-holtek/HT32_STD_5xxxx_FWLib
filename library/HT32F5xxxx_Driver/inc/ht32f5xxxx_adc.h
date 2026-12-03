@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_adc.h
- * @version $Rev:: 7678         $
- * @date    $Date:: 2024-04-01 #$
+ * @version $Rev:: 10310        $
+ * @date    $Date:: 2026-12-03 #$
  * @brief   The header file of the ADC library.
  *************************************************************************************************************
  * @attention
@@ -104,6 +104,14 @@
 #define IS_ADC_CHANNEL3(CHANNEL)                (0)
 #endif
 
+#if (LIBCFG_ADC_CH12_13)
+#define ADC_CH_12                               (12)
+#define ADC_CH_13                               (13)
+#define IS_ADC_CHANNEL4(CHANNEL)                (((CHANNEL) == ADC_CH_12) || ((CHANNEL) == ADC_CH_13))
+#else
+#define IS_ADC_CHANNEL4(CHANNEL)                (0)
+#endif
+
 #if defined(USE_HT32F50020_30)
 #define ADC_CH_BANDGAP                          (12)
 #define ADC_CH_MVDDA                            (13)
@@ -156,7 +164,7 @@
 #define ADC_CH_IVREF                            (15)
 #define ADC_CH_GND_VREF                         (16)
 #define ADC_CH_MVDDA                            (17)
-#define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_IVREF) || \
+#define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
@@ -171,7 +179,7 @@
 #define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_VDD_VREF) || \
                                                  ((CH) == ADC_CH_DAC0_CH1) || \
                                                  ((CH) == ADC_CH_DAC0_CH0) || \
-                                                 ((CH) == ADC_CH_IVREF) || \
+                                                 ((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
@@ -182,7 +190,7 @@
 #define ADC_CH_GND_VREF                         (16)
 #define ADC_CH_MVDDA                            (17)
 #define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_VDD_VREF) || \
-                                                 ((CH) == ADC_CH_IVREF) || \
+                                                 ((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
@@ -197,7 +205,7 @@
 #define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_VDD_VREF) || \
                                                  ((CH) == ADC_CH_DAC0_CH1) || \
                                                  ((CH) == ADC_CH_DAC0_CH0) || \
-                                                 ((CH) == ADC_CH_IVREF) || \
+                                                 ((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
@@ -232,7 +240,7 @@
 #define ADC_CH_MVDDA                            (13)
 #define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_VDD_VREF) || \
-                                                 ((CH) == ADC_CH_IVREF) || \
+                                                 ((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
 
@@ -243,7 +251,7 @@
 #define ADC_CH_MVDDA                            (13)
 #define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_VDD_VREF) || \
-                                                 ((CH) == ADC_CH_IVREF) || \
+                                                 ((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
 
@@ -251,7 +259,7 @@
 #define ADC_CH_IVREF                            (15)
 #define ADC_CH_GND_VREF                         (16)
 #define ADC_CH_MVDDA                            (17)
-#define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_IVREF) || \
+#define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_GND_VREF) || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
@@ -267,7 +275,7 @@
                                                  ((CH) == ADC_CH_DAC0_CH1) || \
                                                  ((CH) == ADC_CH_DAC1_CH0) || \
                                                  ((CH) == ADC_CH_DAC1_CH1) || \
-                                                 ((CH) == ADC_CH_IVREF) || \
+                                                 ((CH) == ADC_CH_IVREF)    || \
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
 
@@ -299,12 +307,27 @@
                                                  ((CH) == ADC_CH_MVDDA))
 #endif
 
+#if defined(USE_HT32F68040)
+#define ADC_CH_PGA0O                            (14)
+#define ADC_CH_PGA1O                            (15)
+#define ADC_CH_BANDGAP                          (16)
+#define ADC_CH_MVDDA                            (17)
+#define IS_ADC_CH_INTERNAL1(CH)                 (((CH) == ADC_CH_PGA0O)   || \
+                                                 ((CH) == ADC_CH_PGA1O)   || \
+                                                 ((CH) == ADC_CH_BANDGAP) || \
+                                                 ((CH) == ADC_CH_MVDDA))
+#endif
+
 #define IS_ADC_CHANNEL(CHANNEL)                  (IS_ADC_CHANNEL1(CHANNEL) || \
                                                   IS_ADC_CHANNEL2(CHANNEL) || \
                                                   IS_ADC_CHANNEL3(CHANNEL) || \
+                                                  IS_ADC_CHANNEL4(CHANNEL) || \
                                                   IS_ADC_CH_INTERNAL1(CHANNEL))
 
-#define IS_ADC_INPUT_CHANNEL(CHANNEL)           (IS_ADC_CHANNEL1(CHANNEL) || IS_ADC_CHANNEL2(CHANNEL) || IS_ADC_CHANNEL3(CHANNEL))
+#define IS_ADC_INPUT_CHANNEL(CHANNEL)            (IS_ADC_CHANNEL1(CHANNEL) || \
+                                                  IS_ADC_CHANNEL2(CHANNEL) || \
+                                                  IS_ADC_CHANNEL3(CHANNEL) || \
+                                                  IS_ADC_CHANNEL4(CHANNEL))
 
 
 #define ADC_TRIG_SOFTWARE                       (1UL << 0)
@@ -466,7 +489,7 @@
 #define IS_ADC_TRIG6(REGTRIG)                   (0)
 #endif
 
-#if (LIBCFG_CMP)
+#if (LIBCFG_CMP) && (!LIBCFG_ADC_TRIGGER_CMP_IHTM)
 #define IS_ADC_TRIG7(REGTRIG)                   (((REGTRIG) == ADC_TRIG_CMP0) || \
                                                  ((REGTRIG) == ADC_TRIG_CMP1))
 #else
@@ -484,6 +507,10 @@
 #define ADC_INT_AWD_UPPER                       (0x00020000)
 #endif
 #define ADC_INT_DATA_OVERWRITE                  (0x01000000)
+#if (LIBCFG_ADC_CONFLICT)
+#define ADC_INT_TRIG_CONFLICT                   (0x00000010)
+#define ADC_FLAG_TRIG_CONFLICT                  (0x00000010)
+#endif
 
 #define IS_ADC_INT(INT)                         ((((INT) & 0xFEFCFFF8) == 0) && ((INT) != 0))
 
@@ -536,6 +563,12 @@
                                                  ((AWD) == ADC_AWD_SINGLE_LOWER_UPPER))
 
 #define IS_ADC_THRESHOLD(THRESHOLD)             ((THRESHOLD) < 4096)
+
+#define ADC_AWD_UPPER                           (u8)0x00
+#define ADC_AWD_LOWER                           (u8)0x01
+
+#define IS_ADC_AWD_THRESHOLD(SEL)               ((SEL == ADC_AWD_UPPER)             || \
+                                                 (SEL == ADC_AWD_LOWER))
 
 #if (LIBCFG_PDMA)
 #define ADC_PDMA_REGULAR_SINGLE                 (0x00000001)
@@ -591,6 +624,156 @@
 #endif
 #endif
 
+#if (LIBCFG_ADC_FLEXIBLE_VREFVALR)
+#define ADC_VREFVALR_MASK                       (0x7F)
+#define IS_ADC_VREFVALR(VAL)                    ((VAL) <= ADC_VREFVALR_MASK)
+#endif
+
+#if (LIBCFG_ADC_TRIGGER_CMP_IHTM)
+typedef enum
+{
+  ADC_EVENT_EDGE_RISING = 0,
+  ADC_EVENT_EDGE_FALLING = 1,
+} ADC_EVENT_EDGE_Enum;
+
+
+/* !!! NOTICE !!!
+   [15:08] TSR1 => CMP/IHTM Trigger Source Selection
+           CMP  : 0x00 ~ 0x0B (CMP0 ~ CMP11)
+           IHTM : 0x00 ~ 0x0D
+                  0x00 ~ 0x03 : IHTM_A_MCHnO/NO
+                  0x04 ~ 0x07 : IHTM_B_MCHnO/NO
+                  0x08 ~ 0x09 : IHTM_A_NCH0O/NO
+                  0x0A ~ 0x0B : IHTM_B_NCH0O/NO
+                  0x0C        : IHTM_A_NCNTOV/DCNTOV
+                  0x0D        : IHTM_B_NCNTOV/DCNTOV
+   [07:00] Trigger Type Selection
+           0x00 => CMP_START
+           0x01 => CMP_STOP
+           0x02 => IHTM_START
+           0x03 => IHTM_STOP
+*/
+#define ADC_TRIG_CMP0_START                ((0ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP0_STOP                 ((0ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP1_START                ((1ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP1_STOP                 ((1ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP2_START                ((2ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP2_STOP                 ((2ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP3_START                ((3ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP3_STOP                 ((3ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP4_START                ((4ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP4_STOP                 ((4ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP5_START                ((5ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP5_STOP                 ((5ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP6_START                ((6ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP6_STOP                 ((6ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP7_START                ((7ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP7_STOP                 ((7ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP8_START                ((8ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP8_STOP                 ((8ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP9_START                ((9ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP9_STOP                 ((9ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP10_START               ((10ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP10_STOP                ((10ul << 8) | (1ul << 0))
+#define ADC_TRIG_CMP11_START               ((11ul << 8) | (0ul << 0))
+#define ADC_TRIG_CMP11_STOP                ((11ul << 8) | (1ul << 0))
+
+#define ADC_TRIG_IHTM_A_MCH0O_START        ((0ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_MCH0O_STOP         ((0ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_A_MCH0NO_START       ((1ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_MCH0NO_STOP        ((1ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_A_MCH1O_START        ((2ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_MCH1O_STOP         ((2ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_A_MCH1NO_START       ((3ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_MCH1NO_STOP        ((3ul << 8) | (3ul << 0))
+
+#define ADC_TRIG_IHTM_B_MCH0O_START        ((4ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_MCH0O_STOP         ((4ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_B_MCH0NO_START       ((5ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_MCH0NO_STOP        ((5ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_B_MCH1O_START        ((6ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_MCH1O_STOP         ((6ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_B_MCH1NO_START       ((7ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_MCH1NO_STOP        ((7ul << 8) | (3ul << 0))
+
+#define ADC_TRIG_IHTM_A_NCH0O_START        ((8ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_NCH0O_STOP         ((8ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_A_NCH0NO_START       ((9ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_NCH0NO_STOP        ((9ul << 8) | (3ul << 0))
+
+#define ADC_TRIG_IHTM_B_NCH0O_START        ((10ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_NCH0O_STOP         ((10ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_B_NCH0NO_START       ((11ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_NCH0NO_STOP        ((11ul << 8) | (3ul << 0))
+
+#define ADC_TRIG_IHTM_A_NCNTOV_START       ((12ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_NCNTOV_STOP        ((12ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_A_DCNTOV_START       ((12ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_A_DCNTOV_STOP        ((12ul << 8) | (3ul << 0))
+
+#define ADC_TRIG_IHTM_B_NCNTOV_START       ((13ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_NCNTOV_STOP        ((13ul << 8) | (3ul << 0))
+#define ADC_TRIG_IHTM_B_DCNTOV_START       ((13ul << 8) | (2ul << 0))
+#define ADC_TRIG_IHTM_B_DCNTOV_STOP        ((13ul << 8) | (3ul << 0))
+
+#define IS_ADC_TRIG_START_STOP(x)          (((x) == ADC_TRIG_CMP0_START)          || \
+                                            ((x) == ADC_TRIG_CMP0_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP1_START)          || \
+                                            ((x) == ADC_TRIG_CMP1_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP2_START)          || \
+                                            ((x) == ADC_TRIG_CMP2_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP3_START)          || \
+                                            ((x) == ADC_TRIG_CMP3_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP4_START)          || \
+                                            ((x) == ADC_TRIG_CMP4_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP5_START)          || \
+                                            ((x) == ADC_TRIG_CMP5_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP6_START)          || \
+                                            ((x) == ADC_TRIG_CMP6_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP7_START)          || \
+                                            ((x) == ADC_TRIG_CMP7_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP8_START)          || \
+                                            ((x) == ADC_TRIG_CMP8_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP9_START)          || \
+                                            ((x) == ADC_TRIG_CMP9_STOP)           || \
+                                            ((x) == ADC_TRIG_CMP10_START)         || \
+                                            ((x) == ADC_TRIG_CMP10_STOP)          || \
+                                            ((x) == ADC_TRIG_CMP11_START)         || \
+                                            ((x) == ADC_TRIG_CMP11_STOP)          || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH0O_START)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH0O_STOP)   || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH0NO_START) || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH0NO_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH1O_START)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH1O_STOP)   || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH1NO_START) || \
+                                            ((x) == ADC_TRIG_IHTM_A_MCH1NO_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH0O_START)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH0O_STOP)   || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH0NO_START) || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH0NO_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH1O_START)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH1O_STOP)   || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH1NO_START) || \
+                                            ((x) == ADC_TRIG_IHTM_B_MCH1NO_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_NCH0O_START)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_NCH0O_STOP)   || \
+                                            ((x) == ADC_TRIG_IHTM_A_NCH0NO_START) || \
+                                            ((x) == ADC_TRIG_IHTM_A_NCH0NO_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_NCH0O_START)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_NCH0O_STOP)   || \
+                                            ((x) == ADC_TRIG_IHTM_B_NCH0NO_START) || \
+                                            ((x) == ADC_TRIG_IHTM_B_NCH0NO_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_NCNTOV_START) || \
+                                            ((x) == ADC_TRIG_IHTM_A_NCNTOV_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_A_DCNTOV_START) || \
+                                            ((x) == ADC_TRIG_IHTM_A_DCNTOV_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_NCNTOV_START) || \
+                                            ((x) == ADC_TRIG_IHTM_B_NCNTOV_STOP)  || \
+                                            ((x) == ADC_TRIG_IHTM_B_DCNTOV_START) || \
+                                            ((x) == ADC_TRIG_IHTM_B_DCNTOV_STOP))
+#endif
+
 /**
   * @}
   */
@@ -622,6 +805,7 @@ FlagStatus ADC_GetFlagStatus(HT_ADC_TypeDef* HT_ADCn, u32 ADC_FLAG_x);
 void ADC_AWDConfig(HT_ADC_TypeDef* HT_ADCn, u32 ADC_AWD_x);
 void ADC_AWDSingleChannelConfig(HT_ADC_TypeDef* HT_ADCn, u8 ADC_CH_n);
 void ADC_AWDThresholdsConfig(HT_ADC_TypeDef* HT_ADCn, u16 UPPER, u16 LOWER);
+u8 ADC_GetAWDThresholdsStatus(HT_ADC_TypeDef* HT_ADCn, u8 Sel);
 #endif
 
 #if (LIBCFG_PDMA)
@@ -640,6 +824,36 @@ void ADC_VREFOutputADVREFPCmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState);
 #if (LIBCFG_ADC_MVDDA)
 void ADC_MVDDACmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState);
 #endif
+
+#if (LIBCFG_ADC_TRIG_DELAY)
+void ADC_TrigDelayConfig(HT_ADC_TypeDef* HT_ADCn, u8 HDelayTime, u8 DelayTime);
+#endif
+
+#if (LIBCFG_ADC_FLEXIBLE_VREFVALR)
+void ADC_SetVoltageReferenceValue(HT_ADC_TypeDef* HT_ADCn, u8 VREFVALR);
+u8 ADC_GetVoltageReferenceValue(HT_ADC_TypeDef* HT_ADCn);
+#endif
+
+#if (LIBCFG_ADC_CONFLICT)
+void ADC_ConflictOffConvTrigCmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState);
+#endif
+
+#if (LIBCFG_ADC_SUM_MIN_MAX_CNT)
+void ADC_SumMaxMinCntCmd(HT_ADC_TypeDef* HT_ADCn, ControlStatus NewState);
+FlagStatus ADC_GetConvBusyFlagStatus(HT_ADC_TypeDef* HT_ADCn);
+FlagStatus ADC_GetSUMConvDataOverflowFlag(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn);
+u32 ADC_GetSUMConvData(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn);
+u32 ADC_GetMINConvData(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn);
+u32 ADC_GetMAXConvData(HT_ADC_TypeDef* HT_ADCn, u8 ADC_REGULAR_DATAn);
+void ADC_ClearConvData(HT_ADC_TypeDef* HT_ADCn);
+u32 ADC_GetAutoConvTimeCounter(HT_ADC_TypeDef* HT_ADCn);
+#endif
+
+#if (LIBCFG_ADC_TRIGGER_CMP_IHTM)
+void ADC_RegularEdgeTrigConfig(HT_ADC_TypeDef* HT_ADCn, u16 ADC_TRIG_x, ADC_EVENT_EDGE_Enum ADC_EVENT_EDGE_x);
+#endif
+
+
 /**
   * @}
   */

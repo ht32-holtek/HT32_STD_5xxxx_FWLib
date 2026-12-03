@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_pwrcu.c
- * @version $Rev:: 9340         $
- * @date    $Date:: 2025-07-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   This file provides all the Power Control Unit firmware functions.
  *************************************************************************************************************
  * @attention
@@ -42,8 +42,8 @@
 /** @defgroup PWRCU_Private_Define PWRCU private definitions
   * @{
   */
-#define Set_RTCEN         SetBit_BB((u32)&HT_CKCU->APBCCR1, 6);
-#define Reset_RTCEN       ResetBit_BB((u32)&HT_CKCU->APBCCR1, 6);
+#define Set_RTCEN         SetBit_BB((u32)&HT_CKCU->APBCCR1, 6)
+#define Reset_RTCEN       ResetBit_BB((u32)&HT_CKCU->APBCCR1, 6)
 #define Get_RTCEN         GetBit_BB((u32)&HT_CKCU->APBCCR1, 6)
 
 #define Set_LDOMODE       SetBit_BB((u32)&HT_PWRCU->CR, 2)
@@ -156,6 +156,7 @@ PWRCU_Status PWRCU_CheckReadyAccessed(void)
  *   - 0x0001 (PWRCU_FLAG_PWRPOR)               : VDD power domain power-on reset flag has been set.
  *   - 0x0002 (PWRCU_FLAG_PD)                   : Power-Down flag has been set.
  *   - 0x0010 (PWRCU_FLAG_POR)                  : Power-on reset flag has been set.
+ *   - 0x0010 (PWRCU_FLAG_PWRSTF)               : VDD Power Domain reset flag has been set.
  *   - 0x0100 (PWRCU_FLAG_WUP0)                 : External WAKEUP0 pin flag has been set.
  *   - 0x0200 (PWRCU_FLAG_WUP1)                 : External WAKEUP1 pin flag has been set.
  ************************************************************************************************************/
@@ -802,18 +803,22 @@ void PWRCU_WakeupMultiPinCmd(PWRCU_WUP_Enum Pin, PWRCU_WUPTYPE_Enum Type, Contro
       HT_PWRCU->CR = (HT_PWRCU->CR & WUP0TYPE_MASK) | (Type << 16);
       Set_WUP0EN;
     }
+    #if (LIBCFG_PWRCU_WAKEUP1)
     else
     {
       HT_PWRCU->CR = (HT_PWRCU->CR & WUP1TYPE_MASK) | (Type << 18);
       Set_WUP1EN;
     }
+    #endif
   }
   else
   {
     if (Pin == PWRCU_WAKEUP_PIN_0)
       Reset_WUP0EN;
+    #if (LIBCFG_PWRCU_WAKEUP1)
     else
       Reset_WUP1EN;
+    #endif
   }
 }
 #endif

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    USART/PDMA/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -50,6 +50,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52352_SK)
@@ -64,6 +66,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F0008_SK)
@@ -78,6 +82,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52354_SK)
@@ -92,6 +98,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH4.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F0006_DVB)
@@ -106,6 +114,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F57352_SK)
@@ -120,6 +130,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52367_SK)
@@ -134,6 +146,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_BM53A367A_DVB)
@@ -148,6 +162,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_BM18B367A_DVB)
@@ -156,7 +172,7 @@
   #define _HTCFG_UART_RX_GPIOX                    A               // D0
   #define _HTCFG_UART_RX_GPION                    10
   #define HTCFG_UART_IPN                          USART0
-  
+
   #define HTCFG_TX_PDMA_CH                        (PDMA_USART0_TX)
   #define HTCFG_RX_PDMA_CH                        (PDMA_USART0_RX)
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
@@ -164,6 +180,8 @@
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
 
   #define HTCFG_HSI_AUTO_TRIM_BY_LSE                              // ENABLE
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F50343_SK)
@@ -178,6 +196,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH4.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65240_DVB)
@@ -186,12 +206,14 @@
   #define _HTCFG_UART_RX_GPIOX                    A
   #define _HTCFG_UART_RX_GPION                    1
   #define HTCFG_UART_IPN                          USART0
-  
+
   #define HTCFG_TX_PDMA_CH                        (PDMA_USART0_TX)
   #define HTCFG_RX_PDMA_CH                        (PDMA_USART0_RX)
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65240_SK)
@@ -200,12 +222,14 @@
   #define _HTCFG_UART_RX_GPIOX                    A
   #define _HTCFG_UART_RX_GPION                    5
   #define HTCFG_UART_IPN                          UART0
-  
+
   #define HTCFG_TX_PDMA_CH                        (PDMA_UART0_TX)
   #define HTCFG_RX_PDMA_CH                        (PDMA_UART0_RX)
   #define HTCFG_PDMA_IRQ                          (PDMACH2_3_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_3_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65232_DVB)
@@ -220,6 +244,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F61355_SK) || defined(USE_HT32F61356_SK) || defined(USE_HT32F61357_SK)
@@ -234,6 +260,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F54253_SK)
@@ -248,6 +276,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F61245_SK)
@@ -262,6 +292,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F50452_SK)
@@ -276,6 +308,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F53252_SK)
@@ -290,6 +324,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH2_5_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_5_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F50441_SK)
@@ -304,6 +340,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F53241_SK)
@@ -318,6 +356,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F52244_SK)
@@ -332,6 +372,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F66242_DVB)
@@ -346,6 +388,8 @@
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F66246_DVB)
@@ -354,12 +398,14 @@
   #define _HTCFG_UART_RX_GPIOX                    B
   #define _HTCFG_UART_RX_GPION                    9
   #define HTCFG_UART_IPN                          USART0
-  
+
   #define HTCFG_TX_PDMA_CH                        (PDMA_USART0_TX)
   #define HTCFG_RX_PDMA_CH                        (PDMA_USART0_RX)
   #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F65233_DVB)
@@ -368,12 +414,14 @@
   #define _HTCFG_UART_RX_GPIOX                    A
   #define _HTCFG_UART_RX_GPION                    10
   #define HTCFG_UART_IPN                          UART0
-  
+
   #define HTCFG_TX_PDMA_CH                        (PDMA_UART0_TX)
   #define HTCFG_RX_PDMA_CH                        (PDMA_UART0_RX)
   #define HTCFG_PDMA_IRQ                          (PDMACH2_3_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH2_3_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH2.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
 #endif
 
 #if defined(USE_HT32F66256_DVB)
@@ -382,12 +430,30 @@
   #define _HTCFG_UART_RX_GPIOX                    A
   #define _HTCFG_UART_RX_GPION                    1
   #define HTCFG_UART_IPN                          USART0
-  
+
   #define HTCFG_TX_PDMA_CH                        (PDMA_USART0_TX)
   #define HTCFG_RX_PDMA_CH                        (PDMA_USART0_RX)
   #define HTCFG_PDMA_IRQ                          (PDMACH0_2_IRQn)
   #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_2_IRQHandler)
   #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_FUN_USART_UART
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_UART_TX_GPIOX                    A
+  #define _HTCFG_UART_TX_GPION                    3
+  #define _HTCFG_UART_RX_GPIOX                    A
+  #define _HTCFG_UART_RX_GPION                    4
+  #define HTCFG_UART_IPN                          USART0
+
+  #define HTCFG_TX_PDMA_CH                        (PDMA_USART0_TX)
+  #define HTCFG_RX_PDMA_CH                        (PDMA_USART0_RX)
+  #define HTCFG_PDMA_IRQ                          (PDMACH0_1_IRQn)
+  #define HTCFG_PDMA_IRQHandler                   (PDMA_CH0_1_IRQHandler)
+  #define HTCFG_PDMA_CURRENT_TRANSFER_SIZE        (HT_PDMA->PDMACH0.CTSR >> 16)
+
+  #define _HTCFG_USART_UART_AFIO                  AFIO_MODE_9
 #endif
 
 #define HTCFG_UART_TX_GPIO_ID                     STRCAT2(GPIO_P,         _HTCFG_UART_TX_GPIOX)
@@ -401,6 +467,8 @@
 #define HTCFG_UART_RX_GPIO_CLK                    STRCAT2(P,              _HTCFG_UART_RX_GPIOX)
 #define HTCFG_UART_RX_GPIO_PORT                   STRCAT2(HT_GPIO,        _HTCFG_UART_RX_GPIOX)
 #define HTCFG_UART_RX_GPIO_PIN                    STRCAT2(GPIO_PIN_,      _HTCFG_UART_RX_GPION)
+
+#define HTCFG_USART_UART_AFIO                     _HTCFG_USART_UART_AFIO
 
 #ifdef __cplusplus
 }

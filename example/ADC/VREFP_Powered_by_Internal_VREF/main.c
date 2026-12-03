@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/VREFP_Powered_by_Internal_VREF/main.c
- * @version $Rev:: 9599         $
- * @date    $Date:: 2025-12-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -72,18 +72,18 @@ int main(void)
 {
   RETARGET_Configuration();
 
-  HT32F_DVB_LEDInit(HT_LED1);
-  HT32F_DVB_LEDInit(HT_LED2);
-  HT32F_DVB_LEDInit(HT_LED3);
+  HT32_DVB_LEDInit(HT_LED1);
+  HT32_DVB_LEDInit(HT_LED2);
+  HT32_DVB_LEDInit(HT_LED3);
 
   ADC_Configuration();
 
-  ADC_Cmd(HT_ADC0, ENABLE);
+  ADC_Cmd(HTCFG_ADC_PORT, ENABLE);
 
-  HT32F_DVB_LEDOn(HT_LED1);
+  HT32_DVB_LEDOn(HT_LED1);
 
   /* Software trigger ADC start                                                                             */
-  ADC_SoftwareStartConvCmd(HT_ADC0, ENABLE);
+  ADC_SoftwareStartConvCmd(HTCFG_ADC_PORT, ENABLE);
   while (1)
   {
     ADC_MainRoutine();
@@ -134,38 +134,42 @@ void ADC_Configuration(void)
   AFIO_GPxConfig(HTCFG_VR_GPIO_ID, HTCFG_VR_AFIO_PIN, AFIO_FUN_ADC0);
 
   { /* ADC related settings                                                                                 */
-    /* CK_ADC frequency is set to (CK_AHB / 64)                                                             */
-    CKCU_SetADCnPrescaler(CKCU_ADCPRE_ADC0, CKCU_ADCPRE_DIV64);
+    /* !!! NOTICE !!!
+       CK_ADC frequency is set to (CK_AHB / n).
+       The ADC clock frequency must meet the minimum requirement.
+       Please refer to the IC Datasheet for detailed specifications.
+    */
+    CKCU_SetADCnPrescaler(CKCU_ADCPRE_ADC0, CKCU_ADCPRE_DIV8);
 
     /* One Shot mode, sequence length = 2                                                                   */
-    ADC_RegularGroupConfig(HT_ADC0, ONE_SHOT_MODE, 2, 0);
+    ADC_RegularGroupConfig(HTCFG_ADC_PORT, ONE_SHOT_MODE, 2, 0);
 
     /* ADC conversion time = (Sampling time + Latency) / CK_ADC = (1 + ADST + 13) / CK_ADC                  */
     /* Set ADST = 36, sampling time = 1 + ADST                                                              */
     #if (LIBCFG_ADC_SAMPLE_TIME_BY_CH)
       // The sampling time is set by the last parameter of the function "ADC_RegularChannelConfig()".
     #else
-    ADC_SamplingTimeConfig(HT_ADC0, 36);
+    ADC_SamplingTimeConfig(HTCFG_ADC_PORT, 36);
     #endif
 
     /* Set ADC conversion sequence as channel n                                                             */
     #if (LIBCFG_ADC_MVDDA)
-    ADC_RegularChannelConfig(HT_ADC0, ADC_CH_MVDDA, 0, 0);
+    ADC_RegularChannelConfig(HTCFG_ADC_PORT, ADC_CH_MVDDA, 0, 0);
     #endif
-    ADC_RegularChannelConfig(HT_ADC0, HTCFG_VR_ADC_CH, 1, 0);
+    ADC_RegularChannelConfig(HTCFG_ADC_PORT, HTCFG_VR_ADC_CH, 1, 0);
 
     /* Set software as ADC trigger source                                                                   */
-    ADC_RegularTrigConfig(HT_ADC0, ADC_TRIG_SOFTWARE);
+    ADC_RegularTrigConfig(HTCFG_ADC_PORT, ADC_TRIG_SOFTWARE);
   }
 
   /* Select the internal VREF level and enable it                                                    */
-  ADC_VREFConfig(HT_ADC0, ADC_VREF_LEVEL);
+  ADC_VREFConfig(HTCFG_ADC_PORT, ADC_VREF_LEVEL);
 
   /* !!! NOTICE !!!
      VREF/VBG needs a minimum of 100 ms stable time (tSTABLE) after enable, please check the datasheet for the
      actual timing. You shall take care of a delay for the stable time according to the application.
   */
-  ADC_VREFCmd(HT_ADC0, ENABLE);
+  ADC_VREFCmd(HTCFG_ADC_PORT, ENABLE);
 
   /* !!! NOTICE !!!
      DO NOT supply the power externally on the VREFP pin (VREFP and MVDD must be opened on the Starter Kit).
@@ -173,16 +177,16 @@ void ADC_Configuration(void)
      For the Jx/Rx of other Starter Kit models, please check the schematics.
   */
   #if 0 // Please check the notice above, confirm the H/W setting is correct, and then turn on the code below.
-  ADC_VREFOutputADVREFPCmd(HT_ADC0, ENABLE);
+  ADC_VREFOutputADVREFPCmd(HTCFG_ADC_PORT, ENABLE);
   #endif
 
   #if (LIBCFG_ADC_MVDDA)
   /* Enable MVDDA function                                                                                  */
-  ADC_MVDDACmd(HT_ADC0, ENABLE);
+  ADC_MVDDACmd(HTCFG_ADC_PORT, ENABLE);
   #endif
 
   /* Enable ADC single/cycle end of conversion interrupt                                                    */
-  ADC_IntConfig(HT_ADC0, ADC_INT_SINGLE_EOC | ADC_INT_CYCLE_EOC, ENABLE);
+  ADC_IntConfig(HTCFG_ADC_PORT, ADC_INT_SINGLE_EOC | ADC_INT_CYCLE_EOC, ENABLE);
 
   /* Enable the ADC interrupts                                                                              */
   NVIC_EnableIRQ(ADC0_IRQn);

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f65xxx_66xxx_adc.c
- * @version $Rev:: 9814         $
- * @date    $Date:: 2026-05-26 #$
+ * @version $Rev:: 10282        $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   This file provides all the ADC firmware functions.
  *************************************************************************************************************
  * @attention
@@ -51,6 +51,10 @@
 #define ADC_SOFTWARE_RESET   (0x00000001)
 #define LST_SEQ_SET          (0x0000001F)
 #define TCR_SC_SET           (0x00000001)
+
+#define AWD_UPPER_Pos        (24)
+#define AWD_LOWER_Pos        (16)
+#define AWD_UPPER_LOWER_Mas  (0x0F)
 
 #define HLST_SEQ_SET         (0x0000001F)
 #define HTCR_SC_SET          (0x00000001)
@@ -869,6 +873,35 @@ void ADC_AWDThresholdsConfig(HT_ADC_TypeDef* HT_ADCn, u16 UPPER, u16 LOWER)
 }
 
 /*********************************************************************************************************//**
+ * @brief Get the ADC channel number associated with the selected analog watchdog threshold violation.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param Sel: Specifies the analog watchdog threshold status to read.
+ *   This parameter can be one of the following values:
+ *      @arg ADC_AWD_UPPER: Get the channel whose conversion result exceeded the upper threshold.
+ *      @arg ADC_AWD_LOWER: Get the channel whose conversion result fell below the lower threshold.
+ * @retval ADC channel number
+ ************************************************************************************************************/
+u8 ADC_GetAWDThresholdsStatus(HT_ADC_TypeDef* HT_ADCn, u8 Sel)
+{
+  u32 Status;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_AWD_THRESHOLD(Sel));
+
+  Status = HT_ADCn->WCR;
+  if (Sel != ADC_AWD_UPPER)
+  {
+    Status = (Status >> AWD_LOWER_Pos) & AWD_UPPER_LOWER_Mas;
+  }
+  else
+  {
+    Status = (Status >> AWD_UPPER_Pos) & AWD_UPPER_LOWER_Mas;
+  }
+  return (u8)Status;
+}
+
+/*********************************************************************************************************//**
  * @brief Enable or Disable the specified PDMA request.
  * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
  * @param ADC_PDMA_x: Specify the ADC PDMA request that is to be enabled or disabled.
@@ -1246,16 +1279,23 @@ ErrStatus ADC_TempSensorGetTemp(HT_ADC_TypeDef* HT_ADCn, ADC_TempSensorParam_Typ
  ************************************************************************************************************/
 s32 ADC_TempSensorGetCalTempPoint(HT_ADC_TypeDef* HT_ADCn)
 {
-  /* Check the parameters                                                                                    */
+  /* Check the parameters                                                                                   */
   Assert_Param(IS_ADC(HT_ADCn));
-  #if ADC_CAL_TEMP_POINT_SORUCE
-  /* Get calibration temperature point from factory trim code                                                */
-  /* To Do... */
-   #error "Trim code feature is not yet implemented."
+
+  #if ADC_CAL_TEMP_POINT_SOURCE
+    /* Get calibration temperature point from factory trim code                                             */
+    /* To Do...                                                                                             */
+    #error "Trim code feature is not yet implemented."
   #else
-  /* Return fixed default calibration temperature point                                                      */
-  HT_ADCn->TSCALR; /* Used only to avoid "unused parameter" compiler warning.                                */
-  return  ADC_FIXED_CAL_TEMP_mC;
+    (void)HT_ADCn; /* Used only to avoid "unused parameter" compiler warning.                               */
+
+    /* Return fixed default calibration temperature point                                                   */
+    #if defined(ADC_FIXED_CAL_TEMP_mC)
+      return  ADC_FIXED_CAL_TEMP_mC;
+    #else
+      #warning "The 'ht32Xxxxxx_conf.h' file (usually located in the same directory as main.c) is outdated. Please update it to the latest version."
+      while (1){};
+    #endif
   #endif
 }
 #endif

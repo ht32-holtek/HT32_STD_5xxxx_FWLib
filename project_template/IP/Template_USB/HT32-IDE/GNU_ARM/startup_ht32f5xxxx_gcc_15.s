@@ -6,8 +6,8 @@
 /*                                                                                                         */
 /*-----------------------------------------------------------------------------------------------------------
 ;  File Name        : startup_ht32f5xxxx_gcc_15.s
-;  Version          : $Rev:: 6902         $
-;  Date             : $Date:: 2023-05-08 #$
+;  Version          : $Rev:: 10063        $
+;  Date             : $Date:: 2026-10-13 #$
 ;  Description      : Startup code.
 ;-----------------------------------------------------------------------------------------------------------*/
 
@@ -16,6 +16,7 @@
 ;  ========================================
 ;   HT32F53242, HT32F53252
 ;   HT32F53231, HT32F53241
+;   HT32F64951
 */
 
 ;/* <<< Use Configuration Wizard in Context Menu >>>                                                        */
@@ -24,6 +25,7 @@
 ;//      <0=> By Project Asm Define
 ;//      <28=> HT32F53242/52
 ;//      <29=> HT32F53231/41
+;//      <28=> HT32F64951
 */
     .equ    USE_HT32_CHIP_SET, 0
 
@@ -33,10 +35,12 @@
     .equ _HT32FWID, 0x00053252
     .equ _HT32FWID, 0x00053231
     .equ _HT32FWID, 0x00053241
+    .equ _HT32FWID, 0x00064951
 */
 
     .equ HT32F53242_52, 28
     .equ HT32F53231_41, 29
+    .equ HT32F64951, 28
 
   .if USE_HT32_CHIP_SET == 0
   .else
@@ -70,7 +74,7 @@
 ;//   <o> Stack Size (in Bytes, must 8 byte aligned) <:8>
 */
     .equ    Stack_Size, 512
-    .section ".stack", "w"
+    .section ".stack", "aw", %nobits
     .align  3
     .globl  __StackTop
     .globl  __StackLimit
@@ -88,7 +92,7 @@ __StackTop:
 ;//   <o>  Heap Size (in Bytes) <:8>
 */
     .equ    Heap_Size, 0
-    .section ".heap", "w"
+    .section ".heap", "aw", %nobits
     .align  3
     .globl  __HeapBase
     .globl  _end

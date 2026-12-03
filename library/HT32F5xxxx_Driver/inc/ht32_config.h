@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32_config.h
- * @version $Rev:: 9842         $
- * @date    $Date:: 2026-06-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   Configuration file of HT32.
  *************************************************************************************************************
  * @attention
@@ -508,6 +508,41 @@
 #endif
 #ifdef USE_MEM_HT32F61031
   #define USE_MEM_HT32F50030
+#endif
+
+#ifdef USE_HT32F53742_52
+  #define USE_HT32F57342_52
+#endif
+#ifdef USE_MEM_HT32F53752
+  #define USE_MEM_HT32F57352
+#endif
+
+#ifdef USE_HT32F68045
+  #define USE_HT32F68040
+#endif
+#ifdef USE_MEM_HT32F68045
+  #define USE_MEM_HT32F68040
+#endif
+
+#ifdef USE_HT32F64951
+  #define USE_HT32F53242_52
+#endif
+#ifdef USE_MEM_HT32F64951
+  #define USE_MEM_HT32F53252
+#endif
+
+#ifdef USE_HT50F32034
+  #define USE_HT32F59043
+#endif
+#ifdef USE_MEM_HT50F32034
+  #define USE_MEM_HT32F59043
+#endif
+
+#ifdef USE_HT32F59043
+  #define USE_HT32F50231_41
+#endif
+#ifdef USE_MEM_HT32F59043
+  #define USE_MEM_HT32F50241
 #endif
 
 #ifdef __cplusplus

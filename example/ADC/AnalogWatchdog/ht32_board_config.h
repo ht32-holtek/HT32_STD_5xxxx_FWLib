@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ADC/AnalogWatchdog/ht32_board_config.h
- * @version $Rev:: 9671         $
- * @date    $Date:: 2026-03-04 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -261,6 +261,12 @@
 
   #undef  HTCFG_ADC_IRQHandler
   #define HTCFG_ADC_IRQHandler                    STRCAT2(HTCFG_ADC_IPN, _IRQHandler)
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_VR_GPIOX                         B
+  #define _HTCFG_VR_GPION                         0
+  #define _HTCFG_VR_ADC_CHN                       0
 #endif
 
 #define HTCFG_VR_GPIO_ID                          STRCAT2(GPIO_P,        _HTCFG_VR_GPIOX)

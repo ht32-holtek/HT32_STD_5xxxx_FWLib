@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    TM/PWM_Buzzer/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -300,6 +300,13 @@
   #define _HTCFG_BUZZER_GPIOX                     C
   #define _HTCFG_BUZZER_GPION                     13
   #define  HTCFG_BUZZER_IPN                       MCTM0
+  #define  HTCFG_BUZZER_CHN                       0
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_BUZZER_GPIOX                     D
+  #define _HTCFG_BUZZER_GPION                     8
+  #define  HTCFG_BUZZER_IPN                       GPTM0
   #define  HTCFG_BUZZER_CHN                       0
 #endif
 

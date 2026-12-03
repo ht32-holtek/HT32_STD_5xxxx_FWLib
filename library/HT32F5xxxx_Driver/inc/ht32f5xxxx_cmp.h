@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_cmp.h
- * @version $Rev:: 9842         $
- * @date    $Date:: 2026-06-04 #$
+ * @version $Rev:: 10310        $
+ * @date    $Date:: 2026-12-03 #$
  * @brief   The header file of the CMP library.
  *************************************************************************************************************
  * @attention
@@ -59,13 +59,26 @@ typedef struct
   u32 CMP_ScalerEnable;
   u32 CMP_CoutSync;
   u32 CMP_OutputPol;
-  #if (LIBCFG_CMP_65x_66x_VER)
+  #if (LIBCFG_CMP_65x_66x_VER) || (LIBCFG_CMP_NEGINPUT)
   u32 CMP_InputSelection;
   #endif
   u32 CMP_InvInputSelection;
   u32 CMP_Hysteresis;
   u32 CMP_Speed;
 } CMP_InitTypeDef;
+
+#if (LIBCFG_CMP_CALIBRATION)
+/**
+ * @brief Enumeration of Calibration Reference Input.
+ */
+typedef enum
+{
+  CMP_CALIBRATION_INPUT_NEGATIVE = 0,
+  CMP_CALIBRATION_INPUT_POSITIVE = 1,
+} CMP_CALIBRATION_INPUT_Enum;
+
+#define IS_CALIBRATION_CMP_INPUT(x)               ((x == 0) || (x == 1))
+#endif
 
 #if (LIBCFG_CMP_CO)
 #if (LIBCFG_MCTM1)
@@ -438,7 +451,7 @@ typedef enum
 #define CMP1_CVREF0_CN_IN                         ((u32)0x00000020)
 
 #define IS_CMP_InvInputSelection(x)               ((x == CMP0_CMP1N_CN_IN) || (x == CMP1_CMP1N_CN_IN)  || (x == CMP0_CMP0N_CN_IN) || \
-                                                   (x == CMP1_CMP0N_CN_IN) || (x == CMP0_CVREF0_CN_IN) || (x == CMP1_CVREF0_CN_IN)
+                                                   (x == CMP1_CMP0N_CN_IN) || (x == CMP0_CVREF0_CN_IN) || (x == CMP1_CVREF0_CN_IN))
 #elif defined(USE_HT32F66256)
 #define CMP0_CMP0N_CN_IN                          ((u32)0x00000000)
 #define CMP1_CMP0N_CN_IN                          ((u32)0x00000000)
@@ -516,14 +529,14 @@ typedef enum
 #define CMP_INT_FE                                ((u32)0x00000001)
 
 /* Check the CMP Interrupt Parameter                                                                        */
-#define IS_CMP_INT(x)                             ((x & 0xFFFFFF00) != 0x0)
+#define IS_CMP_INT(x)                             (((x) != 0) && (((x) & ~((u32)0x3)) == 0))
 
 
 /* Definitions of CMP Output Edge Detection Enable bit                                                      */
 #define CMP_RE_Detect                             ((u32)0x00000200)
 #define CMP_FE_Detect                             ((u32)0x00000100)
 
-#define IS_CMP_EdgeDetect(x)                      ((x == CMP_RE_Detect) || (x == CMP_FE_Detect))
+#define IS_CMP_EdgeDetect(x)                      (((x) != 0) && (((x) & ~((u32)0x300)) == 0))
 
 
 /* Definitions of CMP Output Edge Flag                                                                      */
@@ -531,7 +544,7 @@ typedef enum
 #define CMP_FLAG_FE                               ((u32)0x00000001)
 
 /* Check the CMP flag Parameter                                                                             */
-#define IS_CMP_FLAG(x)                            ((x & 0xFFFFFFFC) != 0x0)
+#define IS_CMP_FLAG(x)                            (((x) != 0) && (((x) & ~((u32)0x3)) == 0))
 
 
 /* Check the CMPx Parameter                                                                                 */
@@ -551,6 +564,8 @@ typedef enum
 /* Check the Scaler Value                                                                                   */
 #if (LIBCFG_CMP_SCALER_8BIT)
 #define IS_SCALER_VALUE(x)                        (x <= 0xFF)
+#elif (LIBCFG_CMP_SCALER_10BIT)
+#define IS_SCALER_VALUE(x)                        (x <= 0x3FF)
 #else
 #define IS_SCALER_VALUE(x)                        (x <= 0x3F)
 #endif
@@ -566,6 +581,56 @@ typedef enum
                                                    (x == CMP_SYNCOUT_MCTM_CH3O)  || \
                                                    (x == CMP_SYNCOUT_MCTM_CH3OB))
 #endif
+
+#if (LIBCFG_CMP_INPUT_SIGNAL_MAP)
+typedef enum
+{
+  CMP_SOURCE_CP0N = 0,
+  CMP_SOURCE_CP0P,
+  CMP_SOURCE_CP1P,
+  CMP_SOURCE_CP2P,
+  CMP_SOURCE_CP3P,
+  CMP_SOURCE_CP4N,
+  CMP_SOURCE_CP4P,
+  CMP_SOURCE_CP5P,
+  CMP_SOURCE_CP6P,
+  CMP_SOURCE_CP7P,
+  CMP_SOURCE_CP8N,
+  CMP_SOURCE_CP8P,
+  CMP_SOURCE_CP9P,
+  CMP_SOURCE_CP10N,
+  CMP_SOURCE_CP10P,
+  CMP_SOURCE_CP11N,
+  CMP_SOURCE_CP11P,
+  CMP_SOURCE_CVREF0,
+  CMP_SOURCE_CVREF1,
+  CMP_SOURCE_CVREF2,
+  CMP_SOURCE_CVREF3,
+  CMP_SOURCE_CVREF4,
+  CMP_SOURCE_CVREF5,
+  CMP_SOURCE_CVREF6,
+  CMP_SOURCE_CVREF7,
+  CMP_SOURCE_CVREF8,
+  CMP_SOURCE_CVREF9,
+  CMP_SOURCE_CVREF10,
+  CMP_SOURCE_CVREF11,
+  CMP_SOURCE_PGA0INP,
+  CMP_SOURCE_PGA0OUT,
+  CMP_SOURCE_PGA1INP,
+  CMP_SOURCE_PGA1OUT,
+  CMP_SOURCE_COUNT,
+  CMP_SOURCE_UNUSED = 0xFE
+} CMP_InputSource;
+
+#define IS_CMP_InputSelection(x)                  (x <= 34)
+#endif
+
+#if (LIBCFG_CMP_SCALER_10BIT)
+typedef u16 CMP_ScalerTypeDef;
+#else
+typedef u8 CMP_ScalerTypeDef;
+#endif
+
 
 /**
   * @}
@@ -585,9 +650,15 @@ void CMP_EdgeDetectConfig(HT_CMP_TypeDef* HT_CMPn, u32 CMP_xE_Detect, ControlSta
 FlagStatus CMP_GetFlagStatus(HT_CMP_TypeDef* HT_CMPn, u32 CMP_FLAG_x);
 void CMP_ClearFlag(HT_CMP_TypeDef* HT_CMPn, u32 CMP_FLAG_x);
 FlagStatus CMP_GetOutputStatus(HT_CMP_TypeDef* HT_CMPn);
-void CMP_SetScalerValue(HT_CMP_TypeDef* HT_CMPn, u8 Scaler_Value);
+void CMP_SetScalerValue(HT_CMP_TypeDef* HT_CMPn, CMP_ScalerTypeDef Scaler_Value);
 #if (LIBCFG_CMP_CO)
 void CMP_Output_SyncSource_Select(HT_CMP_TypeDef* HT_CMPn, CMP_SYNCOUT_Enum CMP_SYNCOUT_x);
+#endif
+#if (LIBCFG_CMP_CALIBRATION)
+void CMP_CalibrationCmd(HT_CMP_TypeDef* HT_CMPn, ControlStatus NewState);
+void CMP_SetCalibrationInput(HT_CMP_TypeDef* HT_CMPn, CMP_CALIBRATION_INPUT_Enum CMP_CALIBRATION_INPUT_x);
+void CMP_SetCalibrationValue(HT_CMP_TypeDef* HT_CMPn, u32 Value);
+FlagStatus CMP_ReadOutputBit(HT_CMP_TypeDef* HT_CMPn);
 #endif
 /**
   * @}

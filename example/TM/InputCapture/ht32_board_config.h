@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    TM/InputCapture/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -519,6 +519,19 @@
   #define _HTCFG_PWM_GPIOX                        D
   #define _HTCFG_PWM_GPION                        5
   #define  HTCFG_PWM_IPN                          SCTM2
+  #define _HTCFG_PWM_CHN                          0
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define _HTCFG_CAP_GPIOX                        D
+  #define _HTCFG_CAP_GPION                        8
+  #define  HTCFG_CAP_IPN                          GPTM0
+  #define _HTCFG_CAP_CHN                          0
+  #define  HTCFG_CAP_CCR                          (TM_INT_CH0CC)
+
+  #define _HTCFG_PWM_GPIOX                        A
+  #define _HTCFG_PWM_GPION                        2
+  #define  HTCFG_PWM_IPN                          SCTM0
   #define _HTCFG_PWM_CHN                          0
 #endif
 

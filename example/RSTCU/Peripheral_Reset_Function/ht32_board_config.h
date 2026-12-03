@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    RSTCU/Peripheral_Reset_Function/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -179,6 +179,10 @@
 
 #if defined(USE_HT32F61152_DVB)
   #define HTCFG_LED1_RST                          PB
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_LED1_RST                          PC
 #endif
 
 #ifdef __cplusplus

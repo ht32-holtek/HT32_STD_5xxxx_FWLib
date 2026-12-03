@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f5xxxx_sci.c
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10281        $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   This file provides all the SCI firmware functions.
  *************************************************************************************************************
  * @attention
@@ -187,6 +187,21 @@ void SCI_SetGuardTimeValue(HT_SCI_TypeDef* SCIx, u16 SCI_GuardTime)
 {
   /* Check the parameters                                                                                   */
   Assert_Param(IS_SCI_GUARDTIME(SCI_GuardTime));
+
+  #if (HT32_LIB_LITE == 0)
+  if (SCIx->CR & SCI_CREP)
+  {
+    /* !!! NOTICE !!!
+       When automatic character repetition (CREP) is enabled,
+       the minimum Guard Time value is 12.
+       A Guard Time value of 11 ETUs is only valid when CREP is disabled.
+    */
+    if (SCI_GuardTime < 12)
+    {
+      while (1){};
+    }
+  }
+  #endif
 
   SCIx->GT = SCI_GuardTime;
 }
@@ -437,6 +452,22 @@ void SCI_PDMACmd(HT_SCI_TypeDef* SCIx, u32 SCI_PDMAREQ, ControlStatus NewState)
   }
 }
 #endif
+
+/*********************************************************************************************************//**
+ * @brief Return the Interrupt flags of SCI.
+ * @retval This function will return one of the following:
+ *   - 0x0000                                   : There is no flag is set.
+ *   - 0x0001 (SCI_INT_PAR)                     : SCI parity error interrupt
+ *   - 0x0002 (SCI_INT_RXC)                     : SCI received character interrupt
+ *   - 0x0004 (SCI_INT_TXC)                     : SCI transmitted character interrupt
+ *   - 0x0008 (SCI_INT_WT)                      : SCI waiting timer interrupt
+ *   - 0x0040 (SCI_INT_CARD)                    : SCI card insert/remove interrupt
+ *   - 0x0080 (SCI_INT_TXBE)                    : SCI transmit buffer empty interrupt
+ ************************************************************************************************************/
+u32 SCI_ReadClearIntStatus(HT_SCI_TypeDef* SCIx)
+{
+  return SCIx->IPR;
+}
 /**
   * @}
   */

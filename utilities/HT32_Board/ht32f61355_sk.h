@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f61355_sk.h
- * @version $Rev:: 5659         $
- * @date    $Date:: 2021-11-29 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of HT32F61355 Starter kit.
  *************************************************************************************************************
  * @attention
@@ -146,11 +146,11 @@ typedef enum
 
 #define COM1_TX_GPIO_ID             (GPIO_PC)
 #define COM1_TX_AFIO_PIN            (AFIO_PIN_4)
-#define COM1_TX_AFIO_MODE           (AFIO_FUN_USART_UART)
+#define COM1_TX_AFIO_MODE           (AFIO_FUN_UART)
 
 #define COM1_RX_GPIO_ID             (GPIO_PC)
 #define COM1_RX_AFIO_PIN            (AFIO_PIN_5)
-#define COM1_RX_AFIO_MODE           (AFIO_FUN_USART_UART)
+#define COM1_RX_AFIO_MODE           (AFIO_FUN_UART)
 
 typedef enum
 {
@@ -250,26 +250,26 @@ typedef enum
 /** @defgroup HT32F61355_SK_Exported_Functions HT32F61355 Starter kit exported functions
   * @{
   */
-#define HT32F_DVB_USBConnect()      USBD_DPpullupCmd(ENABLE)
-#define HT32F_DVB_USBDisConnect()   USBD_DPpullupCmd(DISABLE)
-#define HT32F_DVB_GPxConfig         AFIO_GPxConfig
+#define HT32_DVB_USBConnect()      USBD_DPpullupCmd(ENABLE)
+#define HT32_DVB_USBDisConnect()   USBD_DPpullupCmd(DISABLE)
+#define HT32_DVB_GPxConfig         AFIO_GPxConfig
 
-#define HT32F_DVB_BuzzerInit(hFreq, bDuty)    HT32F_DVB_BuzzerFun(hFreq, bDuty, 0);
-#define HT32F_DVB_BuzzerConfig(hFreq, bDuty)  HT32F_DVB_BuzzerFun(hFreq, bDuty, 1);
+#define HT32_DVB_BuzzerInit(hFreq, bDuty)    HT32_DVB_BuzzerFun(hFreq, bDuty, 0);
+#define HT32_DVB_BuzzerConfig(hFreq, bDuty)  HT32_DVB_BuzzerFun(hFreq, bDuty, 1);
 
 
-void HT32F_DVB_LEDInit(LED_TypeDef HT_LEDn);
-void HT32F_DVB_LEDOn(LED_TypeDef HT_LEDn);
-void HT32F_DVB_LEDOff(LED_TypeDef HT_LEDn);
-void HT32F_DVB_LEDToggle(LED_TypeDef HT_LEDn);
+void HT32_DVB_LEDInit(LED_TypeDef HT_LEDn);
+void HT32_DVB_LEDOn(LED_TypeDef HT_LEDn);
+void HT32_DVB_LEDOff(LED_TypeDef HT_LEDn);
+void HT32_DVB_LEDToggle(LED_TypeDef HT_LEDn);
 
-void HT32F_DVB_PBInit(BUTTON_TypeDef BUTTON_x, BUTTON_MODE_TypeDef BUTTON_MODE_x);
-u32 HT32F_DVB_PBGetState(BUTTON_TypeDef BUTTON_x);
+void HT32_DVB_PBInit(BUTTON_TypeDef BUTTON_x, BUTTON_MODE_TypeDef BUTTON_MODE_x);
+u32 HT32_DVB_PBGetState(BUTTON_TypeDef BUTTON_x);
 
-void HT32F_DVB_COMInit(COM_TypeDef COMn, USART_InitTypeDef* USART_InitStructure);
+void HT32_DVB_COMInit(COM_TypeDef COMn, USART_InitTypeDef* USART_InitStructure);
 
-void HT32F_DVB_BuzzerFun(u16 hFreq, u8 bDuty, u32 mode);
-void HT32F_DVB_BuzzerOutputCmd(ControlStatus Control);
+void HT32_DVB_BuzzerFun(u16 hFreq, u8 bDuty, u32 mode);
+void HT32_DVB_BuzzerOutputCmd(ControlStatus Control);
 /**
   * @}
   */

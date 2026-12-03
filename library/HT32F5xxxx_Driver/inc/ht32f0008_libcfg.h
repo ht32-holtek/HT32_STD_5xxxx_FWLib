@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32f0008_libcfg.h
- * @version $Rev:: 6189         $
- * @date    $Date:: 2022-09-27 #$
+ * @version $Rev:: 10299        $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   The library configuration file.
  *************************************************************************************************************
 * @attention
@@ -70,5 +70,6 @@
 #define LIBCFG_CKCU_PLLSRCDIV             (1)
 #define LIBCFG_GPIO_DISABLE_DEBUG_PORT    (1)
 #define LIBCFG_AES_SWAP                   (1)
+#define LIBCFG_AES_NO_ENDIAN              (1)
 
 #endif

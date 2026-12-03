@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    I2C/7_bit_mode_slave/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25 #$
+ * @version $Rev:: 10246        $
+ * @date    $Date:: 2026-11-26 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -365,6 +365,15 @@
   #define HTCFG_I2C_SLAVE_SCL_AFIO_PIN     (AFIO_PIN_1)
   #define HTCFG_I2C_SLAVE_SDA_GPIO_ID      (GPIO_PC)
   #define HTCFG_I2C_SLAVE_SDA_AFIO_PIN     (AFIO_PIN_3)
+#endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_I2C_SLAVE_CLK(ck)          (ck.Bit.I2C0)
+  #define HTCFG_I2C_SLAVE_PORT             (HT_I2C0)
+  #define HTCFG_I2C_SLAVE_SCL_GPIO_ID      (GPIO_PA)
+  #define HTCFG_I2C_SLAVE_SCL_AFIO_PIN     (AFIO_PIN_3)
+  #define HTCFG_I2C_SLAVE_SDA_GPIO_ID      (GPIO_PC)
+  #define HTCFG_I2C_SLAVE_SDA_AFIO_PIN     (AFIO_PIN_4)
 #endif
 
 #ifdef __cplusplus

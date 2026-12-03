@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    Release_Notes.txt
- * @version V1.21.1
- * @date    2026-06-24
+ * @version V1.23.1
+ * @date    2026-12-03
  * @brief   The Release notes of HT32 Firmware Library.
  *************************************************************************************************************
  * @attention
@@ -43,6 +43,7 @@
 //   HT32F52357, HT32F52367
 //   HT32F53231, HT32F53241
 //   HT32F53242, HT32F53252
+//   HT32F53742, HT32F53752
 //   HT32F54231, HT32F54241
 //   HT32F54243, HT32F54253
 //   HT32F57331, HT32F57341
@@ -67,10 +68,11 @@
 //   HT32F61940
 //   HT32F62030, HT32F62040, HT32F62050
 //   HT32F62132
+//   HT32F64951
 //   HT32F65230, HT32F65240
 //   HT32F65232
 //   HT32F65233
-//   HT32F66242, HT32F66246, HT32F66256
+//   HT32F66246, HT32F66256
 //   HT32F67041, HT32F67051
 //   HT32F67232
 //   HT32F67233
@@ -87,6 +89,210 @@
 //   HT32F59740, HT32F59750
 //   MXTX5030
 //   HT32F61031
+//   HT32F68040, HT32F68045
+//   HT32F59043
+//   HT50F32034
+
+/*----------------------------------------------------------------------------------------------------------*/
+/* HT32_STD_5xxxx_FWLib_V1.23.1_10318                                                                       */
+/*----------------------------------------------------------------------------------------------------------*/
+  Release Date: 2026-12-03
+  Main Changes
+  + Add new device support.
+    - HT32F68040, HT32F68045
+    - HT32F59043
+    - HT50F32034
+  + Add example support.
+    - HT32F68040
+  + Add new IP drivers.
+    - Induction Heating Control Timer, "ht32f6xxxx_ihtm.c/h"
+  + Add the following ADC, AES, CAN, CKCU, CMP, EBI, GPIO, I2S, SCI and USART APIs.
+    - "ADC_TrigDelayConfig()" API to configure the regular and high-priority ADC trigger delay times.
+    - "ADC_SetVoltageReferenceValue()" API to set the internal voltage reference calibration value.
+    - "ADC_GetVoltageReferenceValue()" API to get the internal voltage reference calibration value.
+    - "ADC_ConflictOffConvTrigCmd()" API to enable or disable ADC conversion trigger conflict detection.
+    - "ADC_SumMaxMinCntCmd()" API to enable or disable the ADC conversion data sum, maximum, minimum,
+      and count functions.
+    - "ADC_GetConvBusyFlagStatus()" API to get the ADC conversion busy flag status.
+    - "ADC_GetSUMConvDataOverflowFlag()" API to get the ADC conversion data sum overflow flag status.
+    - "ADC_GetSUMConvData()" API to get the sum of ADC conversion data.
+    - "ADC_GetMINConvData()" API to get the minimum ADC conversion data.
+    - "ADC_GetMAXConvData()" API to get the maximum ADC conversion data.
+    - "ADC_ClearConvData()" API to clear the ADC conversion data.
+    - "ADC_GetAutoConvTimeCounter()" API to get the ADC automatic conversion time counter value.
+    - "ADC_RegularEdgeTrigConfig()" API to configure the CMP/IHTM trigger source and rising/falling
+      edge selection for regular ADC conversion start/stop events.
+    - "ADC_GetAWDThresholdsStatus()" API to retrieve the channel that triggered the upper/lower threshold.
+    - "AES_EndianConfig()" API to config big/little endian.
+    - "CAN_GetReceiveErrorPassiveStatus()" API to get receive error passive status.
+    - "CKCU_LSIManualTrimInit()" API to initialize the LSI manual trimming function.
+    - "CKCU_LSIManualTrimCmd()" API to enable or disable the LSI manual trimming function.
+    - "CKCU_LSIManualTrimIsReady()" API to check whether the LSI manual trimming is ready.
+    - "CKCU_GetHSIAutoTrimValue()" API to get HSI auto trim value.
+    - "CKCU_HSIAutoTrimValueConfig()" API to config HSI auto trim value.
+    - "CMP_CalibrationCmd()" API to enable or disable the CMP offset calibration mode.
+    - "CMP_SetCalibrationInput()" API to select the CMP calibration reference input source.
+    - "CMP_SetCalibrationValue()" API to configure the CMP offset calibration value.
+    - "CMP_ReadOutputBit()" API to read the CMP output status.
+    - "EBI_Reset()" API to reset EBI.
+    - "GPIO_SlewRateCmd()" API to enable or disable the slew rate function of specified GPIO pins.
+    - "I2S_RateCmd()" API to enable/disable the I2S rate control.
+    - "I2S_RateConfig()" API to config the I2S rate control speed.
+    - "I2S_SetRateValue()" API to set the I2S rate counter value.
+    - "SCI_ReadClearIntStatus()" API to return the Interrupt flags of SCI.
+    - "USART_WriteSoftwareRTSOutput()" API to config the USART RTS state by software.
+    - "USART_ReadRTSOutput()" API to get the USART RTS state.
+  + Update PGA driver.
+    - Update "PGA_Init()" and "PGA_StructInit()" to support PIREF and PREF configurations.
+    - Rename "PGA_VREFConfig()" to "PGA_REFConfig()".
+    - Rename "PGA_REF_AGND" to "PGA_REF_GND".
+    - Fix the PGA5 calibration initialization flag.
+  + Update PGA operation mode APIs.
+    - Add five mode configuration APIs with selectable positive-input bias voltage.
+      - "PGA_InvertingModeConfig()" API to configure inverting amplifier mode.
+      - "PGA_NonInvertingModeConfig()" API to configure non-inverting amplifier mode.
+      - "PGA_FollowerModeConfig()" API to configure voltage follower mode.
+      - "PGA_ComparatorModeConfig()" API to configure comparator mode.
+      - "PGA_DiffAmpModeConfig()" API to configure differential amplifier mode.
+    - Remove legacy APIs.
+      - "PGA_SetModeInverting()"
+      - "PGA_SetModeDifferentiator()"
+      - "PGA_SetModeNonInverting()"
+      - "PGA_SetModeInvertingAdder()"
+      - "PGA_SetModeExponent()"
+      - "PGA_SetModeManual()"
+      - "PGA_SetModeNonInvertingAdder()"
+      - "PGA_SetModeComparator()"
+  + Update PGA examples to better meet practical application requirements.
+    - Add "example/PGA/DiffAmp".
+    - Remove "example/PGA/InvertingAdder".
+    - Remove "example/PGA/NonInvertingAdder".
+  + Update PGA examples to support the new operation mode APIs and calibration settings.
+    - "example/PGA/Comparator"
+    - "example/PGA/Inverting"
+    - "example/PGA/NonInverting"
+    - "example/PGA/VoltageFollower"
+  + Update GPIO and AFIO driver.
+    - Add separate "AFIO_FUN_USART" and "AFIO_FUN_UART" definitions to support independent USART and
+      UART AFIO mode configurations.
+    - Update all related SK/DVB header files and examples accordingly.
+  + Update I2C driver.
+    - Update I2C initialization to apply the "StretchMode" setting consistently when "LIBCFG_I2C_NOSTRETCH" is enabled.
+    - Add a maximum value check of 65535 for non-8-bit SHPGR/SLPGR configurations.
+    - Correct the "I2C_REGISTER_TAR" address from 0x20 to 0x1C.
+    - Remove "I2C_REGISTER_BFCLR" and add "I2C_REGISTER_ADDMR" (0x20) and "I2C_REGISTER_ADDSR" (0x24).
+  + Update SPI driver.
+    - Update SPI_GUARDTConfig() and SPI_SELHTConfig() to preserve the upper 16 bits of CR0.
+  + Update the following examples to use the newly added APIs.
+    - "ADC/AnalogWatchdog"
+    - "USBD/USB_UAC_Sound_RateControl"
+    - "AES/CBC"
+    - "AES/CTR"
+    - "AES/ECB"
+    - "HSI_AutoTrim_By_USB"
+  + Update "example/CMP/ComparatorInterrupt":
+    - Add "CMP_InputCalibration()" to perform input offset calibration by searching for the CMP output
+      transition points in both directions and averaging the two calibration values.
+    - Support configurable positive and negative input sources.
+
+  Others
+  + Update comment, format, typing error, and coding style.
+  + Update "ht32f5xxxx_01.h".
+    - Add status validation macros for EventStatus, FlagStatus, ErrStatus, and bool.
+  + Update parameter validation for FlagStatus.
+    - Fix the validation macro in the "MCTM_UpdateEventDisable()" API.
+    - Add status validation to the "GPIO_WriteOutBits()" API.
+  + Add calibration value validation to the "PGA_SetCalibrationValue()" API.
+  + Add the missing EBI_ReadHoldTime parameter check in EBI_Init().
+  + Update "IS_SPI" macro to include the "IS_QSPI" check.
+  + Update the following EBI macros to reduce the maximum allowed timing values:
+    - "IS_EBI_ADDRESS_SETUP_TIME"
+    - "IS_EBI_ADDRESS_HOLD_TIME"
+    - "IS_EBI_WRITE_SETUP_TIME"
+    - "IS_EBI_WRITE_STROBE_TIME"
+    - "IS_EBI_WRITE_HOLD_TIME"
+    - "IS_EBI_READ_SETUP_TIME"
+    - "IS_EBI_READ_STROBE_TIME"
+    - "IS_EBI_READ_HOLD_TIME"
+  + Update "IS_TM_PDMA" macro to allow bit 25 in parameter validation.
+  + Update "IS_TM_EVENT" macro to allow bits 9 and 11 in parameter validation.
+  + Update "IS_TM_FLAG_CLR" macro to allow bits 9, 11, and 12 in parameter validation.
+
+/*----------------------------------------------------------------------------------------------------------*/
+/* HT32_STD_5xxxx_FWLib_V1.22.1_10147                                                                       */
+/*----------------------------------------------------------------------------------------------------------*/
+  Release Date: 2026-11-03
+  Main Changes
+  + Add new device support.
+    - HT32F64951
+  + Add new example.
+    - "example/SPI/Flash_Auto"
+  + Add HT32_VSCode Project support of example codes.
+  + Rename "HT32F_DVB_xxx()" to "HT32_DVB_xxx()" to improve naming consistency and maintainability.
+    - Keep the legacy API names as macro aliases for backward compatibility.
+  + Update ADC examples to ensure the ADC clock frequency meets the minimum operating requirement.
+    - Change the ADC clock prescaler from DIV64 to DIV8.
+  + Update HT32 Stack Usage Analysis feature.
+    - Update "ht32_cm0plus_misc.c/.h" to improve stack boundary handling and support "USE_IAP_SCVD".
+    - Add the weak attribute to "StackUsageAnalysisInit()" for Arm Compiler V6 and GNU Compiler.
+    - Update "utilities/keil_scvd/StackUsageAnalysis.scvd" to improve display and naming consistency.
+    - Add "utilities/keil_scvd/StackUsageAnalysis_iap.scvd" to support IAP stack usage analysis.
+    - Update project files to support the corresponding HT32 Stack Usage Analysis component viewer.
+  + Update GNU_ARM and HT32-IDE linker scripts to ensure accurate Flash and RAM usage calculation.
+    - Create individual "linker_xxxxx.ld" files for each MCU instead of using a shared linker script.
+    - Configure FLASH and RAM memory sizes according to each MCU's specifications.
+  + Update LCD driver:
+    - Add "LCD_MuxConfig()" API to configure shared SEG/COM pins.
+    - Update charge-pump enumerator names to generalized level-based identifiers and retain compatibility macros for the original names.
+    - Update "LCD_DriverInit()" to preserve unrelated FCR and CR bit configurations.
+  + Update Mono_LCD examples to use the new "LCD_MuxConfig()" API.
+    - "example/Mono_LCD/Demo"
+    - "example/Mono_LCD/LCD_module"
+  + Update "ADC_TempSensorGetCalTempPoint()".
+    - Replace the dummy "TSCALR" access with "(void)HT_ADCn" to avoid the unused parameter warning.
+    - Add "#warning" when "ADC_FIXED_CAL_TEMP_mC" is not defined, to remind the user to update "ht32f5xxxx_conf.h".
+  + Update "EXTI_SWIntCmd()" API to prevent clearing other EXTI channel settings.
+  + Update "RTC_GetPrescaler()" API to fix incorrect prescaler values caused by unmasked register bits.
+  + Update "I2C/EEPROM" example to increase the heap size from 0 to 512 bytes.
+    - For GNU Compiler, the rand() function requires heap memory.
+  + Update EEPROM Emulation middleware, fix GNU Compiler warnings.
+    "utilities/middleware/eeprom_emulation.c"
+
+  Others
+  + Update comment, format, typing error, and coding style.
+  + Update and sync "ht32f5xxxx_conf.h".
+  + Update "afterbuild.bat" functions of the GNU_ARM project.
+  + Update Create Project script to support HT32_VSCode.
+  + Update content of "project_template/IP/Example/readme.txt", add HT32_VSCode related information.
+  + Update "SCI_SetGuardTimeValue" API to check the minimum Guard Time when automatic character repetition (CREP) is enabled.
+  + Update "DIV_uDiv32()" API to add a divide-by-zero check when both the dividend and divisor are zero.
+  + Update "IS_SCI_WAITING_TIME" macro to remove the minimum waiting time restriction.
+  + Update "IS_CAN_FLAG" macro to fix the incorrect CAN error warning flag definition.
+  + Update "IS_USART_PARITY" macro to support MARK and SPACE parity modes.
+  + Update "IS_USART_IRDA_PRESCALER" macro to validate the IrDA prescaler range (0x01 to 0xFF).
+  + Update "IS_CMP_INT", "IS_CMP_EdgeDetect", and "IS_CMP_FLAG" macros to fix parameter validation issues.
+  + Update "IS_GAINMODE" macro to fix incorrect parentheses in gain mode parameter validation.
+  + Update "IS_PDMA_WIDTH" macro to fix transfer width parameter validation.
+
+/*----------------------------------------------------------------------------------------------------------*/
+/* HT32_STD_5xxxx_FWLib_V1.21.2_9994                                                                        */
+/*----------------------------------------------------------------------------------------------------------*/
+  Release Date: 2026-09-14
+  Main Changes
+  + Add new device support.
+    - HT32F53742, HT32F53752
+  + Update EEPROM Emulation middleware, improve reliability and error handling.
+    "utilities/middleware/eeprom_emulation.c/h"
+    - Improve EEPROM page state handling and recovery mechanism.
+    - Add parameter, address range, and Flash operation checks.
+    - Improve Flash erase/program and cache handling.
+
+  Others
+  + Update comment, format, typing error, and coding style.
+  + Update GCC startup files, modify stack and heap section attributes.
+    "startup_ht32f5xxxx_gcc_nn.s"
+  + Remove device support.
+    - HT32F66242
 
 /*----------------------------------------------------------------------------------------------------------*/
 /* HT32_STD_5xxxx_FWLib_V1.21.1_9874                                                                        */
@@ -392,7 +598,7 @@
 
   Others
   + Update comment, format, typing error, and coding style.
-  + Fix the "void CKCU_SetLCDPrescaler(CKCU_LCDPRE_TypeDef LCDPRE);" prototype declaration missing of 
+  + Fix the "void CKCU_SetLCDPrescaler(CKCU_LCDPRE_TypeDef LCDPRE)" prototype declaration missing of 
     "ht32f5xxxx_ckcu.h".
 
 /*----------------------------------------------------------------------------------------------------------*/
@@ -661,7 +867,7 @@
     - Modify :"utilities/bmduino_board.h".
     - Add    :"utilities/bmduino_check.h".
   + Modify "void StackUsageAnalysisInit(void)". Added parameter "u32 addr" and reimplemented as
-    "void StackUsageAnalysisInit(u32 addr);"
+    "void StackUsageAnalysisInit(u32 addr)"
   + Fix the below examples ADC_IRQHandler define error of HT32F65232 and HT32F65240.
     - "ADC/AnalogWatchdog"
     - "ADC/Continuous_Potentiometer"
@@ -682,7 +888,7 @@
   + Update comment, format, typing error, and coding style.
   + Update ht32f5xxxx_01.h.
     - Modify the preprocessor define of "__ALIGN4", "__PACKED_H", "__PACKED_F" for old Arm Compiler V6.
-  + Modify "void FLASH_SetRemappingMode(FLASH_Vector FLASH_BOOT_x);". Changed parameter name from
+  + Modify "void FLASH_SetRemappingMode(FLASH_Vector FLASH_BOOT_x)". Changed parameter name from
     "RemapMode" to "FLASH_BOOT_x".
   + Modify comments to remind users about "Stack Usage Analysis" notification.
   + Remove redefined "PWRRST_SET" setting in "ht32f5xxxx_pwrcu.c".
@@ -1030,8 +1236,8 @@
   + Update "SPI/PDMA" example, fix the function call order as below. The "SPI_SELOutputCmd()" shall be called
     before the "SPI_Cmd()", to prevent SPI Master Mode Fault (MF) error if Chip Select pin did not have
     an external pull-up.
-    "SPI_SELOutputCmd(HTCFG_SPIS_PORT, ENABLE);"
-    "SPI_Cmd(HTCFG_SPIS_PORT, ENABLE);"
+    "SPI_SELOutputCmd(HTCFG_SPIS_PORT, ENABLE)"
+    "SPI_Cmd(HTCFG_SPIS_PORT, ENABLE)"
 
   Others
   + Update comment, format, typing error, and coding style.

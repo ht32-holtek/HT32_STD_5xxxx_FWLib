@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    GPIO/InputOutput/ht32_board_config.h
- * @version $Rev:: 9723         $
- * @date    $Date:: 2026-03-25#$
+ * @version $Rev:: 10250        $
+ * @date    $Date:: 2026-11-26#$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention
@@ -1032,6 +1032,35 @@
   #define HTCFG_INPUT_WAKE_GPIO_PIN                             (GPIO_PIN_12)
   #define HTCFG_INPUT_KEY1_GPIO_PIN                             (GPIO_PIN_15)
 #endif
+
+#if defined(USE_HT32F68040_DVB)
+  #define HTCFG_OUTPUT_LED1_ID                                  (GPIO_PC)
+  #define HTCFG_OUTPUT_LED2_ID                                  (GPIO_PD)
+  #define HTCFG_INPUT_WAKE_ID                                   (GPIO_PB)
+  #define HTCFG_INPUT_KEY1_ID                                   (GPIO_PD)
+
+  #define HTCFG_OUTPUT_LED1_CLK(CK)                             (CK.Bit.PC)
+  #define HTCFG_OUTPUT_LED2_CLK(CK)                             (CK.Bit.PD)
+  #define HTCFG_INPUT_WAKE_CLK(CK)                              (CK.Bit.PB)
+  #define HTCFG_INPUT_KEY1_CLK(CK)                              (CK.Bit.PD)
+
+  #define HTCFG_LED1                                            (HT_GPIOC)
+  #define HTCFG_LED2                                            (HT_GPIOD)
+  #define HTCFG_WAKE                                            (HT_GPIOB)
+  #define HTCFG_KEY1                                            (HT_GPIOD)
+
+  #define HTCFG_OUTPUT_LED1_AFIO_PIN                            (AFIO_PIN_3)
+  #define HTCFG_OUTPUT_LED2_AFIO_PIN                            (AFIO_PIN_3)
+  #define HTCFG_INPUT_WAKE_AFIO_PIN                             (AFIO_PIN_12)
+  #define HTCFG_INPUT_KEY1_AFIO_PIN                             (AFIO_PIN_8)
+
+  #define HTCFG_OUTPUT_LED1_GPIO_PIN                            (GPIO_PIN_3)
+  #define HTCFG_OUTPUT_LED2_GPIO_PIN                            (GPIO_PIN_3)
+  #define HTCFG_INPUT_WAKE_GPIO_PIN                             (GPIO_PIN_12)
+  #define HTCFG_INPUT_KEY1_GPIO_PIN                             (GPIO_PIN_8)
+#endif
+
+
 
 #ifdef __cplusplus
 }
